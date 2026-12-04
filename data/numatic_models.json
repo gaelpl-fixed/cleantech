@@ -1,0 +1,857 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Numatic",
+  "dataset_version": "2026-12-04",
+  "source": "Numatic 2026 Global Product Catalogue and official Numatic Support product listings",
+  "source_urls": [
+    "https://numatic.com/our-products/",
+    "https://numatic.com/our-products/floorcare/",
+    "https://numaticsupport.com/nu-assist/",
+    "https://cdn.numatic.com/wp-content/uploads/Full-Range-Global-Catalogue-1.pdf"
+  ],
+  "matching_notes": "Aliases are OCR/search hints, not visual ground truth. Exact model confirmation should prioritize rating-plate OCR and then visual similarity. Variants may differ by market.",
+  "models": [
+    {
+      "brand": "Numatic",
+      "model": "HFM1515-R",
+      "range": "FloorCare",
+      "type": "Maszyna jednotarczowa / szorująca",
+      "aliases": [
+        "HFM1515",
+        "HFM 1515",
+        "HFM1515R",
+        "Hurricane",
+        "Nu-Shine"
+      ],
+      "visual_search_terms": [
+        "Numatic HFM1515-R",
+        "Numatic HFM1515-R cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HFM1523-R",
+      "range": "FloorCare",
+      "type": "Maszyna jednotarczowa / uniwersalna",
+      "aliases": [
+        "HFM1523",
+        "HFM 1523",
+        "HFM1523R"
+      ],
+      "visual_search_terms": [
+        "Numatic HFM1523-R",
+        "Numatic HFM1523-R cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HFM1530-R",
+      "range": "FloorCare",
+      "type": "Maszyna jednotarczowa / polerująca",
+      "aliases": [
+        "HFM1530",
+        "HFM 1530",
+        "HFM1530R"
+      ],
+      "visual_search_terms": [
+        "Numatic HFM1530-R",
+        "Numatic HFM1530-R cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HNS1550-R",
+      "range": "FloorCare",
+      "type": "Polerka wysokoobrotowa",
+      "aliases": [
+        "HNS1550",
+        "HNS 1550",
+        "HNS1550R",
+        "burnisher"
+      ],
+      "visual_search_terms": [
+        "Numatic HNS1550-R",
+        "Numatic HNS1550-R cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "NLL332-R",
+      "range": "FloorCare",
+      "type": "Maszyna jednotarczowa Lo-Line",
+      "aliases": [
+        "NLL332",
+        "NLL 332",
+        "NLL332R",
+        "Lo-Line"
+      ],
+      "visual_search_terms": [
+        "Numatic NLL332-R",
+        "Numatic NLL332-R cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT1840G",
+      "range": "FloorCare",
+      "type": "Szorowarka kablowa TwinTec",
+      "aliases": [
+        "TT1840",
+        "TT 1840",
+        "TT1840G"
+      ],
+      "visual_search_terms": [
+        "Numatic TT1840G",
+        "Numatic TT1840G cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT4045G",
+      "range": "FloorCare",
+      "type": "Szorowarka kablowa TwinTec",
+      "aliases": [
+        "TT4045",
+        "TT 4045",
+        "TT4045G"
+      ],
+      "visual_search_terms": [
+        "Numatic TT4045G",
+        "Numatic TT4045G cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT4055G",
+      "range": "FloorCare",
+      "type": "Szorowarka kablowa TwinTec",
+      "aliases": [
+        "TT4055",
+        "TT 4055",
+        "TT4055G"
+      ],
+      "visual_search_terms": [
+        "Numatic TT4055G",
+        "Numatic TT4055G cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT6650G",
+      "range": "FloorCare",
+      "type": "Szorowarka kablowa TwinTec",
+      "aliases": [
+        "TT6650",
+        "TT 6650",
+        "TT6650G"
+      ],
+      "visual_search_terms": [
+        "Numatic TT6650G",
+        "Numatic TT6650G cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "220NX",
+      "range": "FloorCare",
+      "type": "Kompaktowa szorowarka bezprzewodowa",
+      "aliases": [
+        "220 NX",
+        "NuClean Compact 220",
+        "NX300"
+      ],
+      "visual_search_terms": [
+        "Numatic 220NX",
+        "Numatic 220NX cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "440NX",
+      "range": "FloorCare",
+      "type": "Kompaktowa szorowarka bezprzewodowa",
+      "aliases": [
+        "440 NX",
+        "NuClean Compact 440",
+        "NX300"
+      ],
+      "visual_search_terms": [
+        "Numatic 440NX",
+        "Numatic 440NX cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "440NX FLEX",
+      "range": "FloorCare",
+      "type": "Szorowarka kompaktowa FlexCore",
+      "aliases": [
+        "440NX Flex",
+        "440 NX FLEX",
+        "440NXFLEX"
+      ],
+      "visual_search_terms": [
+        "Numatic 440NX FLEX",
+        "Numatic 440NX FLEX cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "440NX DRIVE",
+      "range": "FloorCare",
+      "type": "Szorowarka kompaktowa z napędem",
+      "aliases": [
+        "440NX Drive",
+        "440 NX DRIVE",
+        "440NXDRIVE"
+      ],
+      "visual_search_terms": [
+        "Numatic 440NX DRIVE",
+        "Numatic 440NX DRIVE cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TTB1840NX-R",
+      "range": "FloorCare",
+      "type": "Szorowarka bateryjna NX300",
+      "aliases": [
+        "TTB1840NXR",
+        "TTB1840NX",
+        "TTB 1840 NX R",
+        "NX300"
+      ],
+      "visual_search_terms": [
+        "Numatic TTB1840NX-R",
+        "Numatic TTB1840NX-R cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TTB1840G",
+      "range": "FloorCare",
+      "type": "Szorowarka bateryjna TwinTec",
+      "aliases": [
+        "TTB1840",
+        "TTB 1840",
+        "TTB1840G"
+      ],
+      "visual_search_terms": [
+        "Numatic TTB1840G",
+        "Numatic TTB1840G cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TTB516NX",
+      "range": "FloorCare",
+      "type": "Szorowarka bateryjna NX300",
+      "aliases": [
+        "TTB 516 NX",
+        "TTB516",
+        "NX300"
+      ],
+      "visual_search_terms": [
+        "Numatic TTB516NX",
+        "Numatic TTB516NX cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL3045",
+      "range": "FloorCare",
+      "type": "Szorowarka prowadzona NX1K",
+      "aliases": [
+        "TBL 3045",
+        "NX1K"
+      ],
+      "visual_search_terms": [
+        "Numatic TBL3045",
+        "Numatic TBL3045 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL4045",
+      "range": "FloorCare",
+      "type": "Szorowarka prowadzona NX1K",
+      "aliases": [
+        "TBL 4045",
+        "NX1K"
+      ],
+      "visual_search_terms": [
+        "Numatic TBL4045",
+        "Numatic TBL4045 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL4055",
+      "range": "FloorCare",
+      "type": "Szorowarka prowadzona NX1K",
+      "aliases": [
+        "TBL 4055",
+        "NX1K"
+      ],
+      "visual_search_terms": [
+        "Numatic TBL4055",
+        "Numatic TBL4055 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL6055",
+      "range": "FloorCare",
+      "type": "Szorowarka prowadzona NX1K",
+      "aliases": [
+        "TBL 6055",
+        "NX1K"
+      ],
+      "visual_search_terms": [
+        "Numatic TBL6055",
+        "Numatic TBL6055 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL8572",
+      "range": "FloorCare",
+      "type": "Szorowarka prowadzona, podwójna szczotka",
+      "aliases": [
+        "TBL 8572",
+        "NX1K"
+      ],
+      "visual_search_terms": [
+        "Numatic TBL8572",
+        "Numatic TBL8572 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "CRL8055",
+      "range": "FloorCare",
+      "type": "Szorowarka samojezdna NX1K",
+      "aliases": [
+        "CRL 8055",
+        "NX1K",
+        "ride on"
+      ],
+      "visual_search_terms": [
+        "Numatic CRL8055",
+        "Numatic CRL8055 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "CRL8072",
+      "range": "FloorCare",
+      "type": "Szorowarka samojezdna NX1K",
+      "aliases": [
+        "CRL 8072",
+        "NX1K",
+        "ride on"
+      ],
+      "visual_search_terms": [
+        "Numatic CRL8072",
+        "Numatic CRL8072 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "TVL850NX",
+      "range": "FloorCare",
+      "type": "Szorowarka samojezdna",
+      "aliases": [
+        "TVL 850 NX",
+        "TVL850",
+        "NX"
+      ],
+      "visual_search_terms": [
+        "Numatic TVL850NX",
+        "Numatic TVL850NX cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "NCC220NX",
+      "range": "FloorCare",
+      "type": "NuClean Compact scrubber",
+      "aliases": [
+        "NCC220-NX100",
+        "NCC220 NX",
+        "220NX"
+      ],
+      "visual_search_terms": [
+        "Numatic NCC220NX",
+        "Numatic NCC220NX cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "NCC440NX",
+      "range": "FloorCare",
+      "type": "NuClean Compact scrubber",
+      "aliases": [
+        "NCC440 NX",
+        "440NX"
+      ],
+      "visual_search_terms": [
+        "Numatic NCC440NX",
+        "Numatic NCC440NX cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "NCC440NXD",
+      "range": "FloorCare",
+      "type": "NuClean Compact scrubber",
+      "aliases": [
+        "NCC440 NX D",
+        "NCC440NX D"
+      ],
+      "visual_search_terms": [
+        "Numatic NCC440NXD",
+        "Numatic NCC440NXD cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "244NX-RC",
+      "range": "FloorCare",
+      "type": "Kompaktowa szorowarka",
+      "aliases": [
+        "244NX",
+        "244 NX RC",
+        "244NX RC"
+      ],
+      "visual_search_terms": [
+        "Numatic 244NX-RC",
+        "Numatic 244NX-RC cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR160",
+      "range": "HomeCare",
+      "type": "Odkurzacz suchy Henry",
+      "aliases": [
+        "HVR 160",
+        "Henry 160"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR160",
+        "Numatic HVR160 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HET160",
+      "range": "HomeCare",
+      "type": "Odkurzacz suchy Hetty",
+      "aliases": [
+        "HET 160",
+        "Hetty 160"
+      ],
+      "visual_search_terms": [
+        "Numatic HET160",
+        "Numatic HET160 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVX160",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry Xtra",
+      "aliases": [
+        "HVX 160",
+        "Henry Xtra 160"
+      ],
+      "visual_search_terms": [
+        "Numatic HVX160",
+        "Numatic HVX160 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVA160",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry Allergy HEPA",
+      "aliases": [
+        "HVA 160",
+        "Henry Allergy"
+      ],
+      "visual_search_terms": [
+        "Numatic HVA160",
+        "Numatic HVA160 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR160 ECO",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry Eco",
+      "aliases": [
+        "HVR160 ECO",
+        "HVR 160 ECO",
+        "Henry Eco"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR160 ECO",
+        "Numatic HVR160 ECO cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HET160 ECO",
+      "range": "HomeCare",
+      "type": "Odkurzacz Hetty Eco",
+      "aliases": [
+        "HET160 ECO",
+        "HET 160 ECO",
+        "Hetty Eco"
+      ],
+      "visual_search_terms": [
+        "Numatic HET160 ECO",
+        "Numatic HET160 ECO cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "GVE370",
+      "range": "HomeCare",
+      "type": "Odkurzacz piorący / mokro-sucho George",
+      "aliases": [
+        "GVE 370",
+        "George"
+      ],
+      "visual_search_terms": [
+        "Numatic GVE370",
+        "Numatic GVE370 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HWV370",
+      "range": "HomeCare",
+      "type": "Odkurzacz piorący Henry Wash",
+      "aliases": [
+        "HWV 370",
+        "Henry Wash"
+      ],
+      "visual_search_terms": [
+        "Numatic HWV370",
+        "Numatic HWV370 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "CVC370",
+      "range": "HomeCare",
+      "type": "Odkurzacz mokro-sucho Charles",
+      "aliases": [
+        "CVC 370",
+        "Charles"
+      ],
+      "visual_search_terms": [
+        "Numatic CVC370",
+        "Numatic CVC370 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR200",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry",
+      "aliases": [
+        "HVR 200",
+        "Henry 200"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR200",
+        "Numatic HVR200 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HET200",
+      "range": "HomeCare",
+      "type": "Odkurzacz Hetty",
+      "aliases": [
+        "HET 200",
+        "Hetty 200"
+      ],
+      "visual_search_terms": [
+        "Numatic HET200",
+        "Numatic HET200 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR170",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry 170",
+      "aliases": [
+        "HVR 170",
+        "Henry 170"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR170",
+        "Numatic HVR170 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR170 HEPA",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry 170 HEPA",
+      "aliases": [
+        "HVR170HEPA",
+        "HVR 170 HEPA"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR170 HEPA",
+        "Numatic HVR170 HEPA cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR240",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry 240",
+      "aliases": [
+        "HVR 240",
+        "Henry 240"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR240",
+        "Numatic HVR240 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HEN100",
+      "range": "HomeCare",
+      "type": "Odkurzacz bezprzewodowy Henry Quick",
+      "aliases": [
+        "Henry Quick",
+        "HEN 100"
+      ],
+      "visual_search_terms": [
+        "Numatic HEN100",
+        "Numatic HEN100 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HTY100",
+      "range": "HomeCare",
+      "type": "Odkurzacz bezprzewodowy Hetty Quick",
+      "aliases": [
+        "Hetty Quick",
+        "HTY 100"
+      ],
+      "visual_search_terms": [
+        "Numatic HTY100",
+        "Numatic HTY100 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "RSV150",
+      "range": "CleanCare",
+      "type": "Odkurzacz plecakowy przewodowy",
+      "aliases": [
+        "RSV 150",
+        "RSV150 HEPA"
+      ],
+      "visual_search_terms": [
+        "Numatic RSV150",
+        "Numatic RSV150 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "RSB150NX",
+      "range": "CleanCare",
+      "type": "Odkurzacz plecakowy bateryjny NX300",
+      "aliases": [
+        "RSB 150 NX",
+        "RSB150NX HEPA",
+        "NX300"
+      ],
+      "visual_search_terms": [
+        "Numatic RSB150NX",
+        "Numatic RSB150NX cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "NQS250",
+      "range": "CleanCare",
+      "type": "Odkurzacz komercyjny stalowy",
+      "aliases": [
+        "NQS 250"
+      ],
+      "visual_search_terms": [
+        "Numatic NQS250",
+        "Numatic NQS250 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "NQS250B",
+      "range": "CleanCare",
+      "type": "Odkurzacz komercyjny stalowy z dmuchawą",
+      "aliases": [
+        "NQS 250 B"
+      ],
+      "visual_search_terms": [
+        "Numatic NQS250B",
+        "Numatic NQS250B cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "NVQ240",
+      "range": "CleanCare",
+      "type": "Odkurzacz komercyjny",
+      "aliases": [
+        "NVQ 240"
+      ],
+      "visual_search_terms": [
+        "Numatic NVQ240",
+        "Numatic NVQ240 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "NVQ370",
+      "range": "CleanCare",
+      "type": "Odkurzacz komercyjny",
+      "aliases": [
+        "NVQ 370"
+      ],
+      "visual_search_terms": [
+        "Numatic NVQ370",
+        "Numatic NVQ370 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "NVQ380",
+      "range": "CleanCare",
+      "type": "Odkurzacz komercyjny Structofoam",
+      "aliases": [
+        "NVQ 380"
+      ],
+      "visual_search_terms": [
+        "Numatic NVQ380",
+        "Numatic NVQ380 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "WV1800DH",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy mokry",
+      "aliases": [
+        "WV 1800 DH"
+      ],
+      "visual_search_terms": [
+        "Numatic WV1800DH",
+        "Numatic WV1800DH cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD1800DH",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy mokro-sucho",
+      "aliases": [
+        "WVD 1800 DH"
+      ],
+      "visual_search_terms": [
+        "Numatic WVD1800DH",
+        "Numatic WVD1800DH cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "WV1800AP",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy z pompą",
+      "aliases": [
+        "WV 1800 AP"
+      ],
+      "visual_search_terms": [
+        "Numatic WV1800AP",
+        "Numatic WV1800AP cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD1800AP",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy mokro-sucho z pompą",
+      "aliases": [
+        "WVD 1800 AP"
+      ],
+      "visual_search_terms": [
+        "Numatic WVD1800AP",
+        "Numatic WVD1800AP cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD2000DH",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy mokro-sucho",
+      "aliases": [
+        "WVD 2000 DH"
+      ],
+      "visual_search_terms": [
+        "Numatic WVD2000DH",
+        "Numatic WVD2000DH cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD2000AP",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy mokro-sucho z pompą",
+      "aliases": [
+        "WVD 2000 AP"
+      ],
+      "visual_search_terms": [
+        "Numatic WVD2000AP",
+        "Numatic WVD2000AP cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "CV900",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy",
+      "aliases": [
+        "CV 900"
+      ],
+      "visual_search_terms": [
+        "Numatic CV900",
+        "Numatic CV900 cleaning machine"
+      ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "CVD900",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy dwusilnikowy",
+      "aliases": [
+        "CVD 900"
+      ],
+      "visual_search_terms": [
+        "Numatic CVD900",
+        "Numatic CVD900 cleaning machine"
+      ]
+    }
+  ]
+}
