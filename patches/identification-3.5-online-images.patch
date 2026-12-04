@@ -1,0 +1,126 @@
+--- a/app/src/main/java/pl/cleantech/app/MainActivity.kt
++++ b/app/src/main/java/pl/cleantech/app/MainActivity.kt
+@@ -43,6 +43,12 @@
+ import com.google.mlkit.vision.barcode.common.Barcode
+ import androidx.lifecycle.lifecycleScope
+ import kotlinx.coroutines.launch
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.withContext
++import org.json.JSONObject
++import java.net.HttpURLConnection
++import java.net.URL
++import java.net.URLEncoder
+ import androidx.activity.ComponentActivity
+ import androidx.activity.compose.setContent
+ import androidx.activity.compose.rememberLauncherForActivityResult
+@@ -61,6 +67,46 @@
+ import androidx.compose.ui.platform.LocalClipboardManager
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.text.AnnotatedString
++
++private data class OnlineMachineImage(
++    val title: String,
++    val thumbnailUrl: String,
++    val pageUrl: String,
++    val license: String,
++    val artist: String
++)
++
++/** Public Wikimedia Commons search. Only search terms leave the device; the user's photo is never uploaded. */
++private suspend fun searchOnlineMachineImages(query: String): List<OnlineMachineImage> = withContext(Dispatchers.IO) {
++    val encoded = URLEncoder.encode(query, "UTF-8")
++    val endpoint = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=$encoded&gsrnamespace=6&gsrlimit=8&prop=imageinfo|info&inprop=url&iiprop=url|extmetadata&iiurlwidth=480&format=json"
++    val connection = (URL(endpoint).openConnection() as HttpURLConnection).apply {
++        requestMethod = "GET"
++        connectTimeout = 12000
++        readTimeout = 15000
++        setRequestProperty("User-Agent", "AML-CleanTech-by-GAEL/3.5 (Android app)")
++    }
++    try {
++        if (connection.responseCode !in 200..299) throw IllegalStateException("Serwis zdjęć zwrócił HTTP ${connection.responseCode}")
++        val body = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
++        val pages = JSONObject(body).optJSONObject("query")?.optJSONObject("pages") ?: return@withContext emptyList()
++        val results = mutableListOf<OnlineMachineImage>()
++        val keys = pages.keys()
++        while (keys.hasNext()) {
++            val page = pages.optJSONObject(keys.next()) ?: continue
++            val info = page.optJSONArray("imageinfo")?.optJSONObject(0) ?: continue
++            val meta = info.optJSONObject("extmetadata")
++            fun metaValue(key: String): String = meta?.optJSONObject(key)?.optString("value", "")
++                ?.replace(Regex("<[^>]*>"), "")?.replace("&amp;", "&")?.trim().orEmpty()
++            val thumb = info.optString("thumburl", "")
++            val pageUrl = info.optString("descriptionurl", "")
++            if (thumb.isNotBlank() && pageUrl.startsWith("https://")) {
++                results += OnlineMachineImage(page.optString("title", "Zdjęcie maszyny"), thumb, pageUrl, metaValue("LicenseShortName"), metaValue("Artist"))
++            }
++        }
++        results
++    } finally { connection.disconnect() }
++}
+ 
+ private fun barcodeFormatLabel(format: Int): String = when (format) {
+@@ -1773,6 +1819,9 @@
+     var currentVisualHash by remember { mutableStateOf("") }
+     var ocrMatches by remember { mutableStateOf<List<Machine>>(emptyList()) }
+     var visualGroups by remember { mutableStateOf<List<String>>(emptyList()) }
++    var onlineImages by remember { mutableStateOf<List<OnlineMachineImage>>(emptyList()) }
++    var onlineImageStatus by remember { mutableStateOf("Zdjęcia online są opcjonalnymi materiałami porównawczymi.") }
++    var onlineImageLoading by remember { mutableStateOf(false) }
+     var catalogSearch by remember { mutableStateOf("") }
+     var processing by remember { mutableStateOf(false) }
+     var ocrStatus by remember { mutableStateOf("Zrób zdjęcie tabliczki znamionowej albo całej maszyny.") }
+@@ -2217,6 +2266,41 @@
+                             TextButton(onClick = { onSelectMachine(machine) }) { Text("${machine.brand} ${machine.model} • ${machine.productGroup}") }
+                         }
+                     }
++                    OutlinedButton(
++                        enabled = !onlineImageLoading,
++                        modifier = Modifier.fillMaxWidth(),
++                        onClick = {
++                            val query = listOf(ocrManufacturer, ocrModel).filter { it.isNotBlank() }.joinToString(" ")
++                                .ifBlank {
++                                    val firstCandidate = ocrMatches.firstOrNull()
++                                    if (firstCandidate != null) "${firstCandidate.brand} ${firstCandidate.model}"
++                                    else if (visualGroups.isNotEmpty()) "TASKI ${visualGroups.first()} cleaning machine"
++                                    else "TASKI scrubber dryer floor cleaning machine"
++                                }
++                            onlineImageLoading = true
++                            onlineImageStatus = "Wyszukiwanie zdjęć referencyjnych: $query"
++                            scope.launch {
++                                try {
++                                    onlineImages = searchOnlineMachineImages(query)
++                                    onlineImageStatus = if (onlineImages.isEmpty()) "Nie znaleziono zdjęć. Spróbuj wpisać producenta lub model w polach OCR." else "Znaleziono ${onlineImages.size} zdjęć. To materiały porównawcze, nie potwierdzenie modelu."
++                                } catch (e: Exception) {
++                                    onlineImageStatus = "Nie udało się pobrać zdjęć: ${e.message ?: "brak połączenia"}. Analiza lokalna nadal działa."
++                                } finally { onlineImageLoading = false }
++                            }
++                        }
++                    ) { Text(if (onlineImageLoading) "Wyszukiwanie…" else "Wyszukaj zdjęcia referencyjne w internecie") }
++                    Text(onlineImageStatus, style = MaterialTheme.typography.bodySmall)
++                    onlineImages.forEach { image ->
++                        Column(Modifier.fillMaxWidth().clickable {
++                            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(image.pageUrl))) }
++                        }.padding(vertical = 4.dp)) {
++                            Text(image.title.removePrefix("File:"), style = MaterialTheme.typography.bodyMedium)
++                            Text("Źródło: Wikimedia Commons${if (image.license.isNotBlank()) " • Licencja: ${image.license}" else " • sprawdź licencję na stronie źródłowej"}", style = MaterialTheme.typography.bodySmall)
++                            if (image.artist.isNotBlank()) Text("Autor: ${image.artist.take(180)}", style = MaterialTheme.typography.bodySmall)
++                            Text("Otwórz stronę zdjęcia", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
++                        }
++                        HorizontalDivider()
++                    }
+                 }
+             }
+         }
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -12,8 +12,8 @@
+         applicationId = "pl.cleantech.app"
+         minSdk = 26
+         targetSdk = 35
+-        versionCode = 34
+-        versionName = "3.3.0-alpha"
++        versionCode = 36
++        versionName = "3.5.0-alpha"
+     }
+     buildFeatures { compose = true }
+ }
