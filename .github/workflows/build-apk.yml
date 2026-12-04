@@ -82,6 +82,13 @@ jobs:
           echo "Applied Wikimedia Commons reference-image search (search terms only; source photo stays on device)."
           grep -n -E 'searchOnlineMachineImages|versionName' app/src/main/java/pl/cleantech/app/MainActivity.kt app/build.gradle.kts
 
+      - name: Add online reference thumbnails
+        run: |
+          cd "$RUNNER_TEMP/aml33"
+          git apply --check "$GITHUB_WORKSPACE/patches/identification-3.5-thumbnails.patch"
+          git apply "$GITHUB_WORKSPACE/patches/identification-3.5-thumbnails.patch"
+          echo "Online reference images now render as thumbnails."
+
       - name: Diagnose Kotlin source errors
         run: |
           cd "$RUNNER_TEMP/aml33"
