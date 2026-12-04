@@ -78,7 +78,7 @@ ui_anchor = '                    onlineImages.forEach { image ->\n'
 if "Zapisz pakiet zdjęć porównawczych" not in source:
     if ui_anchor not in source: raise SystemExit("Cannot find online image result list")
     batch_ui = r'''                    val bulkTargetMachine = machineCatalog.firstOrNull {
-                        "\${it.brand} \${it.model}".equals(onlineReferenceTarget.trim(), ignoreCase = true)
+                        "${it.brand} ${it.model}".equals(onlineReferenceTarget.trim(), ignoreCase = true)
                     }
                     val reusableOnlineImages = onlineImages.filter { isReusableCommonsLicense(it.license) }.take(12)
                     Button(
@@ -92,7 +92,7 @@ if "Zapisz pakiet zdjęć porównawczych" not in source:
                                 var failed = 0
                                 val directory = File(context.filesDir, "machine-reference-online").apply { mkdirs() }
                                 reusableOnlineImages.forEach { image ->
-                                    val target = File(directory, "\${UUID.randomUUID()}.jpg")
+                                    val target = File(directory, "${UUID.randomUUID()}.jpg")
                                     try {
                                         val hash = saveOnlineMachineReference(image.thumbnailUrl, target)
                                         val angle = inferReferenceViewFromTitle(image.title).let {
@@ -101,23 +101,23 @@ if "Zapisz pakiet zdjęć porównawczych" not in source:
                                         dao.insertMachineImageReference(
                                             MachineImageReferenceEntity(
                                                 UUID.randomUUID().toString(),
-                                                "\${selected.brand.lowercase()}|\${selected.model.lowercase()}",
+                                                "${selected.brand.lowercase()}|${selected.model.lowercase()}",
                                                 target.absolutePath, "REFERENCE", "", "",
-                                                "Referencja online: \${image.title} • Wikimedia Commons • licencja: \${image.license} • autor: \${image.artist} • \${image.pageUrl}",
+                                                "Referencja online: ${image.title} • Wikimedia Commons • licencja: ${image.license} • autor: ${image.artist} • ${image.pageUrl}",
                                                 viewAngle = angle, visualHash = hash
                                             )
                                         )
                                         saved++
                                     } catch (_: Exception) { target.delete(); failed++ }
                                 }
-                                statusMessage = "Zapisano $saved zdjęć porównawczych dla \${selected.brand} \${selected.model}." +
+                                statusMessage = "Zapisano $saved zdjęć porównawczych dla ${selected.brand} ${selected.model}." +
                                     if (failed > 0) " Nie udało się pobrać: $failed." else ""
                                 onlineImageStatus = statusMessage
                                 onlineBulkSaving = false
                             }
                         }
                     ) {
-                        Text(if (onlineBulkSaving) "Pobieranie zdjęć…" else "Zapisz pakiet zdjęć porównawczych (\${reusableOnlineImages.size})")
+                        Text(if (onlineBulkSaving) "Pobieranie zdjęć…" else "Zapisz pakiet zdjęć porównawczych (${reusableOnlineImages.size})")
                     }
                     Text("Pobierane są tylko obrazy z rozpoznaną licencją CC lub domeną publiczną; autor, licencja i źródło są zachowywane.", style = MaterialTheme.typography.bodySmall)
 '''
@@ -132,8 +132,8 @@ source = source.replace(
     ') { Text(if (isReusableCommonsLicense(image.license)) "Zapisz jako referencję dla wybranego modelu" else "Licencja niepotwierdzona – pobieranie wyłączone") }', 1
 )
 source = source.replace(
-    '"Referencja online: \${image.title} • Wikimedia Commons • \${image.pageUrl}",',
-    '"Referencja online: \${image.title} • Wikimedia Commons • licencja: \${image.license} • autor: \${image.artist} • \${image.pageUrl}",', 1
+    '"Referencja online: ${image.title} • Wikimedia Commons • ${image.pageUrl}",',
+    '"Referencja online: ${image.title} • Wikimedia Commons • licencja: ${image.license} • autor: ${image.artist} • ${image.pageUrl}",', 1
 )
 main.write_text(source, encoding="utf-8")
 source = main.read_text(encoding="utf-8")
@@ -164,7 +164,7 @@ if "Pobierz oficjalne schematy OEM NUC 244NX" not in source:
                                     nuc244NxOfficialDiagrams.forEach { resource ->
                                         if (diagrams.any { it.machineId == selectedMachineId && it.source == resource.url }) skipped++
                                         else {
-                                            val target = File(directory, "NUC244NX_\${UUID.randomUUID()}.pdf")
+                                            val target = File(directory, "NUC244NX_${UUID.randomUUID()}.pdf")
                                             try {
                                                 downloadOfficialNumaticDiagram(resource.url, target)
                                                 dao.saveTechnicalDiagram(TechnicalDiagramEntity(
