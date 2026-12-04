@@ -90,15 +90,23 @@ jobs:
           git apply "$GITHUB_WORKSPACE/patches/identification-3.5-thumbnails.patch"
           echo "Online reference images now render as thumbnails."
 
-      - name: Package ALFA 3.5 source ZIP
+      - name: Apply ALFA 3.6 online reference integration
+        run: |
+          cd "$RUNNER_TEMP/aml33"
+          git apply --check "$GITHUB_WORKSPACE/patches/identification-3.6-online-reference.patch"
+          git apply "$GITHUB_WORKSPACE/patches/identification-3.6-online-reference.patch"
+          echo "Online reference images can now be downloaded, assigned to a manually confirmed catalog model, and compared in later local scans."
+          grep -n -E 'saveOnlineMachineReference|onlineReferenceTarget|versionName' app/src/main/java/pl/cleantech/app/MainActivity.kt app/build.gradle.kts
+
+      - name: Package ALFA 3.6 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.5-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.6-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.5-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.5-source.zip
+          name: AML-CleanTech-by-GAEL-ALFA-3.6-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.6-source.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -161,7 +169,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.5-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.6-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
