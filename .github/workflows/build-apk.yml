@@ -170,6 +170,11 @@ jobs:
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.12-online-search.py" "$RUNNER_TEMP/aml33"
           grep -n -E 'searchOnlineMachineImagesMulti|versionName' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
+      - name: Integrate Numatic catalog into Room and OCR matching
+        run: |
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.13-numatic-integration.py" "$RUNNER_TEMP/aml33"
+          grep -n -E "loadNumaticMachinesFromAssets|storedAliases|ALFA 3.13" "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt"
+
       - name: Package Numatic machine recognition catalog
         run: |
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.13-numatic-db.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
