@@ -67,6 +67,13 @@ jobs:
           print("Applied Kotlin source fixes.")
           PY
 
+      - name: Apply ALFA 3.4 identification improvements
+        run: |
+          cd "$RUNNER_TEMP/aml33"
+          git apply "$GITHUB_WORKSPACE/patches/identification-3.4.patch"
+          echo "Applied OCR manufacturer fallback and expanded visual category mapping."
+          grep -n -E 'detectedBrands|floor cleaning|versionName' app/src/main/java/pl/cleantech/app/MainActivity.kt app/build.gradle.kts
+
       - name: Diagnose Kotlin source errors
         run: |
           cd "$RUNNER_TEMP/aml33"
