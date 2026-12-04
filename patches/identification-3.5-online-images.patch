@@ -117,8 +117,8 @@
          applicationId = "pl.cleantech.app"
          minSdk = 26
          targetSdk = 35
--        versionCode = 34
--        versionName = "3.3.0-alpha"
+-        versionCode = 35
+-        versionName = "3.4.0-alpha"
 +        versionCode = 36
 +        versionName = "3.5.0-alpha"
      }
