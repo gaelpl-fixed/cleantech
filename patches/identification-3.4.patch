@@ -1,0 +1,111 @@
+--- a/app/src/main/java/pl/cleantech/app/MainActivity.kt
++++ b/app/src/main/java/pl/cleantech/app/MainActivity.kt
+@@ -1505,7 +1505,7 @@
+  */
+ private fun findOcrMachineMatches(text: String, catalog: List<Machine>): List<Machine> {
+     if (normalizeIdentificationText(text).isBlank()) return emptyList()
+-    return catalog.mapNotNull { machine ->
++    val exactModelMatches = catalog.mapNotNull { machine ->
+         val modelAliases = machine.model.split(Regex("[/,|()]"))
+             .map { normalizeIdentificationText(it) }
+             .filter { it.length >= 3 }
+@@ -1516,6 +1516,14 @@
+         .thenByDescending { it.third.length })
+         .map { it.first }
+         .distinctBy { "${it.brand}|${it.model}" }
++
++    // If the plate/logo reveals the manufacturer but not the model, return that
++    // manufacturer's catalog entries as candidates instead of showing no result.
++    // These are explicitly candidates, never a confirmed model identification.
++    if (exactModelMatches.isNotEmpty()) return exactModelMatches
++    val detectedBrands = catalog.map { it.brand }.distinct().filter { containsOcrPhrase(text, it) }
++    return detectedBrands.flatMap { brand -> catalog.filter { it.brand == brand } }
++        .distinctBy { "${it.brand}|${it.model}" }
+ }
+ 
+ 
+@@ -1556,15 +1564,44 @@
+ 
+ private fun inferProductGroupsFromLabels(labels: List<String>): List<String> {
+     val words = labels.joinToString(" ").lowercase()
+-    return buildList {
+-        if (listOf("scrubber", "floor cleaner", "floor cleaning", "cleaning machine").any { it in words }) add("Szorowarki")
+-        if (listOf("sweeper", "sweeping machine").any { it in words }) add("Zamiatarki")
+-        if (listOf("vacuum", "vacuum cleaner").any { it in words }) add("Odkurzacze")
+-        if (listOf("polisher", "floor buffer", "buffer machine").any { it in words }) add("Polerki / maszyny jednotarczowe")
+-        if (listOf("pressure washer", "power washer").any { it in words }) add("Myjki ciśnieniowe")
+-        if (listOf("steam cleaner", "steamer").any { it in words }) add("Parownice")
+-        if (listOf("carpet cleaner", "carpet extractor").any { it in words }) add("Ekstrakcyjne do wykładzin")
+-    }.distinct()
++    val groups = linkedSetOf<String>()
++    fun has(vararg terms: String) = terms.any { it in words }
++
++    // ML Kit's bundled image-labeling model is a generic scene classifier, not a
++    // cleaner-specific model. Map its broad English labels and common synonyms
++    // to catalog families, and keep the result clearly marked as a suggestion.
++    if (has("scrubber", "scrubber dryer", "floor scrubber", "floor cleaner", "floor cleaning", "floor machine", "cleaning machine", "floor washing", "podłog", "szorowark")) {
++        groups += "Szorowarki"
++    }
++    if (has("sweeper", "sweeping machine", "street sweeper", "floor sweeper", "zamiatark")) {
++        groups += "Zamiatarki"
++    }
++    if (has("vacuum", "vacuum cleaner", "industrial vacuum", "wet dry vacuum", "odkurzacz")) {
++        groups += "Odkurzacze"
++        if (has("industrial", "heavy duty", "factory")) groups += "Odkurzacze przemysłowe"
++    }
++    if (has("polisher", "floor buffer", "buffer machine", "single disc", "floor polishing", "polerk")) {
++        groups += "Polerki / maszyny jednotarczowe"
++    }
++    if (has("pressure washer", "power washer", "high pressure", "pressure cleaning", "myjka ciśnieniowa")) {
++        groups += "Myjki ciśnieniowe"
++    }
++    if (has("steam cleaner", "steam cleaning", "steamer", "parownica")) groups += "Parownice"
++    if (has("carpet cleaner", "carpet extractor", "upholstery cleaner", "spray extraction", "ekstraktor")) {
++        groups += "Ekstrakcyjne do wykładzin"
++    }
++    if (has("robot", "autonomous", "autonomous robot", "robotic cleaner")) groups += "Maszyny autonomiczne"
++    if (has("combination machine", "sweeper scrubber", "sweeping scrubber", "zamiatająco-szorują")) {
++        groups += "Maszyny zamiatająco-szorujące"
++    }
++
++    // Generic labels such as "floor", "machine" or "vehicle" are not enough
++    // to name a model. A floor-only clue can, however, safely narrow to floor-care families.
++    if (groups.isEmpty() && has("floor", "flooring", "hard surface", "podłoga")) {
++        groups += "Szorowarki"
++        groups += "Polerki / maszyny jednotarczowe"
++    }
++    return groups.toList()
+ }
+ 
+ private fun loadIdentificationPreview(context: Context, uri: Uri): Bitmap? = try {
+@@ -1776,7 +1813,7 @@
+     var catalogSearch by remember { mutableStateOf("") }
+     var processing by remember { mutableStateOf(false) }
+     var ocrStatus by remember { mutableStateOf("Zrób zdjęcie tabliczki znamionowej albo całej maszyny.") }
+-    var labelStatus by remember { mutableStateOf("Analiza wyglądu pomaga zawęzić grupę urządzeń; nie rozpoznaje pewnie konkretnego modelu.") }
++    var labelStatus by remember { mutableStateOf("Analiza ML Kit zawęża grupę urządzeń. To model ogólnego obrazu, nie klasyfikator konkretnych maszyn — sugestie wymagają potwierdzenia.") }
+     var ocrDone by remember { mutableStateOf(true) }
+     var labelsDone by remember { mutableStateOf(true) }
+     var cropLeft by remember { mutableStateOf(0f) }
+@@ -2197,7 +2234,7 @@
+                         Text("Puste pole oznacza brak bezpiecznej sugestii. Aplikacja nie dopisuje brakujących danych i nie traktuje odczytu jako potwierdzenia wariantu.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
+                     }
+                     if (ocrMatches.isNotEmpty()) {
+-                        Text("Kandydaci na podstawie pełnych oznaczeń tekstowych — wybór wymaga potwierdzenia na tabliczce", style = MaterialTheme.typography.titleSmall)
++                        Text("Kandydaci na podstawie OCR (model lub producent) — wybór wymaga potwierdzenia na tabliczce", style = MaterialTheme.typography.titleSmall)
+                         ocrMatches.take(8).forEach { machine ->
+                             TextButton(onClick = { onSelectMachine(machine) }) { Text("${machine.brand} ${machine.model}") }
+                         }
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -12,8 +12,8 @@
+         applicationId = "pl.cleantech.app"
+         minSdk = 26
+         targetSdk = 35
+-        versionCode = 34
+-        versionName = "3.3.0-alpha"
++        versionCode = 35
++        versionName = "3.4.0-alpha"
+     }
+     buildFeatures { compose = true }
+ }
