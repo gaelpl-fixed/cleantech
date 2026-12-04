@@ -29,7 +29,7 @@ new = '''        val labelScore = if (union == 0) null else (overlap * 100 / uni
             familyScore?.let { it to 0.05f }
         )
         val weight = evidence.sumOf { it.second.toDouble() }.toFloat()
-        val combined = if (weight <= 0f) 0 else (evidence.sumOf { it.first * it.second } / weight).toInt()
+        val weighted = evidence.sumOf { it.first.toDouble() * it.second.toDouble() }\n        val combined = if (weight <= 0f) 0 else (weighted / weight.toDouble()).toInt()
         val hasStrongEvidence = exactOcrModel || (visualScore != null && visualScore >= 55) ||
             (labelScore != null && labelScore >= 30 && familyScore != null)
         if (hasStrongEvidence && combined >= 40) ReferenceMatch(machine, labelScore, visualScore, combined) else null'''
