@@ -1,4 +1,5 @@
 name: Build AML CleanTech APK
+# Build 3.5 after correcting the versionCode/versionName patch context
 
 on:
   workflow_dispatch:
