@@ -19,6 +19,14 @@ jobs:
         run: |
           unzip -q AML_CleanTech_by_GAEL_ALFA_3.3_CLOUD_BUILD.zip -d "$RUNNER_TEMP/aml33"
 
+      - name: Export extracted source for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: AML-CleanTech-3.3-source-inspection
+          path: ${{ runner.temp }}/aml33/
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Patch Kotlin compilation errors
         run: |
           python3 - <<'PY'
