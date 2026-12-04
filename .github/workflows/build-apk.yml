@@ -19,6 +19,18 @@ jobs:
         run: |
           unzip -q AML_CleanTech_by_GAEL_ALFA_3.3_CLOUD_BUILD.zip -d "$RUNNER_TEMP/aml33"
 
+      - name: Diagnose Kotlin source errors
+        run: |
+          cd "$RUNNER_TEMP/aml33"
+          echo '--- MainActivity declarations and function context ---'
+          grep -n -E 'selectedMachineId|recordTypeExpanded|recordType|recordTypes|fun MainActivity|@Composable' app/src/main/java/pl/cleantech/app/MainActivity.kt | head -100
+          echo '--- MainActivity 360-410 ---'
+          sed -n '360,410p' app/src/main/java/pl/cleantech/app/MainActivity.kt
+          echo '--- MainActivity 820-870 ---'
+          sed -n '820,870p' app/src/main/java/pl/cleantech/app/MainActivity.kt
+          echo '--- ServiceReminderWorker ---'
+          nl -ba app/src/main/java/pl/cleantech/app/ServiceReminderWorker.kt | sed -n '1,100p'
+
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
