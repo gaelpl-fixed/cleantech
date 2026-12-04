@@ -7,7 +7,10 @@
     "https://numatic.com/our-products/",
     "https://numatic.com/our-products/floorcare/",
     "https://numaticsupport.com/nu-assist/",
-    "https://cdn.numatic.com/wp-content/uploads/Full-Range-Global-Catalogue-1.pdf"
+    "https://cdn.numatic.com/wp-content/uploads/Full-Range-Global-Catalogue-1.pdf",
+    "https://numaticsupport.com/technical-documents/nuc244nx/",
+    "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf",
+    "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Jul-2024.pdf"
   ],
   "matching_notes": "Aliases are OCR/search hints, not visual ground truth. Exact model confirmation should prioritize rating-plate OCR and then visual similarity. Variants may differ by market.",
   "models": [
@@ -852,6 +855,148 @@
         "Numatic CVD900",
         "Numatic CVD900 cleaning machine"
       ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "range": "FloorCare",
+      "type": "Kompaktowa pionowa szorowarka akumulatorowa",
+      "aliases": [
+        "NUC244NX",
+        "NUC 244 NX",
+        "244NX",
+        "244 NX",
+        "244 NX-R",
+        "Numatic 244"
+      ],
+      "visual_search_terms": [
+        "Numatic NUC 244NX front view",
+        "Numatic NUC 244NX rear view",
+        "Numatic NUC 244NX left side view",
+        "Numatic NUC 244NX right side view",
+        "Numatic NUC 244NX handle controls close up",
+        "Numatic NUC 244NX clean water tank",
+        "Numatic NUC 244NX recovery tank",
+        "Numatic NUC 244NX brush deck underside",
+        "Numatic NUC 244NX squeegee assembly",
+        "Numatic NUC 244NX battery compartment",
+        "Numatic NUC 244NX nameplate serial number",
+        "Numatic NUC 244NX in use"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NUC244NX scrubber dryer front full machine"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NUC244NX scrubber dryer rear view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic NUC244NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic NUC244NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic NUC244NX handle controls close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic NUC244NX waste recovery tank"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic NUC244NX clean water tank"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NUC244NX brush deck underside"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NUC244NX squeegee assembly"
+        },
+        {
+          "view": "battery",
+          "query": "Numatic NUC244NX battery compartment"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NUC244NX rating plate serial number"
+        },
+        {
+          "view": "in-use",
+          "query": "Numatic NUC244NX floor scrubber in use"
+        }
+      ],
+      "technical_documents": [
+        {
+          "name": "Technical Support / exploded drawings / videos",
+          "url": "https://numaticsupport.com/technical-documents/nuc244nx/",
+          "kind": "support-hub"
+        },
+        {
+          "name": "Official NUC244NX exploded drawing EXP-001060",
+          "url": "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf",
+          "kind": "exploded-parts-pdf"
+        },
+        {
+          "name": "Detailed exploded diagram July 2024",
+          "url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Jul-2024.pdf",
+          "kind": "exploded-parts-pdf"
+        },
+        {
+          "name": "General exploded drawing DRW-35252",
+          "url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Feb-2024.pdf",
+          "kind": "general-assembly"
+        },
+        {
+          "name": "Handle assembly DRW-35076",
+          "url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Jul-2024.pdf#page=2",
+          "kind": "handle-assembly"
+        },
+        {
+          "name": "Mid section assembly DRW-31385",
+          "url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Jul-2024.pdf#page=3",
+          "kind": "mid-section"
+        },
+        {
+          "name": "Base assembly DRW-35236",
+          "url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Jul-2024.pdf#page=4",
+          "kind": "base-assembly"
+        }
+      ],
+      "parts_reference": [
+        {
+          "part": "913337",
+          "name": "Handle assembly"
+        },
+        {
+          "part": "913827",
+          "name": "Waste water tank kit complete"
+        },
+        {
+          "part": "913686",
+          "name": "Battery 36.8700"
+        },
+        {
+          "part": "910931",
+          "name": "Hose 600mm complete"
+        },
+        {
+          "part": "913830",
+          "name": "Squeegee assembly"
+        },
+        {
+          "part": "913432",
+          "name": "Base assembly"
+        }
+      ],
+      "matching_notes": "Do not confuse NUC 244NX with NUC244NX-RC/244NX-R. Confirm suffix and rating plate separately. Image queries are search prompts, not bundled photographs; download/cache only when source licensing and network policy permit."
     }
   ]
 }
