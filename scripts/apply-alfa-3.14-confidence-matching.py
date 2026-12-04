@@ -52,8 +52,8 @@ main.write_text(source, encoding="utf-8")
 
 build = root / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
-config, c1 = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 45", config, count=1)
-config, c2 = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.14.0-alpha"', config, count=1)
+config, c1 = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 45", config, count=1)
+config, c2 = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.14.0-alpha"', config, count=1)
 if c1 != 1 or c2 != 1:
     raise SystemExit("Could not safely update ALFA 3.14 version metadata.")
 build.write_text(config, encoding="utf-8")
