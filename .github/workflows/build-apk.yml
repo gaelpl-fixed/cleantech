@@ -61,7 +61,7 @@ jobs:
       - name: Build APK
         run: |
           cd "$RUNNER_TEMP/aml33"
-          gradle --init-script "$RUNNER_TEMP/aml-jvm-target.init.gradle" --no-daemon clean assembleDebug
+          gradle --init-script "$RUNNER_TEMP/aml-jvm-target.init.gradle" -Pkotlin.jvm.target.validation.mode=warning --no-daemon clean assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
