@@ -1,0 +1,33 @@
+--- a/app/src/main/java/pl/cleantech/app/MainActivity.kt
++++ b/app/src/main/java/pl/cleantech/app/MainActivity.kt
+@@ -67,6 +67,7 @@
+ import androidx.compose.ui.platform.LocalClipboardManager
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.text.AnnotatedString
++import coil.compose.AsyncImage
+ 
+ private data class OnlineMachineImage(
+     val title: String,
+@@ -2294,6 +2295,12 @@
+                         Column(Modifier.fillMaxWidth().clickable {
+                             runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(image.pageUrl))) }
+                         }.padding(vertical = 4.dp)) {
++                            AsyncImage(
++                                model = image.thumbnailUrl,
++                                contentDescription = image.title,
++                                modifier = Modifier.fillMaxWidth().heightIn(max = 190.dp),
++                                contentScale = ContentScale.Fit
++                            )
+                             Text(image.title.removePrefix("File:"), style = MaterialTheme.typography.bodyMedium)
+                             Text("Źródło: Wikimedia Commons${if (image.license.isNotBlank()) " • Licencja: ${image.license}" else " • sprawdź licencję na stronie źródłowej"}", style = MaterialTheme.typography.bodySmall)
+                             if (image.artist.isNotBlank()) Text("Autor: ${image.artist.take(180)}", style = MaterialTheme.typography.bodySmall)
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -31,6 +31,7 @@
+     implementation("androidx.compose.ui:ui-tooling-preview")
+     implementation("androidx.compose.material3:material3")
+     implementation("androidx.compose.material:material-icons-extended")
++    implementation("io.coil-kt:coil-compose:2.7.0")
+     debugImplementation("androidx.compose.ui:ui-tooling")
+ 
+     implementation("androidx.room:room-runtime:2.6.1")
