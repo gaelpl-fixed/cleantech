@@ -10,11 +10,10 @@ assets = root / "app/src/main/assets"
 assets.mkdir(parents=True, exist_ok=True)
 shutil.copy2(source, assets / "numatic_models.json")
 
-# Keep the release version explicit for this catalog-packaging milestone.
 gradle = root / "app/build.gradle.kts"
 text = gradle.read_text(encoding="utf-8")
-text, c1 = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 44", text, count=1)
-text, c2 = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.13.0-alpha"', text, count=1)
+text, c1 = re.subn(r"versionCode[ ]*=[ ]*[0-9]+", "versionCode = 44", text, count=1)
+text, c2 = re.subn(r'versionName[ ]*=[ ]*"[^"]+"', 'versionName = "3.13.0-alpha"', text, count=1)
 if c1 != 1 or c2 != 1:
     raise SystemExit("Could not safely set ALFA 3.13 version metadata.")
 gradle.write_text(text, encoding="utf-8")
