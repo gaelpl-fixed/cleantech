@@ -184,7 +184,6 @@ ui = r'''                    HorizontalDivider()
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
 '''
-ui = ui.replaceAll("${", chr(36) + "{")
 rep(ui_anchor, ui, "Google Vision UI")
 main.write_text(source, encoding="utf-8")
 build = root / "app/build.gradle.kts"
