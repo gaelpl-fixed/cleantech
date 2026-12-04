@@ -193,7 +193,7 @@ jobs:
           sed -i 's/ALFA 3.14/ALFA 3.15/g' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt"
           grep -n -E 'isReusableCommonsLicense|Pobierz oficjalne schematy OEM|versionName' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
-      - name: Package ALFA 3.14 source ZIP
+      - name: Package ALFA 3.15 source ZIP
         run: |
           cd "$RUNNER_TEMP"
           zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.15-source.zip" aml33
@@ -201,7 +201,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AML-CleanTech-by-GAEL-ALFA-3.15-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.14-source.zip
+          path: AML-CleanTech-by-GAEL-ALFA-3.15-source.zip
           if-no-files-found: error
           retention-days: 14
 
