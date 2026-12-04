@@ -1,1 +1,111 @@
-PATCH_CONTENT_PLACEHOLDER
+--- a/app/src/main/java/pl/cleantech/app/MainActivity.kt
++++ b/app/src/main/java/pl/cleantech/app/MainActivity.kt
+@@ -109,6 +109,32 @@
+     } finally { connection.disconnect() }
+ }
+ 
++
++/** Downloads a selected Commons thumbnail and stores a local visual reference for a manually confirmed model. */
++private suspend fun saveOnlineMachineReference(url: String, target: File): String = withContext(Dispatchers.IO) {
++    require(url.startsWith("https://")) { "Dozwolone są wyłącznie bezpieczne adresy HTTPS." }
++    val connection = (URL(url).openConnection() as HttpURLConnection).apply {
++        requestMethod = "GET"
++        connectTimeout = 12000
++        readTimeout = 20000
++        setRequestProperty("User-Agent", "AML-CleanTech-by-GAEL/3.6 (Android app)")
++    }
++    try {
++        if (connection.responseCode !in 200..299) error("Serwer zdjęć zwrócił HTTP ${connection.responseCode}.")
++        val bytes = connection.inputStream.use { it.readBytes() }
++        require(bytes.isNotEmpty() && bytes.size <= 12 * 1024 * 1024) { "Plik zdjęcia jest pusty albo przekracza 12 MB." }
++        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
++            ?: error("Pobrany plik nie jest prawidłowym obrazem.")
++        try {
++            target.parentFile?.mkdirs()
++            FileOutputStream(target).use { output ->
++                check(bitmap.compress(Bitmap.CompressFormat.JPEG, 90, output)) { "Nie udało się zapisać obrazu." }
++            }
++            computeVisualHash(bitmap)
++        } finally { bitmap.recycle() }
++    } finally { connection.disconnect() }
++}
++
+ private fun barcodeFormatLabel(format: Int): String = when (format) {
+     Barcode.FORMAT_QR_CODE -> "QR Code"
+     Barcode.FORMAT_AZTEC -> "Aztec"
+@@ -1852,6 +1878,7 @@
+     var onlineImages by remember { mutableStateOf<List<OnlineMachineImage>>(emptyList()) }
+     var onlineImageStatus by remember { mutableStateOf("Zdjęcia online są opcjonalnymi materiałami porównawczymi.") }
+     var onlineImageLoading by remember { mutableStateOf(false) }
++    var onlineReferenceTarget by remember { mutableStateOf("") }
+     var catalogSearch by remember { mutableStateOf("") }
+     var processing by remember { mutableStateOf(false) }
+     var ocrStatus by remember { mutableStateOf("Zrób zdjęcie tabliczki znamionowej albo całej maszyny.") }
+@@ -2320,6 +2347,14 @@
+                         }
+                     ) { Text(if (onlineImageLoading) "Wyszukiwanie…" else "Wyszukaj zdjęcia referencyjne w internecie") }
+                     Text(onlineImageStatus, style = MaterialTheme.typography.bodySmall)
++                    OutlinedTextField(
++                        value = onlineReferenceTarget,
++                        onValueChange = { onlineReferenceTarget = it },
++                        modifier = Modifier.fillMaxWidth(),
++                        label = { Text("Potwierdzony model dla zdjęcia referencyjnego") },
++                        supportingText = { Text("Wpisz dokładnie producenta i model z katalogu, np. TASKI swingo 455.") },
++                        singleLine = true
++                    )
+                     onlineImages.forEach { image ->
+                         Column(Modifier.fillMaxWidth().clickable {
+                             runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(image.pageUrl))) }
+@@ -2334,6 +2369,39 @@
+                             Text("Źródło: Wikimedia Commons${if (image.license.isNotBlank()) " • Licencja: ${image.license}" else " • sprawdź licencję na stronie źródłowej"}", style = MaterialTheme.typography.bodySmall)
+                             if (image.artist.isNotBlank()) Text("Autor: ${image.artist.take(180)}", style = MaterialTheme.typography.bodySmall)
+                             Text("Otwórz stronę zdjęcia", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
++                            val selectedReferenceMachine = machineCatalog.firstOrNull {
++                                "${it.brand} ${it.model}".equals(onlineReferenceTarget.trim(), ignoreCase = true)
++                            }
++                            OutlinedButton(
++                                enabled = selectedReferenceMachine != null && !onlineImageLoading,
++                                modifier = Modifier.fillMaxWidth(),
++                                onClick = {
++                                    val selected = selectedReferenceMachine ?: return@OutlinedButton
++                                    scope.launch {
++                                        try {
++                                            val directory = File(context.filesDir, "machine-reference-online").apply { mkdirs() }
++                                            val target = File(directory, "${UUID.randomUUID()}.jpg")
++                                            val hash = saveOnlineMachineReference(image.thumbnailUrl, target)
++                                            dao.insertMachineImageReference(
++                                                MachineImageReferenceEntity(
++                                                    UUID.randomUUID().toString(),
++                                                    "${selected.brand.lowercase()}|${selected.model.lowercase()}",
++                                                    target.absolutePath,
++                                                    "REFERENCE",
++                                                    "",
++                                                    "",
++                                                    "Referencja online: ${image.title} • Wikimedia Commons • ${image.pageUrl}",
++                                                    viewAngle = "Widok ogólny",
++                                                    visualHash = hash
++                                                )
++                                            )
++                                            statusMessage = "Zapisano zdjęcie internetowe jako referencję ${selected.brand} ${selected.model}. Będzie używane w kolejnych porównaniach lokalnych."
++                                        } catch (e: Exception) {
++                                            statusMessage = "Nie udało się zapisać zdjęcia referencyjnego: ${e.message ?: "błąd pobierania"}"
++                                        }
++                                    }
++                                }
++                            ) { Text("Zapisz jako referencję dla wybranego modelu") }
+                         }
+                         HorizontalDivider()
+                     }
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -12,8 +12,8 @@
+         applicationId = "pl.cleantech.app"
+         minSdk = 26
+         targetSdk = 35
+-        versionCode = 36
+-        versionName = "3.5.0-alpha"
++        versionCode = 37
++        versionName = "3.6.0-alpha"
+     }
+     buildFeatures { compose = true }
+ }
