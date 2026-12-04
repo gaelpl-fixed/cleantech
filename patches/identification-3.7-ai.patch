@@ -1,0 +1,73 @@
+--- a/app/src/main/java/pl/cleantech/app/MainActivity.kt
++++ b/app/src/main/java/pl/cleantech/app/MainActivity.kt
+@@ -1568,27 +1568,44 @@
+  * a short fragment inside a serial number or another model is not sufficient.
+  * These candidates are never proof of machine identity.
+  */
+-private fun findOcrMachineMatches(text: String, catalog: List<Machine>): List<Machine> {
+-    if (normalizeIdentificationText(text).isBlank()) return emptyList()
+-    val exactModelMatches = catalog.mapNotNull { machine ->
+-        val modelAliases = machine.model.split(Regex("[/,|()]"))
+-            .map { normalizeIdentificationText(it) }
+-            .filter { it.length >= 3 }
+-        val matchedAlias = modelAliases.firstOrNull { containsOcrPhrase(text, it) } ?: return@mapNotNull null
+-        val brandMatch = containsOcrPhrase(text, machine.brand)
+-        Triple(machine, if (brandMatch) 2 else 1, matchedAlias)
+-    }.sortedWith(compareByDescending<Triple<Machine, Int, String>> { it.second }
+-        .thenByDescending { it.third.length })
+-        .map { it.first }
+-        .distinctBy { "${it.brand}|${it.model}" }
++private fun ocrEditDistance(a: String, b: String, limit: Int = 1): Int {
++    if (kotlin.math.abs(a.length - b.length) > limit) return limit + 1
++    var previous = IntArray(b.length + 1) { it }
++    for (i in a.indices) {
++        val current = IntArray(b.length + 1)
++        current[0] = i + 1
++        var rowMin = current[0]
++        for (j in b.indices) {
++            current[j + 1] = minOf(current[j] + 1, previous[j + 1] + 1, previous[j] + if (a[i] == b[j]) 0 else 1)
++            rowMin = minOf(rowMin, current[j + 1])
++        }
++        if (rowMin > limit) return limit + 1
++        previous = current
++    }
++    return previous[b.length]
++}
++
++/** OCR-tolerant candidate ranking. One-character OCR errors are allowed only for sufficiently long model tokens. */
++private fun findOcrMachineMatches(text: String, catalog: List<Machine>): List<Machine> {
++    val normalized = normalizeIdentificationText(text)
++    if (normalized.isBlank()) return emptyList()
++    val ocrTokens = normalized.split(Regex("\\s+")).filter { it.length >= 3 }.toSet()
++    val ranked = catalog.mapNotNull { machine ->
++        val aliases = machine.model.split(Regex("[/,|()]"))
++            .map { normalizeIdentificationText(it) }.filter { it.length >= 3 }
++        val exactAlias = aliases.firstOrNull { containsOcrPhrase(normalized, it) }
++        val fuzzyAlias = if (exactAlias == null) aliases.firstOrNull { alias ->
++            val parts = alias.split(Regex("\\s+")).filter { it.length >= 4 }
++            parts.isNotEmpty() && parts.all { expected -> ocrTokens.any { actual -> ocrEditDistance(expected, actual) <= 1 } }
++        } else null
++        val brand = containsOcrPhrase(normalized, machine.brand)
++        val alias = exactAlias ?: fuzzyAlias
++        if (alias != null) Triple(machine, (if (brand) 100 else 70) + (if (exactAlias != null) 20 else 0) + alias.length, alias) else null
++    }.sortedWith(compareByDescending<Triple<Machine, Int, String>> { it.second }.thenByDescending { it.third.length })
++        .map { it.first }.distinctBy { "${it.brand}|${it.model}" }
++    if (ranked.isNotEmpty()) return ranked
++    val detectedBrands = catalog.map { it.brand }.distinct().filter { containsOcrPhrase(normalized, it) }
++    return detectedBrands.flatMap { brand -> catalog.filter { it.brand == brand } }.distinctBy { "${it.brand}|${it.model}" }
+ }
+ 
+ 
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -12,8 +12,8 @@
+         applicationId = "pl.cleantech.app"
+         minSdk = 26
+         targetSdk = 35
+-        versionCode = 37
+-        versionName = "3.6.0-alpha"
++        versionCode = 38
++        versionName = "3.7.0-alpha"
+     }
+     buildFeatures { compose = true }
+ }
