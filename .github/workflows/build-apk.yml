@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.11 – offline-first machine identification
+# Build AML CleanTech ALFA 3.12 – automatic online image search
 
 on:
   workflow_dispatch:
@@ -165,15 +165,20 @@ jobs:
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.11-offline-ai.py" "$RUNNER_TEMP/aml33"
           grep -n -E 'inferProductGroupsFromLabels|versionName' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
-      - name: Package ALFA 3.11 source ZIP
+      - name: Apply ALFA 3.12 automatic online image search
+        run: |
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.12-online-search.py" "$RUNNER_TEMP/aml33"
+          grep -n -E 'searchOnlineMachineImagesMulti|versionName' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
+
+      - name: Package ALFA 3.12 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.11-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.12-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.11-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.11-source.zip
+          name: AML-CleanTech-by-GAEL-ALFA-3.12-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.12-source.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -236,7 +241,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.11-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.12-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
