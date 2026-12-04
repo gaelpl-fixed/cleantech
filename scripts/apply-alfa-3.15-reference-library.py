@@ -7,6 +7,7 @@ source = main.read_text(encoding="utf-8")
 helpers = r'''
 private fun isReusableCommonsLicense(value: String): Boolean {
     val license = value.lowercase().replace(" ", "")
+    if (license.contains("nc") || license.contains("nd")) return false
     return license.contains("cc0") || license.contains("publicdomain") ||
         license.contains("cc-by") || license.contains("ccby")
 }
