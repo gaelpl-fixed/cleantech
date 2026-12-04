@@ -61,7 +61,7 @@ private fun rankGoogleWebMachineCandidates(
             containsOcrPhrase(text, it) || containsOcrPhrase(urlText, it)
         }
         val brandHit = machineBrandSearchAliases(machine.brand).any { containsOcrPhrase(text, it) }
-        val officialHit = officialMachineDomains(machine.brand).any { domain ->
+        val officialHit = brandHit && officialMachineDomains(machine.brand).any { domain ->
             hosts.any { it == domain || it.endsWith(".$domain") }
         }
         if (!modelHit && !brandHit) return@mapNotNull null
@@ -74,9 +74,9 @@ private fun rankGoogleWebMachineCandidates(
         WebMachineCandidate(machine, score, evidence)
     }.sortedWith(compareByDescending<WebMachineCandidate> { it.score }
         .thenBy { it.machine.brand }.thenBy { it.machine.model })
-        .distinctBy { "\${it.machine.brand}|\${it.machine.model}" }.take(8)
+        .distinctBy { "@@{it.machine.brand}|@@{it.machine.model}".replace("@@", "$") }.take(8)
 }
-'''
+'''.replace("@@", "$")
     source = source[:end] + helpers + source[end:]
 
 start = source.find("                        val webSignal = normalizeIdentificationText(")
@@ -96,15 +96,15 @@ if loop_end < 0:
 loop_end += len("\n                            }")
 new_loop = '''                            webCandidates.forEach { candidate ->
                                 TextButton(onClick = { onSelectMachine(candidate.machine) }) {
-                                    Text("\${candidate.machine.brand} \${candidate.machine.model} • \${candidate.evidence} • sygnał \${candidate.score}/100")
+                                    Text("@@{candidate.machine.brand} @@{candidate.machine.model} • @@{candidate.evidence} • sygnał @@{candidate.score}/100")
                                 }
-                            }'''
+                            }'''.replace("@@", "$")
 source = source[:loop_start] + new_loop + source[loop_end:]
 main.write_text(source, encoding="utf-8")
 
 build = root / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
-config = re.sub(r"versionCode\\s*=\\s*\\d+", "versionCode = 41", config)
-config = re.sub(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.10.0-alpha"', config)
+config = re.sub(r"versionCode\s*=\s*\d+", "versionCode = 41", config)
+config = re.sub(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.10.0-alpha"', config)
 build.write_text(config, encoding="utf-8")
 print("Applied ALFA 3.10 evidence-weighted Google Web Detection ranking.")
