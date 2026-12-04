@@ -23,35 +23,38 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import os, re
+          import os
 
           root = Path(os.environ["RUNNER_TEMP"]) / "aml33"
           main = root / "app/src/main/java/pl/cleantech/app/MainActivity.kt"
-          source = main.read_text()
+          lines = main.read_text().splitlines(keepends=True)
 
-          observer = '    val machineFaults by dao.observeMachineFaults(selectedMachineId).collectAsState(initial = emptyList())\\n'
-          selected = '    var selectedMachineId by remember { mutableStateOf(machineCatalog.firstOrNull()?.let { "\${it.brand.lowercase()}|\${it.model.lowercase()}" }.orEmpty()) }\\n'
-          if observer not in source or selected not in source:
+          observer_i = next((i for i, line in enumerate(lines) if "val machineFaults by dao.observeMachineFaults(selectedMachineId)" in line), None)
+          selected_i = next((i for i, line in enumerate(lines) if "var selectedMachineId by remember" in line), None)
+          if observer_i is None or selected_i is None:
               raise SystemExit("Could not locate ServiceHistoryPage state declarations")
-          source = source.replace(observer, "", 1)
-          source = source.replace(selected, selected + observer, 1)
+          observer = lines.pop(observer_i)
+          selected_i = next(i for i, line in enumerate(lines) if "var selectedMachineId by remember" in line)
+          lines.insert(selected_i + 1, observer)
 
-          pattern = r'        item \\{\\n            ExposedDropdownMenuBox\\(expanded = recordTypeExpanded.*?\\n        \\}\\n(?=        item \\{ Text\\("Wyniki:)'
-          source, count = re.subn(pattern, "", source, count=1, flags=re.S)
-          if count != 1:
+          start = next((i for i, line in enumerate(lines) if "ExposedDropdownMenuBox(expanded = recordTypeExpanded" in line), None)
+          end = next((i for i, line in enumerate(lines) if 'item { Text("Wyniki:' in line), None)
+          if start is None or end is None or end <= start:
               raise SystemExit("Could not locate misplaced record-type dropdown in MachinesPage")
-          main.write_text(source)
+          item_start = start - 1
+          if not lines[item_start].strip() == "item {":
+              raise SystemExit("Unexpected dropdown container structure")
+          del lines[item_start:end]
+          main.write_text("".join(lines))
 
           worker = root / "app/src/main/java/pl/cleantech/app/ServiceReminderWorker.kt"
           source = worker.read_text()
-          start = '    override suspend fun doWork(): Result = try {'
-          if start not in source:
-              raise SystemExit("Could not locate ServiceReminderWorker doWork expression body")
-          source = source.replace(start, '    override suspend fun doWork(): Result {\\n        return try {', 1)
-          end = '    } catch (_: SecurityException) { Result.success() } catch (_: Exception) { Result.retry() }'
-          if end not in source:
-              raise SystemExit("Could not locate ServiceReminderWorker catch clauses")
-          source = source.replace(end, end + '\\n    }', 1)
+          start = "    override suspend fun doWork(): Result = try {"
+          end = "    } catch (_: SecurityException) { Result.success() } catch (_: Exception) { Result.retry() }"
+          if start not in source or end not in source:
+              raise SystemExit("Could not locate ServiceReminderWorker expression body")
+          source = source.replace(start, "    override suspend fun doWork(): Result {\n        return try {", 1)
+          source = source.replace(end, end + "\n    }", 1)
           worker.write_text(source)
           print("Applied Kotlin source fixes.")
           PY
