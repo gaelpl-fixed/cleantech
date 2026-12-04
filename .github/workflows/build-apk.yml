@@ -101,12 +101,12 @@ jobs:
       - name: Apply ALFA 3.7 OCR-assisted AI matching
         run: |
           cd "$RUNNER_TEMP/aml33"
-          git apply --check "$GITHUB_WORKSPACE/patches/identification-3.7-ai.patch"
-          git apply "$GITHUB_WORKSPACE/patches/identification-3.7-ai.patch"
+          git apply --recount --check "$GITHUB_WORKSPACE/patches/identification-3.7-ai.patch"
+          git apply --recount "$GITHUB_WORKSPACE/patches/identification-3.7-ai.patch"
           echo "Applied OCR-tolerant candidate matching and bumped app version to 3.7."
           grep -n -E 'ocrEditDistance|versionName' app/src/main/java/pl/cleantech/app/MainActivity.kt app/build.gradle.kts
 
-      - name: Package ALFA 3.6 source ZIP
+      - name: Package ALFA 3.7 source ZIP
         run: |
           cd "$RUNNER_TEMP"
           zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.7-source.zip" aml33
