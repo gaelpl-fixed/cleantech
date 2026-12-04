@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.13 – Numatic model catalog
+# Build AML CleanTech ALFA 3.14 – evidence-weighted image matching
 
 on:
   workflow_dispatch:
@@ -181,15 +181,21 @@ jobs:
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/numatic_models.json" >/dev/null
           echo "Numatic catalog copied into APK assets."
 
-      - name: Package ALFA 3.13 source ZIP
+      - name: Apply ALFA 3.14 evidence-weighted visual matching
+        run: |
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.14-confidence-matching.py" "$RUNNER_TEMP/aml33"
+          sed -i 's/ALFA 3.13/ALFA 3.14/g' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt"
+          grep -n -E 'confidence|pewność dopasowania|versionName' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
+
+      - name: Package ALFA 3.14 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.13-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.14-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.13-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.13-source.zip
+          name: AML-CleanTech-by-GAEL-ALFA-3.14-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.14-source.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -252,7 +258,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.13-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.14-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
