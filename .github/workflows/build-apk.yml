@@ -173,7 +173,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AML-CleanTech-by-GAEL-ALFA-3.11-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.10-source.zip
+          path: AML-CleanTech-by-GAEL-ALFA-3.11-source.zip
           if-no-files-found: error
           retention-days: 14
 
