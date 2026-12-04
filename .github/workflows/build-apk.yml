@@ -19,6 +19,43 @@ jobs:
         run: |
           unzip -q AML_CleanTech_by_GAEL_ALFA_3.3_CLOUD_BUILD.zip -d "$RUNNER_TEMP/aml33"
 
+      - name: Patch Kotlin compilation errors
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "aml33"
+          main = root / "app/src/main/java/pl/cleantech/app/MainActivity.kt"
+          source = main.read_text()
+
+          observer = '    val machineFaults by dao.observeMachineFaults(selectedMachineId).collectAsState(initial = emptyList())\\n'
+          selected = '    var selectedMachineId by remember { mutableStateOf(machineCatalog.firstOrNull()?.let { "\${it.brand.lowercase()}|\${it.model.lowercase()}" }.orEmpty()) }\\n'
+          if observer not in source or selected not in source:
+              raise SystemExit("Could not locate ServiceHistoryPage state declarations")
+          source = source.replace(observer, "", 1)
+          source = source.replace(selected, selected + observer, 1)
+
+          pattern = r'        item \\{\\n            ExposedDropdownMenuBox\\(expanded = recordTypeExpanded.*?\\n        \\}\\n(?=        item \\{ Text\\("Wyniki:)'
+          source, count = re.subn(pattern, "", source, count=1, flags=re.S)
+          if count != 1:
+              raise SystemExit("Could not locate misplaced record-type dropdown in MachinesPage")
+          main.write_text(source)
+
+          worker = root / "app/src/main/java/pl/cleantech/app/ServiceReminderWorker.kt"
+          source = worker.read_text()
+          start = '    override suspend fun doWork(): Result = try {'
+          if start not in source:
+              raise SystemExit("Could not locate ServiceReminderWorker doWork expression body")
+          source = source.replace(start, '    override suspend fun doWork(): Result {\\n        return try {', 1)
+          end = '    } catch (_: SecurityException) { Result.success() } catch (_: Exception) { Result.retry() }'
+          if end not in source:
+              raise SystemExit("Could not locate ServiceReminderWorker catch clauses")
+          source = source.replace(end, end + '\\n    }', 1)
+          worker.write_text(source)
+          print("Applied Kotlin source fixes.")
+          PY
+
       - name: Diagnose Kotlin source errors
         run: |
           cd "$RUNNER_TEMP/aml33"
