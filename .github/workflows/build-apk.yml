@@ -74,6 +74,13 @@ jobs:
           echo "Applied OCR manufacturer fallback and expanded visual category mapping."
           grep -n -E 'detectedBrands|floor cleaning|versionName' app/src/main/java/pl/cleantech/app/MainActivity.kt app/build.gradle.kts
 
+      - name: Apply ALFA 3.5 online reference image search
+        run: |
+          cd "$RUNNER_TEMP/aml33"
+          git apply "$GITHUB_WORKSPACE/patches/identification-3.5-online-images.patch"
+          echo "Applied Wikimedia Commons reference-image search (search terms only; source photo stays on device)."
+          grep -n -E 'searchOnlineMachineImages|versionName' app/src/main/java/pl/cleantech/app/MainActivity.kt app/build.gradle.kts
+
       - name: Diagnose Kotlin source errors
         run: |
           cd "$RUNNER_TEMP/aml33"
@@ -133,7 +140,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.3-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.5-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
