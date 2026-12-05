@@ -73,7 +73,7 @@ source=main.read_text(encoding="utf-8")
 part_anchor="private val numaticNuc244NxOemParts = listOf("
 if source.count(part_anchor)!=1: raise SystemExit("T191 Kotlin part insertion point missing")
 kotlin='''private val tennantT191OemParts = listOf(
-'''+",\\n".join('    Part("Tennant","T191",'+json.dumps(num)+','+json.dumps(name,ensure_ascii=False)+',"Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa","Część OEM",'+json.dumps("Wersja przewodowa EU/UK; potwierdź LPTE00701/LPTE00702 i numer seryjny",ensure_ascii=False)+','+json.dumps(assembly,ensure_ascii=False)+',"Część zamienna OEM","Corded EU/UK","","",'+json.dumps(t191_url)+')' for num,name,assembly in t191_parts)+'''
+'''+",\n".join('    Part("Tennant","T191",'+json.dumps(num)+','+json.dumps(name,ensure_ascii=False)+',"Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa","Część OEM",'+json.dumps("Wersja przewodowa EU/UK; potwierdź LPTE00701/LPTE00702 i numer seryjny",ensure_ascii=False)+','+json.dumps(assembly,ensure_ascii=False)+',"Część zamienna OEM","Corded EU/UK","","",'+json.dumps(t191_url)+')' for num,name,assembly in t191_parts)+'''
 )
 private val tennantT191OemCompatibility = tennantT191OemParts.map { part ->
     CompatibilityEntity("tennant-t191-9021983-" + part.number, "tennant|t191", "tennant|" + part.number,
