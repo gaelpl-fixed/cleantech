@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "manufacturer": "Numatic",
-  "dataset_version": "2026-12-04",
+  "dataset_version": "2026-12-05",
   "source": "Numatic 2026 Global Product Catalogue and official Numatic Support product listings",
   "source_urls": [
     "https://numatic.com/our-products/",
@@ -12,7 +12,7 @@
     "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf",
     "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Jul-2024.pdf"
   ],
-  "matching_notes": "Aliases are OCR/search hints, not visual ground truth. Exact model confirmation should prioritize rating-plate OCR and then visual similarity. Variants may differ by market.",
+  "matching_notes": "Aliases are OCR/search hints, not visual ground truth. Exact model confirmation should prioritize rating-plate OCR and then visual similarity. Variants may differ by market. View prompts are model-specific retrieval queries, not embedded photographs or proof of identity. Confirm exact suffix and rating plate; NUC 244NX and 244NX-RC remain separate models.",
   "models": [
     {
       "brand": "Numatic",
@@ -28,7 +28,55 @@
       ],
       "visual_search_terms": [
         "Numatic HFM1515-R",
-        "Numatic HFM1515-R cleaning machine"
+        "Numatic HFM1515-R cleaning machine",
+        "Numatic HFM1515-R floor cleaning machine",
+        "Numatic HFM1515-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HFM1515-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HFM1515-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic HFM1515-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic HFM1515-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic HFM1515-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic HFM1515-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic HFM1515-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic HFM1515-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HFM1515-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HFM1515-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HFM1515-R rating plate serial number close up"
+        }
       ]
     },
     {
@@ -43,7 +91,55 @@
       ],
       "visual_search_terms": [
         "Numatic HFM1523-R",
-        "Numatic HFM1523-R cleaning machine"
+        "Numatic HFM1523-R cleaning machine",
+        "Numatic HFM1523-R floor cleaning machine",
+        "Numatic HFM1523-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HFM1523-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HFM1523-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic HFM1523-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic HFM1523-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic HFM1523-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic HFM1523-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic HFM1523-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic HFM1523-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HFM1523-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HFM1523-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HFM1523-R rating plate serial number close up"
+        }
       ]
     },
     {
@@ -58,7 +154,55 @@
       ],
       "visual_search_terms": [
         "Numatic HFM1530-R",
-        "Numatic HFM1530-R cleaning machine"
+        "Numatic HFM1530-R cleaning machine",
+        "Numatic HFM1530-R floor cleaning machine",
+        "Numatic HFM1530-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HFM1530-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HFM1530-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic HFM1530-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic HFM1530-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic HFM1530-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic HFM1530-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic HFM1530-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic HFM1530-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HFM1530-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HFM1530-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HFM1530-R rating plate serial number close up"
+        }
       ]
     },
     {
@@ -74,7 +218,55 @@
       ],
       "visual_search_terms": [
         "Numatic HNS1550-R",
-        "Numatic HNS1550-R cleaning machine"
+        "Numatic HNS1550-R cleaning machine",
+        "Numatic HNS1550-R floor cleaning machine",
+        "Numatic HNS1550-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HNS1550-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HNS1550-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic HNS1550-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic HNS1550-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic HNS1550-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic HNS1550-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic HNS1550-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic HNS1550-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HNS1550-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HNS1550-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HNS1550-R rating plate serial number close up"
+        }
       ]
     },
     {
@@ -90,7 +282,55 @@
       ],
       "visual_search_terms": [
         "Numatic NLL332-R",
-        "Numatic NLL332-R cleaning machine"
+        "Numatic NLL332-R cleaning machine",
+        "Numatic NLL332-R floor cleaning machine",
+        "Numatic NLL332-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NLL332-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NLL332-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic NLL332-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic NLL332-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic NLL332-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic NLL332-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic NLL332-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic NLL332-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NLL332-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NLL332-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NLL332-R rating plate serial number close up"
+        }
       ]
     },
     {
@@ -105,7 +345,55 @@
       ],
       "visual_search_terms": [
         "Numatic TT1840G",
-        "Numatic TT1840G cleaning machine"
+        "Numatic TT1840G cleaning machine",
+        "Numatic TT1840G floor cleaning machine",
+        "Numatic TT1840G scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TT1840G front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TT1840G rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TT1840G left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TT1840G right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TT1840G operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TT1840G operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TT1840G recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TT1840G clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TT1840G brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TT1840G squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TT1840G rating plate serial number close up"
+        }
       ]
     },
     {
@@ -120,7 +408,55 @@
       ],
       "visual_search_terms": [
         "Numatic TT4045G",
-        "Numatic TT4045G cleaning machine"
+        "Numatic TT4045G cleaning machine",
+        "Numatic TT4045G floor cleaning machine",
+        "Numatic TT4045G scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TT4045G front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TT4045G rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TT4045G left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TT4045G right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TT4045G operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TT4045G operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TT4045G recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TT4045G clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TT4045G brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TT4045G squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TT4045G rating plate serial number close up"
+        }
       ]
     },
     {
@@ -135,7 +471,55 @@
       ],
       "visual_search_terms": [
         "Numatic TT4055G",
-        "Numatic TT4055G cleaning machine"
+        "Numatic TT4055G cleaning machine",
+        "Numatic TT4055G floor cleaning machine",
+        "Numatic TT4055G scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TT4055G front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TT4055G rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TT4055G left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TT4055G right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TT4055G operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TT4055G operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TT4055G recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TT4055G clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TT4055G brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TT4055G squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TT4055G rating plate serial number close up"
+        }
       ]
     },
     {
@@ -150,7 +534,55 @@
       ],
       "visual_search_terms": [
         "Numatic TT6650G",
-        "Numatic TT6650G cleaning machine"
+        "Numatic TT6650G cleaning machine",
+        "Numatic TT6650G floor cleaning machine",
+        "Numatic TT6650G scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TT6650G front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TT6650G rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TT6650G left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TT6650G right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TT6650G operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TT6650G operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TT6650G recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TT6650G clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TT6650G brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TT6650G squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TT6650G rating plate serial number close up"
+        }
       ]
     },
     {
@@ -165,7 +597,55 @@
       ],
       "visual_search_terms": [
         "Numatic 220NX",
-        "Numatic 220NX cleaning machine"
+        "Numatic 220NX cleaning machine",
+        "Numatic 220NX floor cleaning machine",
+        "Numatic 220NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic 220NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic 220NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic 220NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic 220NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic 220NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic 220NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic 220NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic 220NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic 220NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic 220NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic 220NX rating plate serial number close up"
+        }
       ]
     },
     {
@@ -180,7 +660,55 @@
       ],
       "visual_search_terms": [
         "Numatic 440NX",
-        "Numatic 440NX cleaning machine"
+        "Numatic 440NX cleaning machine",
+        "Numatic 440NX floor cleaning machine",
+        "Numatic 440NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic 440NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic 440NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic 440NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic 440NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic 440NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic 440NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic 440NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic 440NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic 440NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic 440NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic 440NX rating plate serial number close up"
+        }
       ]
     },
     {
@@ -195,7 +723,55 @@
       ],
       "visual_search_terms": [
         "Numatic 440NX FLEX",
-        "Numatic 440NX FLEX cleaning machine"
+        "Numatic 440NX FLEX cleaning machine",
+        "Numatic 440NX FLEX floor cleaning machine",
+        "Numatic 440NX FLEX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic 440NX FLEX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic 440NX FLEX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic 440NX FLEX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic 440NX FLEX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic 440NX FLEX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic 440NX FLEX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic 440NX FLEX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic 440NX FLEX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic 440NX FLEX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic 440NX FLEX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic 440NX FLEX rating plate serial number close up"
+        }
       ]
     },
     {
@@ -210,7 +786,55 @@
       ],
       "visual_search_terms": [
         "Numatic 440NX DRIVE",
-        "Numatic 440NX DRIVE cleaning machine"
+        "Numatic 440NX DRIVE cleaning machine",
+        "Numatic 440NX DRIVE floor cleaning machine",
+        "Numatic 440NX DRIVE scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic 440NX DRIVE front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic 440NX DRIVE rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic 440NX DRIVE left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic 440NX DRIVE right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic 440NX DRIVE operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic 440NX DRIVE operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic 440NX DRIVE recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic 440NX DRIVE clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic 440NX DRIVE brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic 440NX DRIVE squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic 440NX DRIVE rating plate serial number close up"
+        }
       ]
     },
     {
@@ -226,7 +850,55 @@
       ],
       "visual_search_terms": [
         "Numatic TTB1840NX-R",
-        "Numatic TTB1840NX-R cleaning machine"
+        "Numatic TTB1840NX-R cleaning machine",
+        "Numatic TTB1840NX-R floor cleaning machine",
+        "Numatic TTB1840NX-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TTB1840NX-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TTB1840NX-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TTB1840NX-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TTB1840NX-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TTB1840NX-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TTB1840NX-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TTB1840NX-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TTB1840NX-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TTB1840NX-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TTB1840NX-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TTB1840NX-R rating plate serial number close up"
+        }
       ]
     },
     {
@@ -241,7 +913,55 @@
       ],
       "visual_search_terms": [
         "Numatic TTB1840G",
-        "Numatic TTB1840G cleaning machine"
+        "Numatic TTB1840G cleaning machine",
+        "Numatic TTB1840G floor cleaning machine",
+        "Numatic TTB1840G scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TTB1840G front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TTB1840G rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TTB1840G left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TTB1840G right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TTB1840G operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TTB1840G operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TTB1840G recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TTB1840G clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TTB1840G brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TTB1840G squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TTB1840G rating plate serial number close up"
+        }
       ]
     },
     {
@@ -256,7 +976,55 @@
       ],
       "visual_search_terms": [
         "Numatic TTB516NX",
-        "Numatic TTB516NX cleaning machine"
+        "Numatic TTB516NX cleaning machine",
+        "Numatic TTB516NX floor cleaning machine",
+        "Numatic TTB516NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TTB516NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TTB516NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TTB516NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TTB516NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TTB516NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TTB516NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TTB516NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TTB516NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TTB516NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TTB516NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TTB516NX rating plate serial number close up"
+        }
       ]
     },
     {
@@ -270,7 +1038,55 @@
       ],
       "visual_search_terms": [
         "Numatic TBL3045",
-        "Numatic TBL3045 cleaning machine"
+        "Numatic TBL3045 cleaning machine",
+        "Numatic TBL3045 floor cleaning machine",
+        "Numatic TBL3045 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TBL3045 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TBL3045 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TBL3045 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TBL3045 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TBL3045 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TBL3045 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TBL3045 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TBL3045 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TBL3045 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TBL3045 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TBL3045 rating plate serial number close up"
+        }
       ]
     },
     {
@@ -284,7 +1100,55 @@
       ],
       "visual_search_terms": [
         "Numatic TBL4045",
-        "Numatic TBL4045 cleaning machine"
+        "Numatic TBL4045 cleaning machine",
+        "Numatic TBL4045 floor cleaning machine",
+        "Numatic TBL4045 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TBL4045 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TBL4045 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TBL4045 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TBL4045 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TBL4045 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TBL4045 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TBL4045 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TBL4045 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TBL4045 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TBL4045 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TBL4045 rating plate serial number close up"
+        }
       ]
     },
     {
@@ -298,7 +1162,55 @@
       ],
       "visual_search_terms": [
         "Numatic TBL4055",
-        "Numatic TBL4055 cleaning machine"
+        "Numatic TBL4055 cleaning machine",
+        "Numatic TBL4055 floor cleaning machine",
+        "Numatic TBL4055 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TBL4055 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TBL4055 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TBL4055 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TBL4055 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TBL4055 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TBL4055 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TBL4055 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TBL4055 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TBL4055 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TBL4055 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TBL4055 rating plate serial number close up"
+        }
       ]
     },
     {
@@ -312,7 +1224,55 @@
       ],
       "visual_search_terms": [
         "Numatic TBL6055",
-        "Numatic TBL6055 cleaning machine"
+        "Numatic TBL6055 cleaning machine",
+        "Numatic TBL6055 floor cleaning machine",
+        "Numatic TBL6055 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TBL6055 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TBL6055 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TBL6055 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TBL6055 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TBL6055 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TBL6055 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TBL6055 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TBL6055 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TBL6055 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TBL6055 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TBL6055 rating plate serial number close up"
+        }
       ]
     },
     {
@@ -326,7 +1286,55 @@
       ],
       "visual_search_terms": [
         "Numatic TBL8572",
-        "Numatic TBL8572 cleaning machine"
+        "Numatic TBL8572 cleaning machine",
+        "Numatic TBL8572 floor cleaning machine",
+        "Numatic TBL8572 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TBL8572 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TBL8572 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TBL8572 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TBL8572 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TBL8572 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TBL8572 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TBL8572 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TBL8572 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TBL8572 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TBL8572 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TBL8572 rating plate serial number close up"
+        }
       ]
     },
     {
@@ -341,7 +1349,55 @@
       ],
       "visual_search_terms": [
         "Numatic CRL8055",
-        "Numatic CRL8055 cleaning machine"
+        "Numatic CRL8055 cleaning machine",
+        "Numatic CRL8055 floor cleaning machine",
+        "Numatic CRL8055 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic CRL8055 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic CRL8055 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic CRL8055 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic CRL8055 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic CRL8055 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic CRL8055 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic CRL8055 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic CRL8055 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic CRL8055 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic CRL8055 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic CRL8055 rating plate serial number close up"
+        }
       ]
     },
     {
@@ -356,7 +1412,55 @@
       ],
       "visual_search_terms": [
         "Numatic CRL8072",
-        "Numatic CRL8072 cleaning machine"
+        "Numatic CRL8072 cleaning machine",
+        "Numatic CRL8072 floor cleaning machine",
+        "Numatic CRL8072 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic CRL8072 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic CRL8072 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic CRL8072 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic CRL8072 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic CRL8072 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic CRL8072 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic CRL8072 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic CRL8072 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic CRL8072 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic CRL8072 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic CRL8072 rating plate serial number close up"
+        }
       ]
     },
     {
@@ -371,7 +1475,55 @@
       ],
       "visual_search_terms": [
         "Numatic TVL850NX",
-        "Numatic TVL850NX cleaning machine"
+        "Numatic TVL850NX cleaning machine",
+        "Numatic TVL850NX floor cleaning machine",
+        "Numatic TVL850NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TVL850NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TVL850NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TVL850NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TVL850NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TVL850NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TVL850NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TVL850NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TVL850NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TVL850NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TVL850NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TVL850NX rating plate serial number close up"
+        }
       ]
     },
     {
@@ -386,7 +1538,55 @@
       ],
       "visual_search_terms": [
         "Numatic NCC220NX",
-        "Numatic NCC220NX cleaning machine"
+        "Numatic NCC220NX cleaning machine",
+        "Numatic NCC220NX floor cleaning machine",
+        "Numatic NCC220NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NCC220NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NCC220NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic NCC220NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic NCC220NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic NCC220NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic NCC220NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic NCC220NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic NCC220NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NCC220NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NCC220NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NCC220NX rating plate serial number close up"
+        }
       ]
     },
     {
@@ -400,7 +1600,55 @@
       ],
       "visual_search_terms": [
         "Numatic NCC440NX",
-        "Numatic NCC440NX cleaning machine"
+        "Numatic NCC440NX cleaning machine",
+        "Numatic NCC440NX floor cleaning machine",
+        "Numatic NCC440NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NCC440NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NCC440NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic NCC440NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic NCC440NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic NCC440NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic NCC440NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic NCC440NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic NCC440NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NCC440NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NCC440NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NCC440NX rating plate serial number close up"
+        }
       ]
     },
     {
@@ -414,7 +1662,55 @@
       ],
       "visual_search_terms": [
         "Numatic NCC440NXD",
-        "Numatic NCC440NXD cleaning machine"
+        "Numatic NCC440NXD cleaning machine",
+        "Numatic NCC440NXD floor cleaning machine",
+        "Numatic NCC440NXD scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NCC440NXD front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NCC440NXD rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic NCC440NXD left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic NCC440NXD right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic NCC440NXD operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic NCC440NXD operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic NCC440NXD recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic NCC440NXD clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NCC440NXD brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NCC440NXD squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NCC440NXD rating plate serial number close up"
+        }
       ]
     },
     {
@@ -429,7 +1725,55 @@
       ],
       "visual_search_terms": [
         "Numatic 244NX-RC",
-        "Numatic 244NX-RC cleaning machine"
+        "Numatic 244NX-RC cleaning machine",
+        "Numatic 244NX-RC floor cleaning machine",
+        "Numatic 244NX-RC scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic 244NX-RC front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic 244NX-RC rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic 244NX-RC left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic 244NX-RC right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic 244NX-RC operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic 244NX-RC operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic 244NX-RC recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic 244NX-RC clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic 244NX-RC brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic 244NX-RC squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic 244NX-RC rating plate serial number close up"
+        }
       ]
     },
     {
@@ -881,7 +2225,9 @@
         "Numatic NUC 244NX squeegee assembly",
         "Numatic NUC 244NX battery compartment",
         "Numatic NUC 244NX nameplate serial number",
-        "Numatic NUC 244NX in use"
+        "Numatic NUC 244NX in use",
+        "Numatic NUC 244NX floor cleaning machine",
+        "Numatic NUC 244NX scrubber dryer"
       ],
       "reference_image_queries": [
         {
@@ -931,6 +2277,10 @@
         {
           "view": "in-use",
           "query": "Numatic NUC244NX floor scrubber in use"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic NUC 244NX operator control panel close up"
         }
       ],
       "technical_documents": [
