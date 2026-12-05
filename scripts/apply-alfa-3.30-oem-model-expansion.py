@@ -17,7 +17,7 @@ views=["front","side","rear","controls","nameplate","brush-deck","squeegee","tan
 for x in records:
  key=x["brand"]+" "+x["model"]
  ident=(x["brand"].lower(),re.sub(r"[^a-z0-9]","",x["model"].lower()))
- if ident in known: continue
+ existing=next((m for m in models if (m["brand"].lower(),re.sub(r"[^a-z0-9]","",m["model"].lower()))==ident),None)
  x["visual_search_terms"]=[key+" floor scrubber manufacturer product photo",key+" floor cleaning machine"," ".join([key,"walk behind scrubber dryer"])]
  x["reference_image_queries"]=[{"view":v,"query":key+" official machine photo "+v+" view"} for v in views]
  x["schematic_search_terms"]=[key+" official parts manual exploded view",key+" official wiring diagram service manual",key+" manufacturer technical drawings"]
@@ -25,7 +25,10 @@ for x in records:
  x["technical_document_search"]=key+" official operator manual parts manual exploded diagram wiring schematic"
  x["catalog_identity"]=re.sub(r"[^a-z0-9]+","-",key.lower()).strip("-")
  x["data_status"]="Model potwierdzony w dokumentacji producenta; numery części wymagają potwierdzenia w katalogu dla numeru seryjnego."
- models.append(x); known.add(ident)
+ if existing is not None:
+  existing.update(x)
+ else:
+  models.append(x); known.add(ident)
 data["dataset_version"]="2026-12-05-alpha-3.30"
 data["description"]=data.get("description","")+" Rozszerzenie ALFA 3.30 dodaje rekordy modeli z linkami do dokumentacji OEM; same zapytania wizualne nie są zdjęciami treningowymi."
 catalog.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
