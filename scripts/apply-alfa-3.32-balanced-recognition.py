@@ -153,8 +153,8 @@ assets.mkdir(parents=True, exist_ok=True)
 
 build = app / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
-config, a = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 63", config, count=1)
-config, b = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.32.0-alpha"', config, count=1)
+config, a = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 63", config, count=1)
+config, b = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.32.0-alpha"', config, count=1)
 if a != 1 or b != 1:
     raise SystemExit(f"Could not update ALFA 3.32 version metadata (code={a}, name={b})")
 build.write_text(config, encoding="utf-8")
