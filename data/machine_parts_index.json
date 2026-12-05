@@ -1541,7 +1541,37 @@
           "verification_note": "Rodzina części do wyszukania; brak potwierdzonego numeru OEM. Sprawdź wariant, szerokość roboczą i numer seryjny."
         }
       ],
-      "source_status": "generic_categories_only"
+      "source_status": "generic_categories_only",
+      "verified_oem_parts": [
+        {
+          "part_number": "BAAC00114",
+          "name": "Akumulator 24 V (2 × 12 V), 29 Ah",
+          "variant": "LPTB01229",
+          "source_url": "https://www.ipcworldwide.com/product/ct-15/",
+          "fitment_status": "manufacturer-listed"
+        },
+        {
+          "part_number": "BACA00152",
+          "name": "Ładowarka pokładowa 24 V, 5 A",
+          "variant": "LPTB01229",
+          "source_url": "https://www.ipcworldwide.com/product/ct-15/",
+          "fitment_status": "manufacturer-listed"
+        },
+        {
+          "part_number": "MPVR05950",
+          "name": "Zestaw osłony przeciwrozbryzgowej",
+          "variant": "CT15",
+          "source_url": "https://www.ipcworldwide.com/product/ct-15/",
+          "fitment_status": "manufacturer-listed"
+        },
+        {
+          "part_number": "KTRI02257",
+          "name": "Zewnętrzny zestaw ssący",
+          "variant": "CT15",
+          "source_url": "https://www.ipcworldwide.com/product/ct-15/",
+          "fitment_status": "manufacturer-listed"
+        }
+      ]
     },
     {
       "machine_id": "ipc-ct15-lithium-ion",
@@ -6393,7 +6423,37 @@
           "verification_note": "Rodzina części do wyszukania; brak potwierdzonego numeru OEM. Sprawdź wariant, szerokość roboczą i numer seryjny."
         }
       ],
-      "source_status": "generic_categories_only"
+      "source_status": "generic_categories_only",
+      "verified_oem_parts": [
+        {
+          "part_number": "9014172",
+          "name": "Zestaw ssawy Linatex",
+          "variant": "T300/T300e, S/N 00001+",
+          "source_url": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/T300-T300e/operator-parts-manual/9014524.pdf",
+          "fitment_status": "manufacturer-listed"
+        },
+        {
+          "part_number": "1227839",
+          "name": "Silnik elektryczny 24 V DC, 200 rpm, 1 hp",
+          "variant": "T300, S/N 14276+",
+          "source_url": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/T300-T300e/operator-parts-manual/9014524.pdf",
+          "fitment_status": "manufacturer-listed"
+        },
+        {
+          "part_number": "1228117",
+          "name": "Silnik elektryczny 24 V DC, 150 rpm, 0.68 hp",
+          "variant": "T300e, S/N 26463+",
+          "source_url": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/T300-T300e/operator-parts-manual/9014524.pdf",
+          "fitment_status": "manufacturer-listed"
+        },
+        {
+          "part_number": "1059370",
+          "name": "Zestaw szczotek silnika",
+          "variant": "T300, zgodnie z wykazem części",
+          "source_url": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/T300-T300e/operator-parts-manual/9014524.pdf",
+          "fitment_status": "manufacturer-listed"
+        }
+      ]
     },
     {
       "machine_id": "tennant-t500",
