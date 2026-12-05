@@ -253,15 +253,23 @@ jobs:
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.26-modern-ui.py" "$RUNNER_TEMP/aml33"
           grep -n -E 'BrandIntroScreen|HomeQuickCard|MorePage|versionName|versionCode' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
-      - name: Package ALFA 3.26 source ZIP
+      - name: Apply ALFA 3.27 catalog restore and recognition retrieval fixes
+        run: |
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.27-catalog-recognition.py" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.27.py" "$RUNNER_TEMP/aml33"
+          python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/numatic_models.json" >/dev/null
+          python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/expanded_manufacturer_models.json" >/dev/null
+          grep -n -E 'bundledMachineCatalog|sameDiagramMachineId|queryMachines|versionName|versionCode' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
+
+      - name: Package ALFA 3.27 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.26-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.27-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.26-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.26-source.zip
+          name: AML-CleanTech-by-GAEL-ALFA-3.27-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.27-source.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -324,7 +332,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.26-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.27-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
