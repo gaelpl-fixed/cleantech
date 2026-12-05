@@ -11,12 +11,12 @@ if start < 0 or end < 0 or end <= start:
     raise SystemExit("Could not locate ALFA 3.22 catalog candidate block")
 
 replacement = r'''            val catalogCandidates = ocrMatches.take(4).flatMap { machine ->
-                val canonical = "\${machine.brand} \${machine.model}"
+                val canonical = machine.brand + " " + machine.model
                 // Alias text ends before the documentation metadata appended by the catalog loader.
                 val aliasText = machine.note.substringAfter("ALIAS:", "").substringBefore(" •")
                 val aliases = aliasText.split(";").map { it.trim() }
                     .filter { it.length >= 4 }.take(3)
-                listOf(canonical) + aliases.map { "\${machine.brand} \$it" }
+                listOf(canonical) + aliases.map { machine.brand + " " + it }
             }.distinct()
 
             // Use model-specific view prompts already stored in the bundled OEM catalogs.
@@ -60,10 +60,10 @@ old = '''            val queries = buildList {
                 if (isEmpty()) add("commercial floor cleaning machine scrubber dryer")
             }.map { it.replace(Regex("\\\\s+"), " ").trim() }.distinct().take(4)'''
 new = '''            val queries = buildList {
-                if (exact.isNotBlank()) add("\$exact cleaning machine")
-                catalogCandidates.take(2).forEach { candidate -> add("\$candidate floor cleaning machine") }
+                if (exact.isNotBlank()) add("$exact cleaning machine")
+                catalogCandidates.take(2).forEach { candidate -> add("$candidate floor cleaning machine") }
                 catalogReferenceQueries.take(2).forEach { add(it) }
-                if (visualTerms.isNotBlank()) add("\$visualTerms commercial floor scrubber")
+                if (visualTerms.isNotBlank()) add("$visualTerms commercial floor scrubber")
                 if (isEmpty()) add("commercial floor cleaning machine scrubber dryer")
             }.map { it.replace(Regex("\\\\s+"), " ").trim() }.distinct().take(5)'''
 if old not in source:
