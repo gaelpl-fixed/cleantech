@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.26 – modern UI and animated GAEL intro
+# Build AML CleanTech ALFA 3.26 – polished modern UI and animated GAEL intro
 
 on:
   workflow_dispatch:
