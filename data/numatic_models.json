@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "manufacturer": "Numatic",
-  "dataset_version": "2026-12-05",
+  "dataset_version": "2026-12-06-alpha-3.33",
   "source": "Numatic 2026 Global Product Catalogue and official Numatic Support product listings",
   "source_urls": [
     "https://numatic.com/our-products/",
