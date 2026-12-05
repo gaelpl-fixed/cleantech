@@ -286,6 +286,26 @@ jobs:
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/expanded_manufacturer_models.json" >/dev/null
           grep -n -E 'versionName|versionCode' "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
+      - name: Apply ALFA 3.31 model, diagram-index and TASKI parts expansion
+        run: |
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.31-catalog-expansion.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.31.py" "$RUNNER_TEMP/aml33"
+          python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/expanded_manufacturer_models.json" >/dev/null
+          python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/taski_swingo_455_oem_parts.json" >/dev/null
+          grep -n -E 'versionName|versionCode|taskiSwingo455OemParts|taskiSwingo455OemCompatibility' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
+
+      - name: Package ALFA 3.31 source ZIP
+        run: |
+          cd "$RUNNER_TEMP"
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.31-source.zip" aml33
+      - name: Upload source ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: AML-CleanTech-by-GAEL-ALFA-3.31-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.31-source.zip
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Package ALFA 3.30 source ZIP
         run: |
           cd "$RUNNER_TEMP"
@@ -293,8 +313,8 @@ jobs:
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.30-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.30-source.zip
+          name: AML-CleanTech-by-GAEL-ALFA-3.31-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.31-source.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -357,7 +377,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.29-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.31-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
