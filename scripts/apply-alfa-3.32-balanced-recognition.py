@@ -174,7 +174,7 @@ private fun officialDocumentsForMachine(context: Context, machine: Machine?): Li
 doc_anchor = "private fun sameDiagramMachineId("
 if source.count(doc_anchor) != 1:
     raise SystemExit("OEM document helper insertion point missing")
-source = source.replace(doc_anchor, doc_helper + "\\n" + doc_anchor, 1)
+source = source.replace(doc_anchor, doc_helper + "\n" + doc_anchor, 1)
 
 parts_helper = r"""
 private fun loadIndexedOemParts(context: Context): List<Part> = runCatching {
@@ -200,7 +200,7 @@ private fun loadIndexedOemParts(context: Context): List<Part> = runCatching {
 parts_anchor = "private val manufacturers = listOf("
 if source.count(parts_anchor) != 1:
     raise SystemExit("OEM parts helper insertion point missing")
-source = source.replace(parts_anchor, parts_helper + "\\n" + parts_anchor, 1)
+source = source.replace(parts_anchor, parts_helper + "\n" + parts_anchor, 1)
 
 parts_import_anchor = "(parts + numaticNuc244NxOemParts + nilfiskOemParts + tennantT191OemParts + taskiSwingo455OemParts).map"
 if source.count(parts_import_anchor) != 1:
@@ -255,7 +255,7 @@ docs_ui = r"""
 """
 if source.count(docs_ui_anchor) != 1:
     raise SystemExit("OEM docs UI insertion point missing")
-source = source.replace(docs_ui_anchor, docs_ui + "\\n" + docs_ui_anchor, 1)
+source = source.replace(docs_ui_anchor, docs_ui + "\n" + docs_ui_anchor, 1)
 
 build = app / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
