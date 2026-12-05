@@ -41,7 +41,9 @@ other_add=[
 ("Tennant","T20","Szorowarka samojezdna","Ride-On","https://www.tennantco.com/en_us/1/machines/scrubbers.html"),
 ("Kärcher","B 260 R I","Szorowarka samojezdna","Ride-On","https://www.kaercher.com/ie/en/professional/products/floor-scrubbers-scrubber-driers-c4428"),
 ("Kärcher","BD 50/55 W","Szorowarka prowadzona","Walk-Behind","https://www.kaercher.com/ie/en/professional/products/floor-scrubbers-scrubber-driers-c4428"),
-("Kärcher","BD 50/70 R","Szorowarka samojezdna","Ride-On","https://www.kaercher.com/ie/en/professional/products/floor-scrubbers-scrubber-driers-c4428")]
+("Kärcher","BD 50/70 R","Szorowarka samojezdna","Ride-On","https://www.kaercher.com/ie/en/professional/products/floor-scrubbers-scrubber-driers-c4428"),
+("Nilfisk","SC800-71","Szorowarka prowadzona","Walk-Behind","https://www.nilfisk.com/en-gb/professional/products/floor-cleaning/scrubber-dryers/walk-behind-scrubber-and-dryers/"),
+("Nilfisk","SC800-86","Szorowarka prowadzona","Walk-Behind","https://www.nilfisk.com/en-gb/professional/products/floor-cleaning/scrubber-dryers/walk-behind-scrubber-and-dryers/")]
 views={"front":"front three-quarter full machine view","side":"side profile full machine view","rear":"rear full machine view","controls":"operator controls and handle close up","nameplate":"rating plate model serial number close up","brush-deck":"brush deck underside close up","squeegee":"squeegee assembly close up","tank":"clean and recovery tank detail","service-panel":"service access panel detail"}
 def enrich(x):
     key=x["brand"]+" "+x["model"]; q=x.setdefault("reference_image_queries",[])
@@ -158,6 +160,16 @@ for pos,num,name,assembly,qty,models in raw:
     parts.append({"brand":"Numatic","model":" / ".join(models),"number":num,"name":name,"item_number":pos,"quantity":qty,"assembly":assembly,"machine_models":models,"verification_status":"Potwierdzona w rysunku OEM Rev A15","verification_source":pdf,"note":"Pozycja "+str(pos)+" z rysunku OEM Rev A15; ilość katalogowa: "+str(qty)+". Sprawdź wariant i numer seryjny przed zamówieniem."})
 parts_path=repo/"data/numatic_nuc244nx_oem_parts.json"
 parts_path.write_text(json.dumps({"schema_version":1,"manufacturer":"Numatic","source_revision":"A15","source_url":pdf,"models":[base,rev,rc],"parts":parts},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+# Nilfisk parts taken from the manufacturer's 2024 product catalogue.
+nilfisk_pdf="https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"
+nilfisk_parts=[
+ {"brand":"Nilfisk","model":"SC800-71","number":"56112330","name":"Zestaw gum ssawy SC800-71","machine_models":["SC800-71"],"assembly":"Belka ssąca","variant":"71","verification_status":"Potwierdzona w katalogu OEM Nilfisk 2024","verification_source":nilfisk_pdf},
+ {"brand":"Nilfisk","model":"SC800-86","number":"56112333","name":"Zestaw gum ssawy SC800-86","machine_models":["SC800-86"],"assembly":"Belka ssąca","variant":"86","verification_status":"Potwierdzona w katalogu OEM Nilfisk 2024","verification_source":nilfisk_pdf},
+ {"brand":"Nilfisk","model":"SC800-71 / SC800-86","number":"56112355","name":"Wąż napełniający","machine_models":["SC800-71","SC800-86"],"assembly":"Napełnianie zbiornika","variant":"71 / 86","verification_status":"Potwierdzona w katalogu OEM Nilfisk 2024","verification_source":nilfisk_pdf}
+]
+nilfisk_path=repo/"data/nilfisk_oem_parts.json"
+nilfisk_path.write_text(json.dumps({"schema_version":1,"manufacturer":"Nilfisk","source_year":2024,"source_url":nilfisk_pdf,"parts":nilfisk_parts},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 for x in n["models"]:
     if x["model"] in (base,rev,rc,"NUC244NX-R"):
         x["official_support_url"]="https://numaticsupport.com/nuc244nx/"
@@ -192,6 +204,47 @@ block+="""private val numaticNuc244NxOemCompatibility = numaticNuc244NxOemParts.
 """
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 s=main.read_text(encoding="utf-8")
+nilfisk_kotlin=""" 
+private val nilfiskOemParts = listOf(
+    Part("Nilfisk","SC800-71","56112330","Zestaw gum ssawy SC800-71","Potwierdzona w katalogu OEM Nilfisk 2024","Część OEM","Wariant szerokości 71; potwierdź tabliczkę znamionową","Belka ssąca","Część zamienna OEM","71","","","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"),
+    Part("Nilfisk","SC800-86","56112333","Zestaw gum ssawy SC800-86","Potwierdzona w katalogu OEM Nilfisk 2024","Część OEM","Wariant szerokości 86; potwierdź tabliczkę znamionową","Belka ssąca","Część zamienna OEM","86","","","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"),
+    Part("Nilfisk","SC800-71 / SC800-86","56112355","Wąż napełniający","Potwierdzona w katalogu OEM Nilfisk 2024","Akcesorium OEM","Pozycja wymieniona dla obu wersji SC800","Napełnianie zbiornika","Część zamienna OEM","71 / 86","","","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf")
+)
+private val nilfiskOemCompatibility = listOf(
+    CompatibilityEntity("nilfisk-oem-2024-56112330-sc80071","nilfisk|sc800-71","nilfisk|56112330","71","","","Belka ssąca","Potwierdzona w dokumentacji OEM","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf","Katalog Nilfisk 2024, SC800-71, akcesoria standardowe",""),
+    CompatibilityEntity("nilfisk-oem-2024-56112333-sc80086","nilfisk|sc800-86","nilfisk|56112333","86","","","Belka ssąca","Potwierdzona w dokumentacji OEM","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf","Katalog Nilfisk 2024, SC800-86, akcesoria standardowe",""),
+    CompatibilityEntity("nilfisk-oem-2024-56112355-sc80071","nilfisk|sc800-71","nilfisk|56112355","71","","","Napełnianie zbiornika","Potwierdzona w dokumentacji OEM","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf","Katalog Nilfisk 2024, SC800-71, wąż napełniający",""),
+    CompatibilityEntity("nilfisk-oem-2024-56112355-sc80086","nilfisk|sc800-86","nilfisk|56112355","86","","","Napełnianie zbiornika","Potwierdzona w dokumentacji OEM","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf","Katalog Nilfisk 2024, SC800-86, wąż napełniający",""),
+    CompatibilityEntity("nilfisk-oem-2024-56104483-sc1500","nilfisk|sc1500","nilfisk|56104483","","","","Belka ssąca","Potwierdzona w dokumentacji OEM","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf","SC1500: belka ssąca 510 mm, pozycja standardowa",""),
+    CompatibilityEntity("nilfisk-oem-2024-56104240-sc1500","nilfisk|sc1500","nilfisk|56104240","","","","Ochrona przeciwbryzgowa","Potwierdzona w dokumentacji OEM","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf","SC1500: osłona przeciwbryzgowa, pozycja standardowa",""),
+    CompatibilityEntity("nilfisk-oem-2024-56104360-sc1500","nilfisk|sc1500","nilfisk|56104360","","","","Zbieranie zanieczyszczeń","Potwierdzona w dokumentacji OEM","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf","SC1500: kosz na zanieczyszczenia, pozycja standardowa",""),
+    CompatibilityEntity("nilfisk-oem-2024-56112355-sc1500","nilfisk|sc1500","nilfisk|56112355","","","","Napełnianie zbiornika","Potwierdzona w dokumentacji OEM","https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf","SC1500: wąż napełniający, pozycja standardowa","")
+)
+"""
+anchor="private fun Machine.toEntity() = MachineEntity("
+if s.count(anchor)!=1: raise SystemExit("Nilfisk OEM Kotlin insertion point missing")
+s=s.replace(anchor,nilfisk_kotlin+"\n"+anchor,1)
+s=s.replace("dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts).map { it.toEntity() })",
+            "dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })",1)
+s=s.replace("dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility)",
+            "dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)",1)
+update_anchor="dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)"
+update_add=update_anchor+"""
+            val nilfiskSc1500Oem = mapOf(
+                "56104483" to "Belka ssąca (510 mm)",
+                "56104240" to "Osłona przeciwbryzgowa",
+                "56104360" to "Kosz na zanieczyszczenia",
+                "56112355" to "Wąż napełniający"
+            )
+            for ((number, officialName) in nilfiskSc1500Oem) {
+                val existing = dao.findPartById("nilfisk|" + number)
+                if (existing != null && existing.verificationSource.isBlank()) {
+                    dao.savePart(existing.copy(name=officialName, status="Potwierdzona w katalogu OEM Nilfisk 2024",
+                        verificationSource="https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"))
+                }
+            }"""
+if s.count(update_anchor)!=1:raise SystemExit("Nilfisk SC1500 update insertion point missing")
+s=s.replace(update_anchor,update_add,1)
 host_old='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au")'
 host_new='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au", "c3.thirdlight.com")'
 if s.count(host_old)!=1: raise SystemExit("Numatic diagram download host whitelist anchor missing")
@@ -232,7 +285,7 @@ if s.count(decl)!=1:raise SystemExit("Numatic diagrams declaration missing")
 s=s.replace(decl,decl2,1)
 main.write_text(s,encoding="utf-8")
 assets=app/"app/src/main/assets";assets.mkdir(parents=True,exist_ok=True)
-for path in (np,ep,parts_path):(assets/path.name).write_text(path.read_text(encoding="utf-8"),encoding="utf-8")
+for path in (np,ep,parts_path,nilfisk_path):(assets/path.name).write_text(path.read_text(encoding="utf-8"),encoding="utf-8")
 build=app/"app/build.gradle.kts";cfg=build.read_text(encoding="utf-8")
 cfg,a=re.subn(r"versionCode\s*=\s*\d+","versionCode = 60",cfg,count=1)
 cfg,b=re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "3.29.0-alpha"',cfg,count=1)
