@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.18 – expanded manufacturer catalog
+# Build AML CleanTech ALFA 3.21 – online visual candidate ranking
 
 on:
   workflow_dispatch:
