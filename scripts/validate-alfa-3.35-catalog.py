@@ -64,7 +64,7 @@ assert any("915935-TBL4045-4055-4055T-World-Manual.pdf" in u for u in next(x for
 
 # Photo-recognition pipeline smoke checks: catalog prompts, balanced OCR merge,
 # and multi-brand online image search must remain connected to the bundled data.
-assert "loadExpandedMachineCatalog" in main
+assert "expanded_manufacturer_models.json" in main
 assert "balancedMachineCandidates(visualCatalog, ocrMatches, 18)" in main
 assert "val source = (preferred + catalog)" in main
 assert "searchOnlineMachineImagesMulti(queries)" in main
