@@ -217,9 +217,6 @@ if source.count(parts_anchor) != 1:
     raise SystemExit("OEM parts helper insertion point missing")
 source = source.replace(parts_anchor, parts_helper + "\n" + parts_anchor, 1)
 
-app_context_anchor = "private fun AMLCleanTechApp(machineCatalog: List<Machine>, partCatalog: List<Part>, dao: CatalogDao) {\n    var page by remember"
-replace_once(app_context_anchor, "private fun AMLCleanTechApp(machineCatalog: List<Machine>, partCatalog: List<Part>, dao: CatalogDao) {\n    val appContext = LocalContext.current\n    var page by remember", "application context for bundled OEM parts")
-
 replace_once(
 '''            val partCatalog = if (partRows.isEmpty()) parts else partRows.map { it.toModel() }''',
 '''            val partCatalog = (partRows.map { it.toModel() } + parts).distinctBy {
@@ -230,7 +227,7 @@ replace_once(
 parts_import_anchor = "(parts + numaticNuc244NxOemParts + nilfiskOemParts + tennantT191OemParts + taskiSwingo455OemParts).map"
 if source.count(parts_import_anchor) != 1:
     raise SystemExit("OEM parts import insertion point missing")
-source = source.replace(parts_import_anchor, "(parts + numaticNuc244NxOemParts + nilfiskOemParts + tennantT191OemParts + taskiSwingo455OemParts + loadIndexedOemParts(appContext)).map", 1)
+source = source.replace(parts_import_anchor, "(parts + numaticNuc244NxOemParts + nilfiskOemParts + tennantT191OemParts + taskiSwingo455OemParts + loadIndexedOemParts(this@MainActivity)).map", 1)
 
 docs_ui_anchor = '        if (listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {'
 docs_ui = r"""
