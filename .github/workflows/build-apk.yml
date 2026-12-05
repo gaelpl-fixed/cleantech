@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.15 – cached reference images and OEM diagrams
+# Build AML CleanTech ALFA 3.17 – edge geometry recognition
 
 on:
   workflow_dispatch:
@@ -211,7 +211,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AML-CleanTech-by-GAEL-ALFA-3.17-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.16-source.zip
+          path: AML-CleanTech-by-GAEL-ALFA-3.17-source.zip
           if-no-files-found: error
           retention-days: 14
 
