@@ -162,7 +162,9 @@ for x in n["models"]:
     if x["model"] in (base,rev,rc,"NUC244NX-R"):
         x["official_support_url"]="https://numaticsupport.com/nuc244nx/"
         x["official_parts_diagram_url"]=pdf
-    if x["model"]=="244NX-RC":x["official_support_url"]="https://numaticsupport.com/nu-assist/nuc244nx-rc/"
+    if x["model"]=="244NX-RC":
+        x["official_support_url"]="https://numaticsupport.com/nu-assist/nuc244nx-rc/"
+        x["aliases"]=list(dict.fromkeys(x.get("aliases",[])+["NUC244NX-RC","NUC 244NX RC"]))
 n["dataset_version"]="2026-12-05-alpha-3.29"
 e["schema_version"]=max(4,int(e.get("schema_version",1)))
 e["description"]="Expanded OEM model index; image prompts and official source links are retrieval aids, not verified reference photos or fitment."
@@ -190,6 +192,10 @@ block+="""private val numaticNuc244NxOemCompatibility = numaticNuc244NxOemParts.
 """
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 s=main.read_text(encoding="utf-8")
+host_old='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au")'
+host_new='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au", "c3.thirdlight.com")'
+if s.count(host_old)!=1: raise SystemExit("Numatic diagram download host whitelist anchor missing")
+s=s.replace(host_old,host_new,1)
 anchor="private fun Machine.toEntity() = MachineEntity("
 if s.count(anchor)!=1:raise SystemExit("MainActivity insertion anchor missing")
 s=s.replace(anchor,block+"\n"+anchor,1)
