@@ -238,7 +238,8 @@ seed_add=seed_anchor+"""
                 val existing = dao.findPartById("nilfisk|" + number)
                 if (existing != null && existing.verificationSource.isBlank()) {
                     val correctedName = if (existing.name == names.first) names.second else existing.name
-                    dao.savePart(existing.copy(name=correctedName, status="Potwierdzona w katalogu OEM Nilfisk 2024",
+                    val mergedModel = if (number == "56112355" && existing.model == "SC1500") "SC1500 / SC800-71 / SC800-86" else existing.model
+                    dao.savePart(existing.copy(name=correctedName, model=mergedModel, status="Potwierdzona w katalogu OEM Nilfisk 2024",
                         verificationSource="https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"))
                 }
             }"""
