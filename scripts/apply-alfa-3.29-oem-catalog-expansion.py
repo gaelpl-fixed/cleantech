@@ -231,15 +231,16 @@ s=s.replace("dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibi
 update_anchor="dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)"
 update_add=update_anchor+"""
             val nilfiskSc1500Oem = mapOf(
-                "56104483" to "Belka ssąca (510 mm)",
-                "56104240" to "Osłona przeciwbryzgowa",
-                "56104360" to "Kosz na zanieczyszczenia",
-                "56112355" to "Wąż napełniający"
+                "56104483" to ("Zestaw gum ssawy Linatex" to "Belka ssąca (510 mm)"),
+                "56104240" to ("Szczotka boczna" to "Osłona przeciwbryzgowa"),
+                "56104360" to ("Zestaw kosza na zanieczyszczenia" to "Kosz na zanieczyszczenia"),
+                "56112355" to ("Wąż napełniający" to "Wąż napełniający")
             )
-            for ((number, officialName) in nilfiskSc1500Oem) {
+            for ((number, names) in nilfiskSc1500Oem) {
                 val existing = dao.findPartById("nilfisk|" + number)
                 if (existing != null && existing.verificationSource.isBlank()) {
-                    dao.savePart(existing.copy(name=officialName, status="Potwierdzona w katalogu OEM Nilfisk 2024",
+                    val correctedName = if (existing.name == names.first) names.second else existing.name
+                    dao.savePart(existing.copy(name=correctedName, status="Potwierdzona w katalogu OEM Nilfisk 2024",
                         verificationSource="https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"))
                 }
             }"""
