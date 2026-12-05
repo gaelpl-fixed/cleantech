@@ -65,7 +65,7 @@ t191_parts=[
 ]
 t191_json={"schema_version":1,"manufacturer":"Tennant","model":"T191","variant":"Corded EU/UK only","document_number":"9021983 Rev.00 (02-2022)","source_url":t191_url,"parts":[{"brand":"Tennant","model":"T191","number":num,"name":name,"assembly":assembly,"variant":"Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number","verification_status":"Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa","verification_source":t191_url} for num,name,assembly in t191_parts]}
 t191_path=repo/"data/tennant_t191_corded_oem_parts.json"
-t191_path.write_text(json.dumps(t191_json,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+t191_path.write_text(json.dumps(t191_json,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 assets=app/"app/src/main/assets"
 (assets/t191_path.name).write_text(t191_path.read_text(encoding="utf-8"),encoding="utf-8")
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
