@@ -73,14 +73,24 @@ specs = [
     ]},
     {"brand":"Nilfisk","model":"Dryft","type":"Compact / Upright","aliases":["Nilfisk Dryft","Dryft scrubber"],"source":"https://www.nilfisk.com/global/professional/products/floor-cleaning/scrubber-dryers/","docs":[],"parts":[]},
     {"brand":"Nilfisk","model":"SC650","type":"Walk-Behind","aliases":["SC 650"],"source":"https://www.nilfisk.com/global/professional/products/floor-cleaning/scrubber-dryers/","docs":[],"parts":[]},
+    {"brand":"Tennant","model":"T350","type":"Stand-On","aliases":["Tennant T350","T350 Stand-On"],"source":"https://www.tennantco.com/en_ap/1/machines/scrubbers/product.t350.stand-on-floor-scrubber.2000073.html","docs":[{"title":"Tennant T350 – oficjalna instrukcja OEM 9016438","assembly":"Widoki maszyny, zespoły robocze i obsługa","url":"https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20stand-on/T350/operator-parts-manual/9016438.pdf"}],"parts":[]},
+    {"brand":"Tennant","model":"T16","type":"Ride-On","aliases":["Tennant T16","T16 Battery Rider"],"source":"https://www.tennantco.com/en_eu/1/machines/scrubbers/product.t16.battery-rider-scrubber.m-t16.html","docs":[{"title":"Tennant T16 – oficjalny katalog części i dokumentacji","assembly":"Katalog części OEM i dokumenty serwisowe producenta","url":"https://www.tennantco.com/en_eu/1/machines/scrubbers/product.m-t16.html"}],"parts":[
+        {"part_number":"1220191","name":"Brush Assembly, Disk, Scrub, 18.0D, Nylon","variant":"Tennant T16 – pozycja w oficjalnym katalogu części; sprawdź konfigurację głowicy","source_url":"https://www.tennantco.com/en_eu/1/machines/scrubbers/product.m-t16.html"},
+        {"part_number":"1220188","name":"Brush Assembly, Disk, Scrub, 18.0D, PYP","variant":"Tennant T16 – pozycja w oficjalnym katalogu części; sprawdź konfigurację głowicy","source_url":"https://www.tennantco.com/en_eu/1/machines/scrubbers/product.m-t16.html"},
+        {"part_number":"1220190","name":"Brush Assembly, Disk, Scrub, 18.0D, SAB","variant":"Tennant T16 – pozycja w oficjalnym katalogu części; sprawdź konfigurację głowicy","source_url":"https://www.tennantco.com/en_eu/1/machines/scrubbers/product.m-t16.html"},
+        {"part_number":"80058","name":"24 in Cylindrical Poly 6DR Sweep Brush","variant":"Tennant T16 – pozycja w oficjalnym katalogu części; sprawdź konfigurację głowicy","source_url":"https://www.tennantco.com/en_eu/1/machines/scrubbers/product.m-t16.html"},
+        {"part_number":"1053894","name":"35 in Cylindrical HD Poly 20SR Scrub Brush","variant":"Tennant T16 – pozycja w oficjalnym katalogu części; sprawdź konfigurację głowicy","source_url":"https://www.tennantco.com/en_eu/1/machines/scrubbers/product.m-t16.html"},
+        {"part_number":"1220230","name":"Brush Assembly, Disk, Scrub, 13.0D, Nylon","variant":"Tennant T16 – pozycja w oficjalnym katalogu części; sprawdź konfigurację głowicy","source_url":"https://www.tennantco.com/en_eu/1/machines/scrubbers/product.m-t16.html"},
+        {"part_number":"1220186","name":"Brush Assembly, Disk, Sweep, 19.0D, PYP","variant":"Tennant T16 – pozycja w oficjalnym katalogu części; sprawdź konfigurację głowicy","source_url":"https://www.tennantco.com/en_eu/1/machines/scrubbers/product.m-t16.html"}
+    ]},
 ]
 
 existing_ids = {norm(x["brand"] + "-" + x["model"]) for x in numatic["models"] + expanded["models"]}
+model_lookup = {norm(x["brand"] + "-" + x["model"]): x for x in numatic["models"] + expanded["models"]}
 added = []
+enriched = []
 for item in specs:
     identity = norm(item["brand"] + "-" + item["model"])
-    if identity in existing_ids:
-        continue
     brand, model = item["brand"], item["model"]
     docs = item["docs"]
     reference_queries = [
@@ -118,34 +128,62 @@ for item in specs:
     if brand == "Numatic":
         record["range"] = "TwinTec / NX1K"
         record["product_type"] = "Walk-Behind"
-        numatic["models"].append(record)
+        target = numatic["models"]
     else:
         record["product_type"] = item["type"]
         record["technical_document_search"] = f"{brand} {model} official operator manual parts manual exploded view"
-        expanded["models"].append(record)
-    existing_ids.add(identity)
-    added.append(item)
+        target = expanded["models"]
+
+    current = model_lookup.get(identity)
+    if current is None:
+        target.append(record)
+        model_lookup[identity] = record
+        existing_ids.add(identity)
+        added.append(item)
+    else:
+        # Enrich already-catalogued models instead of silently skipping them.
+        current["aliases"] = list(dict.fromkeys(current.get("aliases", []) + item["aliases"]))
+        current["visual_search_terms"] = list(dict.fromkeys(current.get("visual_search_terms", []) + record["visual_search_terms"]))
+        current["schematic_search_terms"] = list(dict.fromkeys(current.get("schematic_search_terms", []) + schematic_terms))
+        current["parts_search_terms"] = list(dict.fromkeys(current.get("parts_search_terms", []) + parts_terms))
+        existing_views = {x.get("view") for x in current.get("reference_image_queries", []) if isinstance(x, dict)}
+        current.setdefault("reference_image_queries", []).extend(x for x in reference_queries if x["view"] not in existing_views)
+        current["official_document_urls"] = list(dict.fromkeys(current.get("official_document_urls", []) + [d["url"] for d in docs]))
+        existing_docs = {x.get("url") for x in current.get("official_documents", []) if isinstance(x, dict)}
+        current.setdefault("official_documents", []).extend(d for d in docs if d["url"] not in existing_docs)
+        current["official_source_url"] = current.get("official_source_url") or item["source"]
+        current["catalog_identity"] = identity
+    enriched.append(item)
 
 # Preserve all previous verified OEM records and generic families; add explicit,
 # source-backed part numbers only where manufacturer documentation lists them.
 parts_by_id = {x["machine_id"]: x for x in parts_data["models"]}
-for item in added:
+for item in enriched:
     identity = norm(item["brand"] + "-" + item["model"])
     verified = [
         {"part_number": p["part_number"], "name": p["name"], "variant": p["variant"], "source_url": p["source_url"]}
         for p in item["parts"]
     ]
-    parts_by_id[identity] = {
-        "machine_id": identity,
-        "brand": item["brand"],
-        "model": item["model"],
+    previous = parts_by_id.get(identity, {
+        "machine_id": identity, "brand": item["brand"], "model": item["model"],
         "part_families": [
             {"category": family, "part_number": None, "fitment_status": "unverified", "verification_note": generic_note}
             for family in generic_families
         ],
-        "source_status": "verified_oem_parts_included; serial_and_revision_check_required" if verified else "generic_categories_only",
-        **({"verified_oem_parts": verified} if verified else {}),
-    }
+        "source_status": "generic_categories_only",
+    })
+    previous["brand"], previous["model"] = item["brand"], item["model"]
+    previous.setdefault("part_families", [
+        {"category": family, "part_number": None, "fitment_status": "unverified", "verification_note": generic_note}
+        for family in generic_families
+    ])
+    merged = {x["part_number"]: x for x in previous.get("verified_oem_parts", []) if x.get("part_number")}
+    for part in verified:
+        merged[part["part_number"]] = part
+    if merged:
+        previous["verified_oem_parts"] = list(merged.values())
+        previous["source_status"] = "verified_oem_parts_included; serial_and_revision_check_required"
+    parts_by_id[identity] = previous
 
 all_models = numatic["models"] + expanded["models"]
 model_ids = [norm(x["brand"] + "-" + x["model"]) for x in all_models]
