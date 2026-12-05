@@ -1,0 +1,83 @@
+name: Build AML CleanTech APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aml-cleantech-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug-apk:
+    name: Build debug APK (cloud)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Locate Android project
+        shell: bash
+        run: |
+          if [[ -f settings.gradle.kts ]]; then
+            echo "PROJECT_DIR=." >> "$GITHUB_ENV"
+          elif [[ -f aml320/settings.gradle.kts ]]; then
+            echo "PROJECT_DIR=aml320" >> "$GITHUB_ENV"
+          else
+            echo "Gradle project not found at repository root or ./aml320" >&2
+            find . -maxdepth 3 -name settings.gradle.kts -print
+            exit 1
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        shell: bash
+        run: |
+          cd "$PROJECT_DIR"
+          gradle --no-daemon --stacktrace clean assembleDebug
+
+      - name: Verify APK and calculate checksum
+        shell: bash
+        run: |
+          APK="$PROJECT_DIR/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          sha256sum "$APK" | tee "$RUNNER_TEMP/apk-sha256.txt"
+          echo "APK_SIZE=$(du -h "$APK" | cut -f1)" >> "$GITHUB_ENV"
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AML-CleanTech-by-GAEL-ALFA-3.3-debug
+          path: |
+            ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload APK checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: AML-CleanTech-ALFA-3.3-checksum
+          path: ${{ runner.temp }}/apk-sha256.txt
+          if-no-files-found: error
+          retention-days: 14

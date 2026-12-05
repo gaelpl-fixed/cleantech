@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "manufacturer": "TASKI",
+  "model": "swingo 455",
+  "variants": [
+    "455 B",
+    "455 B BMS",
+    "455 E"
+  ],
+  "source_url": "https://taski.com/wp-content/uploads/2020/12/swingo-455-Information-Sheet.pdf",
+  "parts": [
+    {
+      "brand": "TASKI",
+      "model": "swingo 455",
+      "number": "7510829",
+      "name": "Uchwyt pada 43 cm, mocowanie harpoon",
+      "assembly": "Uchwyt pada",
+      "variant": "sprawdzić typ maszyny i kompatybilność SKU",
+      "verification_status": "Wymieniona jako accessory/additional part w oficjalnej karcie TASKI swingo 455",
+      "verification_source": "https://taski.com/wp-content/uploads/2020/12/swingo-455-Information-Sheet.pdf"
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 455",
+      "number": "8504750",
+      "name": "Szczotka szorująca standard 43 cm",
+      "assembly": "Szczotka",
+      "variant": "sprawdzić typ maszyny i kompatybilność SKU",
+      "verification_status": "Wymieniona jako accessory/additional part w oficjalnej karcie TASKI swingo 455",
+      "verification_source": "https://taski.com/wp-content/uploads/2020/12/swingo-455-Information-Sheet.pdf"
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 455",
+      "number": "8504800",
+      "name": "Szczotka do betonu mytego 43 cm",
+      "assembly": "Szczotka",
+      "variant": "sprawdzić typ maszyny i kompatybilność SKU",
+      "verification_status": "Wymieniona jako accessory/additional part w oficjalnej karcie TASKI swingo 455",
+      "verification_source": "https://taski.com/wp-content/uploads/2020/12/swingo-455-Information-Sheet.pdf"
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 455",
+      "number": "8504780",
+      "name": "Szczotka abrazyjna 43 cm",
+      "assembly": "Szczotka",
+      "variant": "sprawdzić typ maszyny i kompatybilność SKU",
+      "verification_status": "Wymieniona jako accessory/additional part w oficjalnej karcie TASKI swingo 455",
+      "verification_source": "https://taski.com/wp-content/uploads/2020/12/swingo-455-Information-Sheet.pdf"
+    }
+  ]
+}

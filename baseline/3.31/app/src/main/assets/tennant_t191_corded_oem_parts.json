@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "manufacturer": "Tennant",
+  "model": "T191",
+  "variant": "Corded EU/UK only",
+  "document_number": "9021983 Rev.00 (02-2022)",
+  "source_url": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf",
+  "parts": [
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "SPPV02665",
+      "name": "Zespół szczotki tarczowej 45 cm PYP – standard",
+      "assembly": "Szczotka",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "SPPV02669",
+      "name": "Zespół szczotki tarczowej 45 cm – miękkie włókno",
+      "assembly": "Szczotka",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "SPPV02671",
+      "name": "Zespół uchwytu pada 45 cm",
+      "assembly": "Uchwyt pada",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "995629",
+      "name": "Pad stripping 18 cali – brązowy",
+      "assembly": "Pad",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "995622",
+      "name": "Pad szorujący 18 cali – niebieski",
+      "assembly": "Pad",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "995614",
+      "name": "Pad polerski 18 cali – czerwony",
+      "assembly": "Pad",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "1215457",
+      "name": "Pad polerski 18 cali – fioletowy",
+      "assembly": "Pad",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MPVR05953",
+      "name": "Guma ssawy przednia 660 mm – latex",
+      "assembly": "Belka ssąca",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MPVR05954",
+      "name": "Guma ssawy tylna 715 mm – latex",
+      "assembly": "Belka ssąca",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "KTRI02055",
+      "name": "Zestaw gum ssawy T191 – PYU",
+      "assembly": "Belka ssąca",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MPVR06537",
+      "name": "Guma ssawy przednia 660 mm – Linatex",
+      "assembly": "Belka ssąca",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MPVR06538",
+      "name": "Guma ssawy tylna 715 mm – Linatex",
+      "assembly": "Belka ssąca",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "9018339",
+      "name": "Silnik ssący 240 V",
+      "assembly": "Silnik ssący",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "PMVR01989",
+      "name": "Elektrozawór wody 240 V",
+      "assembly": "Układ wody",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MOM000259",
+      "name": "Silnik szczotki 240 V",
+      "assembly": "Napęd szczotki",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MECE00536",
+      "name": "Płytka przekaźników 230 V",
+      "assembly": "Elektronika",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "9017750",
+      "name": "Płytka wyświetlacza",
+      "assembly": "Elektronika",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MEVR01938",
+      "name": "Szczotka węglowa silnika ssącego",
+      "assembly": "Silnik ssący",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MEVR02047",
+      "name": "Bezpiecznik 8 A",
+      "assembly": "Instalacja elektryczna",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MEVR02092",
+      "name": "Bezpiecznik zwłoczny 4 A",
+      "assembly": "Instalacja elektryczna",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MEVR04379",
+      "name": "Bezpiecznik 3,15 A",
+      "assembly": "Instalacja elektryczna",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "TBFX00350",
+      "name": "Wąż spustowy",
+      "assembly": "Układ odpływowy",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "9017721",
+      "name": "Zacisk węża zbiornika odzysku",
+      "assembly": "Zbiornik / przewody",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "9017842",
+      "name": "Zespół węża zbiornika odzysku",
+      "assembly": "Zbiornik / przewody",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    },
+    {
+      "brand": "Tennant",
+      "model": "T191",
+      "number": "MPVR04088",
+      "name": "Centralna blokada uchwytu pada",
+      "assembly": "Uchwyt pada",
+      "variant": "Corded EU/UK; confirm LPTE00701/LPTE00702 and serial number",
+      "verification_status": "Potwierdzona w katalogu części OEM Tennant T191 – wersja przewodowa",
+      "verification_source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/t191/operator-parts-manuals/9021983.pdf"
+    }
+  ]
+}

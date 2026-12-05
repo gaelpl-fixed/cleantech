@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "manufacturer": "Nilfisk",
+  "source_year": 2024,
+  "source_url": "https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf",
+  "parts": [
+    {
+      "brand": "Nilfisk",
+      "model": "SC800-71",
+      "number": "56112330",
+      "name": "Zestaw gum ssawy SC800-71",
+      "machine_models": [
+        "SC800-71"
+      ],
+      "assembly": "Belka ssąca",
+      "variant": "71",
+      "verification_status": "Potwierdzona w katalogu OEM Nilfisk 2024",
+      "verification_source": "https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC800-86",
+      "number": "56112333",
+      "name": "Zestaw gum ssawy SC800-86",
+      "machine_models": [
+        "SC800-86"
+      ],
+      "assembly": "Belka ssąca",
+      "variant": "86",
+      "verification_status": "Potwierdzona w katalogu OEM Nilfisk 2024",
+      "verification_source": "https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC800-71 / SC800-86",
+      "number": "56112355",
+      "name": "Wąż napełniający",
+      "machine_models": [
+        "SC800-71",
+        "SC800-86"
+      ],
+      "assembly": "Napełnianie zbiornika",
+      "variant": "71 / 86",
+      "verification_status": "Potwierdzona w katalogu OEM Nilfisk 2024",
+      "verification_source": "https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"
+    }
+  ]
+}

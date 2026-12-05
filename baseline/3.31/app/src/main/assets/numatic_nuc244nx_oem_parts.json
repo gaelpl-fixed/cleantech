@@ -1,0 +1,1312 @@
+{
+  "schema_version": 1,
+  "manufacturer": "Numatic",
+  "source_revision": "A15",
+  "source_url": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+  "models": [
+    "NUC 244NX",
+    "NUC 244NX-R",
+    "244NX-RC"
+  ],
+  "parts": [
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913829",
+      "name": "Clean Water Tank Valves",
+      "item_number": 1,
+      "quantity": 2,
+      "assembly": "Zbiornik / doprowadzenie wody",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 1 z rysunku OEM Rev A15; ilość katalogowa: 2. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "913830",
+      "name": "NUC244NX Squeegee Assembly",
+      "item_number": 2,
+      "quantity": 1,
+      "assembly": "Belka ssąca",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 2 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918636",
+      "name": "NUC244NX-R Squeegee Assembly",
+      "item_number": 2,
+      "quantity": 1,
+      "assembly": "Belka ssąca",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 2 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913831",
+      "name": "Squeegee Wheel Set",
+      "item_number": 3,
+      "quantity": 3,
+      "assembly": "Belka ssąca / koła",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 3 z rysunku OEM Rev A15; ilość katalogowa: 3. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913832",
+      "name": "Squeegee Retaining Knob",
+      "item_number": 4,
+      "quantity": 2,
+      "assembly": "Belka ssąca / mocowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 4 z rysunku OEM Rev A15; ilość katalogowa: 2. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "913842",
+      "name": "NUC244NX Rear Cover Assembly",
+      "item_number": 5,
+      "quantity": 1,
+      "assembly": "Obudowa",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 5 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918654",
+      "name": "NUC244NX-R Rear Cover Assembly",
+      "item_number": 5,
+      "quantity": 1,
+      "assembly": "Obudowa",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 5 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913825",
+      "name": "Clean Water Tank",
+      "item_number": 6,
+      "quantity": 1,
+      "assembly": "Zbiornik czystej wody",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 6 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "918074",
+      "name": "Dual Hose Clip",
+      "item_number": 7,
+      "quantity": 14,
+      "assembly": "Przewody / mocowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 7 z rysunku OEM Rev A15; ilość katalogowa: 14. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913835",
+      "name": "Ball Shut Off Assembly",
+      "item_number": 8,
+      "quantity": 1,
+      "assembly": "Układ wody",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 8 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913837",
+      "name": "Separator Assembly",
+      "item_number": 9,
+      "quantity": 1,
+      "assembly": "Separator / zbiornik",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 9 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "913838",
+      "name": "NUC244NX Deck Buffer Kit",
+      "item_number": 10,
+      "quantity": 1,
+      "assembly": "Głowica szczotek",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 10 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "913839",
+      "name": "NUC244NX Trim Glide",
+      "item_number": 11,
+      "quantity": 2,
+      "assembly": "Głowica szczotek",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 11 z rysunku OEM Rev A15; ilość katalogowa: 2. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918656",
+      "name": "NUC244NX-R Trim Glide",
+      "item_number": 11,
+      "quantity": 2,
+      "assembly": "Głowica szczotek",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 11 z rysunku OEM Rev A15; ilość katalogowa: 2. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913840",
+      "name": "Port Filter Disc",
+      "item_number": 12,
+      "quantity": 5,
+      "assembly": "Filtracja",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 12 z rysunku OEM Rev A15; ilość katalogowa: 5. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913841",
+      "name": "Handle Protection Strip",
+      "item_number": 13,
+      "quantity": 2,
+      "assembly": "Uchwyt",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 13 z rysunku OEM Rev A15; ilość katalogowa: 2. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913828",
+      "name": "Replacement Hose",
+      "item_number": 14,
+      "quantity": 15,
+      "assembly": "Przewody / układ ssący",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 14 z rysunku OEM Rev A15; ilość katalogowa: 15. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "913843",
+      "name": "NUC244NX Left Motor Cover Moulding",
+      "item_number": 15,
+      "quantity": 1,
+      "assembly": "Obudowa silnika",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 15 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918646",
+      "name": "NUC244NX-R Left Motor Cover Moulding",
+      "item_number": 15,
+      "quantity": 1,
+      "assembly": "Obudowa silnika",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 15 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "913845",
+      "name": "NUC244NX Right Motor Cover Moulding",
+      "item_number": 16,
+      "quantity": 1,
+      "assembly": "Obudowa silnika",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 16 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918647",
+      "name": "NUC244NX-R Right Motor Cover Moulding",
+      "item_number": 16,
+      "quantity": 1,
+      "assembly": "Obudowa silnika",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 16 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913846",
+      "name": "Hose Cuff",
+      "item_number": 17,
+      "quantity": 1,
+      "assembly": "Przewody / układ ssący",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 17 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "913827",
+      "name": "NUC244NX Waste Water Tank Kit",
+      "item_number": 18,
+      "quantity": 1,
+      "assembly": "Zbiornik brudnej wody",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 18 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918637",
+      "name": "NUC244NX-R Waste Water Tank Kit",
+      "item_number": 18,
+      "quantity": 1,
+      "assembly": "Zbiornik brudnej wody",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 18 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "914004",
+      "name": "Rear Wheel Kit",
+      "item_number": 19,
+      "quantity": 2,
+      "assembly": "Koła / transport",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 19 z rysunku OEM Rev A15; ilość katalogowa: 2. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913990",
+      "name": "Brush motor Kit (Left or Right)",
+      "item_number": 20,
+      "quantity": 1,
+      "assembly": "Napęd szczotek",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 20 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "918060",
+      "name": "Tank Lock Clip",
+      "item_number": 21,
+      "quantity": 1,
+      "assembly": "Zbiornik / mocowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 21 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "918064",
+      "name": "Hose End Clip",
+      "item_number": 22,
+      "quantity": 16,
+      "assembly": "Przewody / mocowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 22 z rysunku OEM Rev A15; ilość katalogowa: 16. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913992",
+      "name": "VAC Motor Kit",
+      "item_number": 23,
+      "quantity": 1,
+      "assembly": "Silnik ssący",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 23 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913994",
+      "name": "Solenoid Kit (Left or Right)",
+      "item_number": 24,
+      "quantity": 1,
+      "assembly": "Układ wody / elektrozawór",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 24 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913996",
+      "name": "Handle VAC/Water Switch Kit",
+      "item_number": 25,
+      "quantity": 1,
+      "assembly": "Uchwyt / sterowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 25 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913998",
+      "name": "Handle Safety Switch Kit",
+      "item_number": 26,
+      "quantity": 1,
+      "assembly": "Uchwyt / sterowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 26 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "914000",
+      "name": "NUC244NX Deck Wing Kit",
+      "item_number": 27,
+      "quantity": 1,
+      "assembly": "Głowica szczotek",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 27 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918638",
+      "name": "NUC244NX-R Deck Wing Kit",
+      "item_number": 27,
+      "quantity": 1,
+      "assembly": "Głowica szczotek",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 27 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "914006",
+      "name": "NUC244NX Handle PCB Kit",
+      "item_number": 28,
+      "quantity": 1,
+      "assembly": "Elektronika / uchwyt",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 28 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918639",
+      "name": "NUC244NX-R Handle PCB Kit",
+      "item_number": 28,
+      "quantity": 1,
+      "assembly": "Elektronika / uchwyt",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 28 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "914008",
+      "name": "Battery/Control PCB Kit",
+      "item_number": 29,
+      "quantity": 1,
+      "assembly": "Elektronika / sterowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 29 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "914010",
+      "name": "Tap Assembly Kit",
+      "item_number": 30,
+      "quantity": 1,
+      "assembly": "Układ wody / zawór",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 30 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "914002",
+      "name": "NUC244NX Center Cover Moulding",
+      "item_number": 31,
+      "quantity": 1,
+      "assembly": "Obudowa",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 31 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "9187658",
+      "name": "NUC244NX-R Center Cover Moulding",
+      "item_number": 31,
+      "quantity": 1,
+      "assembly": "Obudowa",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 31 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "914144",
+      "name": "NUC244NX Floor Tool Trap Moulding Kit",
+      "item_number": 32,
+      "quantity": 1,
+      "assembly": "Belka ssąca / mocowanie",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 32 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918648",
+      "name": "NUC244NX-R Floor Tool Trap Moulding Kit",
+      "item_number": 32,
+      "quantity": 1,
+      "assembly": "Belka ssąca / mocowanie",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 32 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "914143",
+      "name": "Floor Tool Trap Clip",
+      "item_number": 33,
+      "quantity": 1,
+      "assembly": "Belka ssąca / mocowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 33 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "914145",
+      "name": "Floor Tool End Caps (Left or Right)",
+      "item_number": 34,
+      "quantity": 1,
+      "assembly": "Belka ssąca",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 34 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "913810",
+      "name": "Blade Set (Front & Rear)",
+      "item_number": 35,
+      "quantity": 1,
+      "assembly": "Gumy zbieraka",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 35 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "914741",
+      "name": "Gasket Seal",
+      "item_number": 36,
+      "quantity": 4,
+      "assembly": "Uszczelnienia",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 36 z rysunku OEM Rev A15; ilość katalogowa: 4. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915857",
+      "name": "Floor Tool Snap Plate",
+      "item_number": 37,
+      "quantity": 29,
+      "assembly": "Belka ssąca / mocowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 37 z rysunku OEM Rev A15; ilość katalogowa: 29. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "914445",
+      "name": "NUC244NX Handle Front Cover Moulding",
+      "item_number": 38,
+      "quantity": 1,
+      "assembly": "Uchwyt / obudowa",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 38 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918640",
+      "name": "NUC244NX-R Handle Front Cover Moulding",
+      "item_number": 38,
+      "quantity": 1,
+      "assembly": "Uchwyt / obudowa",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 38 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "914457",
+      "name": "NUC244NX Handle Grip and Trigger Kit",
+      "item_number": 39,
+      "quantity": 1,
+      "assembly": "Uchwyt / sterowanie",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 39 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918641",
+      "name": "NUC244NX-R Handle Grip and Trigger Kit",
+      "item_number": 39,
+      "quantity": 1,
+      "assembly": "Uchwyt / sterowanie",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 39 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "914447",
+      "name": "Handle Adjust and Release Control Kit",
+      "item_number": 40,
+      "quantity": 1,
+      "assembly": "Uchwyt / regulacja",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 40 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "914444",
+      "name": "NUC244NX Grill Moulding Kit",
+      "item_number": 41,
+      "quantity": 1,
+      "assembly": "Obudowa / wentylacja",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 41 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918649",
+      "name": "NUC244NX-R Grill Moulding Kit",
+      "item_number": 41,
+      "quantity": 1,
+      "assembly": "Obudowa / wentylacja",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 41 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "914455",
+      "name": "NUC244NX Motor Vent Cover Kit",
+      "item_number": 42,
+      "quantity": 2,
+      "assembly": "Obudowa silnika",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 42 z rysunku OEM Rev A15; ilość katalogowa: 2. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918650",
+      "name": "NUC244NX-R Motor Vent Cover Kit",
+      "item_number": 42,
+      "quantity": 2,
+      "assembly": "Obudowa silnika",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 42 z rysunku OEM Rev A15; ilość katalogowa: 2. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "914452",
+      "name": "NUC244NX Replacement Tube Clip Kit",
+      "item_number": 43,
+      "quantity": 4,
+      "assembly": "Przewody / mocowanie",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 43 z rysunku OEM Rev A15; ilość katalogowa: 4. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918651",
+      "name": "NUC244NX-R Replacement Tube Clip Kit",
+      "item_number": 43,
+      "quantity": 4,
+      "assembly": "Przewody / mocowanie",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 43 z rysunku OEM Rev A15; ilość katalogowa: 4. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "914463",
+      "name": "Handle Tube Kit",
+      "item_number": 44,
+      "quantity": 1,
+      "assembly": "Uchwyt",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 44 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "914449",
+      "name": "Motor Controller Right Kit",
+      "item_number": 45,
+      "quantity": 1,
+      "assembly": "Elektronika / sterowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 45 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "914451",
+      "name": "Motor Controller Left Kit",
+      "item_number": 46,
+      "quantity": 1,
+      "assembly": "Elektronika / sterowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 46 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "914443",
+      "name": "NUC244NX Floor Tool Bracket Kit",
+      "item_number": 47,
+      "quantity": 1,
+      "assembly": "Belka ssąca / mocowanie",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 47 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918642",
+      "name": "NUC244NX-R Floor Tool Bracket Kit",
+      "item_number": 47,
+      "quantity": 1,
+      "assembly": "Belka ssąca / mocowanie",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 47 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "915562",
+      "name": "NUC244NX Water Tank Support Kit",
+      "item_number": 48,
+      "quantity": 1,
+      "assembly": "Zbiornik / mocowanie",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 48 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918652",
+      "name": "NUC244NX-R Water Tank Support Kit",
+      "item_number": 48,
+      "quantity": 1,
+      "assembly": "Zbiornik / mocowanie",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 48 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915563",
+      "name": "Clean Water Tank Cap Kit",
+      "item_number": 49,
+      "quantity": 1,
+      "assembly": "Zbiornik czystej wody",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 49 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915585",
+      "name": "Floor Tool Latching Kit",
+      "item_number": 50,
+      "quantity": 2,
+      "assembly": "Belka ssąca / mocowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 50 z rysunku OEM Rev A15; ilość katalogowa: 2. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915564",
+      "name": "Drive Board Padlock Clip with Clip Centre Moulding Kit",
+      "item_number": 51,
+      "quantity": 1,
+      "assembly": "Głowica szczotek / mocowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 51 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915575",
+      "name": "Pitch Latch Kit",
+      "item_number": 52,
+      "quantity": 1,
+      "assembly": "Głowica szczotek / regulacja",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 52 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "918070",
+      "name": "Update Pitch Latch Kit (55mm Version)",
+      "item_number": 53,
+      "quantity": 1,
+      "assembly": "Głowica szczotek / regulacja",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 53 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "919151",
+      "name": "Update Pitch Latch Kit (126mm Version)",
+      "item_number": 54,
+      "quantity": 1,
+      "assembly": "Głowica szczotek / regulacja",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 54 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "915576",
+      "name": "NUC244NX Battery and Base Support Moulding Kit",
+      "item_number": 55,
+      "quantity": 1,
+      "assembly": "Podstawa / akumulator",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 55 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX-R",
+      "number": "918653",
+      "name": "NUC244NX-R Battery and Base Support Moulding Kit",
+      "item_number": 55,
+      "quantity": 1,
+      "assembly": "Podstawa / akumulator",
+      "machine_models": [
+        "NUC 244NX-R"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 55 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915577",
+      "name": "Snap Action Switch Kit",
+      "item_number": 56,
+      "quantity": 2,
+      "assembly": "Sterowanie",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 56 z rysunku OEM Rev A15; ilość katalogowa: 2. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915735",
+      "name": "O-Ring Kit",
+      "item_number": 57,
+      "quantity": 1,
+      "assembly": "Uszczelnienia",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 57 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915109",
+      "name": "Red Colour Coding Kit",
+      "item_number": 58,
+      "quantity": 1,
+      "assembly": "Oznaczenia kolorystyczne",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 58 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915110",
+      "name": "Blue Colour Coding Kit",
+      "item_number": 59,
+      "quantity": 1,
+      "assembly": "Oznaczenia kolorystyczne",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 59 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915111",
+      "name": "Green Colour Coding Kit",
+      "item_number": 60,
+      "quantity": 1,
+      "assembly": "Oznaczenia kolorystyczne",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 60 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX / NUC 244NX-R / 244NX-RC",
+      "number": "915112",
+      "name": "Yellow Colour Coding Kit",
+      "item_number": 61,
+      "quantity": 1,
+      "assembly": "Oznaczenia kolorystyczne",
+      "machine_models": [
+        "NUC 244NX",
+        "NUC 244NX-R",
+        "244NX-RC"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 61 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "916038",
+      "name": "NUC244NX Maintenance Kit",
+      "item_number": 62,
+      "quantity": 1,
+      "assembly": "Zestaw serwisowy",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 62 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "number": "916046",
+      "name": "NUC244 Maintenance Kit (McDonalds)",
+      "item_number": 63,
+      "quantity": 1,
+      "assembly": "Zestaw serwisowy",
+      "machine_models": [
+        "NUC 244NX"
+      ],
+      "verification_status": "Potwierdzona w rysunku OEM Rev A15",
+      "verification_source": "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf",
+      "note": "Pozycja 63 z rysunku OEM Rev A15; ilość katalogowa: 1. Sprawdź wariant i numer seryjny przed zamówieniem."
+    }
+  ]
+}
