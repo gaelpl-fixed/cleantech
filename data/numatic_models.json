@@ -2346,7 +2346,23 @@
           "name": "Base assembly"
         }
       ],
-      "matching_notes": "Do not confuse NUC 244NX with NUC244NX-RC/244NX-R. Confirm suffix and rating plate separately. Image queries are search prompts, not bundled photographs; download/cache only when source licensing and network policy permit."
+      "matching_notes": "Do not confuse NUC 244NX with NUC244NX-RC/244NX-R. Confirm suffix and rating plate separately. Image queries are search prompts, not bundled photographs; download/cache only when source licensing and network policy permit.",
+      "official_documents": [
+        {
+          "title": "NUC 244NX – dokumentacja techniczna i wsparcie",
+          "assembly": "Pakiet techniczny, instrukcje i schematy rozstrzelone",
+          "url": "https://numaticsupport.com/technical-documents/nuc244nx/"
+        },
+        {
+          "title": "NUC 244NX – rysunki rozstrzelone części (PDF)",
+          "assembly": "Zespoły i lista części OEM",
+          "url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        }
+      ],
+      "official_document_urls": [
+        "https://numaticsupport.com/technical-documents/nuc244nx/",
+        "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+      ]
     }
   ]
 }
