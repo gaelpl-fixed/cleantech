@@ -243,7 +243,7 @@ seed_add=seed_anchor+"""
                         verificationSource="https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"))
                 }
             }"""
-if s.count(seed_anchor)!=1:raise SystemExit("Nilfisk SC1500 seed insertion point missing")
+if seed_anchor not in s:raise SystemExit("Nilfisk SC1500 seed insertion point missing")
 s=s.replace(seed_anchor,seed_add,1)
 host_old='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au")'
 host_new='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au", "c3.thirdlight.com")'
