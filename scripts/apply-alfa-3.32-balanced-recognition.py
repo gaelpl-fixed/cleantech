@@ -203,8 +203,10 @@ private fun loadIndexedOemParts(context: Context): List<Part> = runCatching {
                 val family = families.optJSONObject(j) ?: continue
                 val category = family.optString("category").trim()
                 if (category.isBlank()) continue
-                add(Part(brand, model, "—", category,
-                    "Rodzina części do wyszukania – numer OEM niepotwierdzony", "Rodzina części",
+                val familyKey = (brand + "-" + model).replace(Regex("[^A-Za-z0-9_-]"), "_")
+                val internalId = "KAT-" + familyKey + "-" + (j + 1)
+                add(Part(brand, model, internalId, category,
+                    "Identyfikator wewnętrzny kategorii – to nie jest numer OEM", "Rodzina części",
                     family.optString("verification_note", "Sprawdź katalog OEM, wariant i numer seryjny."),
                     category, "Wskazówka wyszukiwania", "Nie zamawiać bez weryfikacji"))
             }
