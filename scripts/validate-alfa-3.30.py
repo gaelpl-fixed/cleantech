@@ -3,6 +3,7 @@ import json,re,sys
 root=Path(sys.argv[1]); assets=root/"app/src/main/assets"
 data=json.loads((assets/"expanded_manufacturer_models.json").read_text(encoding="utf-8"))
 rows=data["models"]
+main=(root/"app/src/main/java/pl/cleantech/app/MainActivity.kt").read_text(encoding="utf-8")
 ids=[(x["brand"].lower(),re.sub(r"[^a-z0-9]","",x["model"].lower())) for x in rows]
 assert len(ids)==len(set(ids)),"duplikat modelu"
 required={("Nilfisk","SC550 Series"),("Tennant","T191"),("Tennant","T300"),("Tennant","T500"),("Tennant","T600")}
