@@ -1,0 +1,2056 @@
+{
+  "schema_version": 1,
+  "dataset_version": "2026-12-06-alpha-3.33",
+  "models": [
+    {
+      "brand": "Comac",
+      "model": "Abila 17",
+      "catalog_identity": "comac-abila-17",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Comac",
+      "model": "Antea 50",
+      "catalog_identity": "comac-antea-50",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Comac",
+      "model": "C85",
+      "catalog_identity": "comac-c85",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Comac",
+      "model": "Innova 55",
+      "catalog_identity": "comac-innova-55",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Comac",
+      "model": "Innova 65",
+      "catalog_identity": "comac-innova-65",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Comac",
+      "model": "Versa 55",
+      "catalog_identity": "comac-versa-55",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Comac",
+      "model": "Vispa 35",
+      "catalog_identity": "comac-vispa-35",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Dulevo",
+      "model": "1100",
+      "catalog_identity": "dulevo-1100",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Dulevo",
+      "model": "2000",
+      "catalog_identity": "dulevo-2000",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Dulevo",
+      "model": "75 EH",
+      "catalog_identity": "dulevo-75-eh",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Dulevo",
+      "model": "90 EH",
+      "catalog_identity": "dulevo-90-eh",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Dulevo",
+      "model": "D.zero2",
+      "catalog_identity": "dulevo-d-zero2",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Fimap",
+      "model": "Genie XS",
+      "catalog_identity": "fimap-genie-xs",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Fimap",
+      "model": "iMx 50",
+      "catalog_identity": "fimap-imx-50",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Fimap",
+      "model": "Magna 85",
+      "catalog_identity": "fimap-magna-85",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Fimap",
+      "model": "Maxima 50",
+      "catalog_identity": "fimap-maxima-50",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Fimap",
+      "model": "MMg 65",
+      "catalog_identity": "fimap-mmg-65",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Fimap",
+      "model": "MMx 50",
+      "catalog_identity": "fimap-mmx-50",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B120 R",
+      "catalog_identity": "hako-scrubmaster-b120-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B175 R",
+      "catalog_identity": "hako-scrubmaster-b175-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B260 R",
+      "catalog_identity": "hako-scrubmaster-b260-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B30",
+      "catalog_identity": "hako-scrubmaster-b30",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B45",
+      "catalog_identity": "hako-scrubmaster-b45",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B70",
+      "catalog_identity": "hako-scrubmaster-b70",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B90",
+      "catalog_identity": "hako-scrubmaster-b90",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Hako",
+      "model": "Sweepmaster 650",
+      "catalog_identity": "hako-sweepmaster-650",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Hako",
+      "model": "Sweepmaster 800",
+      "catalog_identity": "hako-sweepmaster-800",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "IPC",
+      "model": "CT110",
+      "catalog_identity": "ipc-ct110",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "IPC",
+      "model": "CT15",
+      "catalog_identity": "ipc-ct15",
+      "official_document_urls": [
+        "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2017/11/CT15E-LPTE00541.pdf",
+        "https://www.ipcworldwide.com/us/product/ct15/",
+        "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2024/05/IPC-Full-Line-Catalog.pdf"
+      ],
+      "official_documents": [
+        {
+          "title": "IPC CT15E – rysunki rozstrzelone i lista części LPTE00541",
+          "assembly": "Rama, zbiornik, instalacja i podzespoły – wariant elektryczny CT15E",
+          "url": "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2017/11/CT15E-LPTE00541.pdf"
+        },
+        {
+          "title": "IPC CT15 – oficjalna strona produktu i dokumentacja",
+          "assembly": "Instrukcje i materiały producenta; dobór według wariantu",
+          "url": "https://www.ipcworldwide.com/us/product/ct15/"
+        },
+        {
+          "title": "IPC CT15 – katalog pełnej linii",
+          "assembly": "Katalog produktów IPC",
+          "url": "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2024/05/IPC-Full-Line-Catalog.pdf"
+        }
+      ],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "IPC",
+      "model": "CT15 Lithium-Ion",
+      "catalog_identity": "ipc-ct15-lithium-ion",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "IPC CT15 Lithium-Ion official exploded parts diagram",
+        "IPC CT15 Lithium-Ion manufacturer wiring electrical schematic",
+        "IPC CT15 Lithium-Ion official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "IPC CT15 Lithium-Ion genuine OEM spare parts catalog",
+        "IPC CT15 Lithium-Ion brushes pads filters squeegee replacement parts",
+        "IPC CT15 Lithium-Ion official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "IPC",
+      "model": "CT30",
+      "catalog_identity": "ipc-ct30",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "IPC",
+      "model": "CT40",
+      "catalog_identity": "ipc-ct40",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "IPC",
+      "model": "CT45",
+      "catalog_identity": "ipc-ct45",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "IPC CT45 official exploded parts diagram",
+        "IPC CT45 manufacturer wiring electrical schematic",
+        "IPC CT45 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "IPC CT45 genuine OEM spare parts catalog",
+        "IPC CT45 brushes pads filters squeegee replacement parts",
+        "IPC CT45 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "IPC",
+      "model": "CT46",
+      "catalog_identity": "ipc-ct46",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "IPC CT46 official exploded parts diagram",
+        "IPC CT46 manufacturer wiring electrical schematic",
+        "IPC CT46 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "IPC CT46 genuine OEM spare parts catalog",
+        "IPC CT46 brushes pads filters squeegee replacement parts",
+        "IPC CT46 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "IPC",
+      "model": "CT5",
+      "catalog_identity": "ipc-ct5",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "IPC CT5 official exploded parts diagram",
+        "IPC CT5 manufacturer wiring electrical schematic",
+        "IPC CT5 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "IPC CT5 genuine OEM spare parts catalog",
+        "IPC CT5 brushes pads filters squeegee replacement parts",
+        "IPC CT5 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "IPC",
+      "model": "CT50",
+      "catalog_identity": "ipc-ct50",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "IPC CT50 official exploded parts diagram",
+        "IPC CT50 manufacturer wiring electrical schematic",
+        "IPC CT50 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "IPC CT50 genuine OEM spare parts catalog",
+        "IPC CT50 brushes pads filters squeegee replacement parts",
+        "IPC CT50 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "IPC",
+      "model": "CT51",
+      "catalog_identity": "ipc-ct51",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "IPC",
+      "model": "CT70",
+      "catalog_identity": "ipc-ct70",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "IPC CT70 official exploded parts diagram",
+        "IPC CT70 manufacturer wiring electrical schematic",
+        "IPC CT70 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "IPC CT70 genuine OEM spare parts catalog",
+        "IPC CT70 brushes pads filters squeegee replacement parts",
+        "IPC CT70 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "IPC",
+      "model": "CT71",
+      "catalog_identity": "ipc-ct71",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "IPC CT71 official exploded parts diagram",
+        "IPC CT71 manufacturer wiring electrical schematic",
+        "IPC CT71 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "IPC CT71 genuine OEM spare parts catalog",
+        "IPC CT71 brushes pads filters squeegee replacement parts",
+        "IPC CT71 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "IPC",
+      "model": "CT80",
+      "catalog_identity": "ipc-ct80",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "IPC",
+      "model": "i-mop Lite",
+      "catalog_identity": "ipc-i-mop-lite",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "IPC i-mop Lite official exploded parts diagram",
+        "IPC i-mop Lite manufacturer wiring electrical schematic",
+        "IPC i-mop Lite official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "IPC i-mop Lite genuine OEM spare parts catalog",
+        "IPC i-mop Lite brushes pads filters squeegee replacement parts",
+        "IPC i-mop Lite official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 150 R",
+      "catalog_identity": "k-rcher-b-150-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 40 W",
+      "catalog_identity": "k-rcher-b-40-w",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 50 W",
+      "catalog_identity": "k-rcher-b-50-w",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 60 W",
+      "catalog_identity": "k-rcher-b-60-w",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 80 W",
+      "catalog_identity": "k-rcher-b-80-w",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 90 R",
+      "catalog_identity": "k-rcher-b-90-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BD 50/50 C",
+      "catalog_identity": "k-rcher-bd-50-50-c",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BD 50/60 C",
+      "catalog_identity": "k-rcher-bd-50-60-c",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BD 70/75 W",
+      "catalog_identity": "k-rcher-bd-70-75-w",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BR 35/12 C",
+      "catalog_identity": "k-rcher-br-35-12-c",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BR 40/10 C",
+      "catalog_identity": "k-rcher-br-40-10-c",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BR 45/22 C",
+      "catalog_identity": "k-rcher-br-45-22-c",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "KM 75/40 W",
+      "catalog_identity": "k-rcher-km-75-40-w",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Kärcher",
+      "model": "KM 90/60 R",
+      "catalog_identity": "k-rcher-km-90-60-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "BA 551/611",
+      "catalog_identity": "nilfisk-ba-551-611",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk BA 551/611 official exploded parts diagram",
+        "Nilfisk BA 551/611 manufacturer wiring electrical schematic",
+        "Nilfisk BA 551/611 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk BA 551/611 genuine OEM spare parts catalog",
+        "Nilfisk BA 551/611 brushes pads filters squeegee replacement parts",
+        "Nilfisk BA 551/611 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "BA 651/751/851",
+      "catalog_identity": "nilfisk-ba-651-751-851",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk BA 651/751/851 official exploded parts diagram",
+        "Nilfisk BA 651/751/851 manufacturer wiring electrical schematic",
+        "Nilfisk BA 651/751/851 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk BA 651/751/851 genuine OEM spare parts catalog",
+        "Nilfisk BA 651/751/851 brushes pads filters squeegee replacement parts",
+        "Nilfisk BA 651/751/851 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "BR 755",
+      "catalog_identity": "nilfisk-br-755",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "BR 855",
+      "catalog_identity": "nilfisk-br-855",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "BR652/752",
+      "catalog_identity": "nilfisk-br652-752",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk BR652/752 official exploded parts diagram",
+        "Nilfisk BR652/752 manufacturer wiring electrical schematic",
+        "Nilfisk BR652/752 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk BR652/752 genuine OEM spare parts catalog",
+        "Nilfisk BR652/752 brushes pads filters squeegee replacement parts",
+        "Nilfisk BR652/752 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "BR755/755C/855",
+      "catalog_identity": "nilfisk-br755-755c-855",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk BR755/755C/855 official exploded parts diagram",
+        "Nilfisk BR755/755C/855 manufacturer wiring electrical schematic",
+        "Nilfisk BR755/755C/855 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk BR755/755C/855 genuine OEM spare parts catalog",
+        "Nilfisk BR755/755C/855 brushes pads filters squeegee replacement parts",
+        "Nilfisk BR755/755C/855 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "BU500",
+      "catalog_identity": "nilfisk-bu500",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk BU500 official exploded parts diagram",
+        "Nilfisk BU500 manufacturer wiring electrical schematic",
+        "Nilfisk BU500 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk BU500 genuine OEM spare parts catalog",
+        "Nilfisk BU500 brushes pads filters squeegee replacement parts",
+        "Nilfisk BU500 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "BU800",
+      "catalog_identity": "nilfisk-bu800",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk BU800 official exploded parts diagram",
+        "Nilfisk BU800 manufacturer wiring electrical schematic",
+        "Nilfisk BU800 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk BU800 genuine OEM spare parts catalog",
+        "Nilfisk BU800 brushes pads filters squeegee replacement parts",
+        "Nilfisk BU800 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "CS7010",
+      "catalog_identity": "nilfisk-cs7010",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk CS7010 official exploded parts diagram",
+        "Nilfisk CS7010 manufacturer wiring electrical schematic",
+        "Nilfisk CS7010 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk CS7010 genuine OEM spare parts catalog",
+        "Nilfisk CS7010 brushes pads filters squeegee replacement parts",
+        "Nilfisk CS7010 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "ES300",
+      "catalog_identity": "nilfisk-es300",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk ES300 official exploded parts diagram",
+        "Nilfisk ES300 manufacturer wiring electrical schematic",
+        "Nilfisk ES300 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk ES300 genuine OEM spare parts catalog",
+        "Nilfisk ES300 brushes pads filters squeegee replacement parts",
+        "Nilfisk ES300 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "FM400 D",
+      "catalog_identity": "nilfisk-fm400-d",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk FM400 D official exploded parts diagram",
+        "Nilfisk FM400 D manufacturer wiring electrical schematic",
+        "Nilfisk FM400 D official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk FM400 D genuine OEM spare parts catalog",
+        "Nilfisk FM400 D brushes pads filters squeegee replacement parts",
+        "Nilfisk FM400 D official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "FM400 H",
+      "catalog_identity": "nilfisk-fm400-h",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk FM400 H official exploded parts diagram",
+        "Nilfisk FM400 H manufacturer wiring electrical schematic",
+        "Nilfisk FM400 H official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk FM400 H genuine OEM spare parts catalog",
+        "Nilfisk FM400 H brushes pads filters squeegee replacement parts",
+        "Nilfisk FM400 H official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "FM400 L",
+      "catalog_identity": "nilfisk-fm400-l",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk FM400 L official exploded parts diagram",
+        "Nilfisk FM400 L manufacturer wiring electrical schematic",
+        "Nilfisk FM400 L official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk FM400 L genuine OEM spare parts catalog",
+        "Nilfisk FM400 L brushes pads filters squeegee replacement parts",
+        "Nilfisk FM400 L official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC100",
+      "catalog_identity": "nilfisk-sc100",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC1500",
+      "catalog_identity": "nilfisk-sc1500",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC1500 official exploded parts diagram",
+        "Nilfisk SC1500 manufacturer wiring electrical schematic",
+        "Nilfisk SC1500 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC1500 genuine OEM spare parts catalog",
+        "Nilfisk SC1500 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC1500 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC2000",
+      "catalog_identity": "nilfisk-sc2000",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC2000 official exploded parts diagram",
+        "Nilfisk SC2000 manufacturer wiring electrical schematic",
+        "Nilfisk SC2000 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC2000 genuine OEM spare parts catalog",
+        "Nilfisk SC2000 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC2000 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC250",
+      "catalog_identity": "nilfisk-sc250",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC350",
+      "catalog_identity": "nilfisk-sc350",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC3500",
+      "catalog_identity": "nilfisk-sc3500",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC3500 official exploded parts diagram",
+        "Nilfisk SC3500 manufacturer wiring electrical schematic",
+        "Nilfisk SC3500 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC3500 genuine OEM spare parts catalog",
+        "Nilfisk SC3500 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC3500 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC351",
+      "catalog_identity": "nilfisk-sc351",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC351 official exploded parts diagram",
+        "Nilfisk SC351 manufacturer wiring electrical schematic",
+        "Nilfisk SC351 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC351 genuine OEM spare parts catalog",
+        "Nilfisk SC351 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC351 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC370",
+      "catalog_identity": "nilfisk-sc370",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC370 official exploded parts diagram",
+        "Nilfisk SC370 manufacturer wiring electrical schematic",
+        "Nilfisk SC370 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC370 genuine OEM spare parts catalog",
+        "Nilfisk SC370 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC370 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC401",
+      "catalog_identity": "nilfisk-sc401",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC401 official exploded parts diagram",
+        "Nilfisk SC401 manufacturer wiring electrical schematic",
+        "Nilfisk SC401 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC401 genuine OEM spare parts catalog",
+        "Nilfisk SC401 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC401 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC430",
+      "catalog_identity": "nilfisk-sc430",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC430 official exploded parts diagram",
+        "Nilfisk SC430 manufacturer wiring electrical schematic",
+        "Nilfisk SC430 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC430 genuine OEM spare parts catalog",
+        "Nilfisk SC430 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC430 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC450",
+      "catalog_identity": "nilfisk-sc450",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC450 official exploded parts diagram",
+        "Nilfisk SC450 manufacturer wiring electrical schematic",
+        "Nilfisk SC450 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC450 genuine OEM spare parts catalog",
+        "Nilfisk SC450 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC450 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC50",
+      "catalog_identity": "nilfisk-sc50",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC50 official exploded parts diagram",
+        "Nilfisk SC50 manufacturer wiring electrical schematic",
+        "Nilfisk SC50 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC50 genuine OEM spare parts catalog",
+        "Nilfisk SC50 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC50 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC50 UVGI",
+      "catalog_identity": "nilfisk-sc50-uvgi",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC50 UVGI official exploded parts diagram",
+        "Nilfisk SC50 UVGI manufacturer wiring electrical schematic",
+        "Nilfisk SC50 UVGI official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC50 UVGI genuine OEM spare parts catalog",
+        "Nilfisk SC50 UVGI brushes pads filters squeegee replacement parts",
+        "Nilfisk SC50 UVGI official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC500",
+      "catalog_identity": "nilfisk-sc500",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC5000",
+      "catalog_identity": "nilfisk-sc5000",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC5000 official exploded parts diagram",
+        "Nilfisk SC5000 manufacturer wiring electrical schematic",
+        "Nilfisk SC5000 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC5000 genuine OEM spare parts catalog",
+        "Nilfisk SC5000 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC5000 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC530",
+      "catalog_identity": "nilfisk-sc530",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC530 official exploded parts diagram",
+        "Nilfisk SC530 manufacturer wiring electrical schematic",
+        "Nilfisk SC530 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC530 genuine OEM spare parts catalog",
+        "Nilfisk SC530 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC530 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC550",
+      "catalog_identity": "nilfisk-sc550",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC60",
+      "catalog_identity": "nilfisk-sc60",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC60 official exploded parts diagram",
+        "Nilfisk SC60 manufacturer wiring electrical schematic",
+        "Nilfisk SC60 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC60 genuine OEM spare parts catalog",
+        "Nilfisk SC60 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC60 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC6000",
+      "catalog_identity": "nilfisk-sc6000",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC6500",
+      "catalog_identity": "nilfisk-sc6500",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC6500 official exploded parts diagram",
+        "Nilfisk SC6500 manufacturer wiring electrical schematic",
+        "Nilfisk SC6500 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC6500 genuine OEM spare parts catalog",
+        "Nilfisk SC6500 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC6500 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC800",
+      "catalog_identity": "nilfisk-sc800",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC800 official exploded parts diagram",
+        "Nilfisk SC800 manufacturer wiring electrical schematic",
+        "Nilfisk SC800 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC800 genuine OEM spare parts catalog",
+        "Nilfisk SC800 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC800 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC8000",
+      "catalog_identity": "nilfisk-sc8000",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SC8000 official exploded parts diagram",
+        "Nilfisk SC8000 manufacturer wiring electrical schematic",
+        "Nilfisk SC8000 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SC8000 genuine OEM spare parts catalog",
+        "Nilfisk SC8000 brushes pads filters squeegee replacement parts",
+        "Nilfisk SC8000 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SR1000",
+      "catalog_identity": "nilfisk-sr1000",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SR1000 official exploded parts diagram",
+        "Nilfisk SR1000 manufacturer wiring electrical schematic",
+        "Nilfisk SR1000 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SR1000 genuine OEM spare parts catalog",
+        "Nilfisk SR1000 brushes pads filters squeegee replacement parts",
+        "Nilfisk SR1000 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SR1101",
+      "catalog_identity": "nilfisk-sr1101",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SR1101 official exploded parts diagram",
+        "Nilfisk SR1101 manufacturer wiring electrical schematic",
+        "Nilfisk SR1101 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SR1101 genuine OEM spare parts catalog",
+        "Nilfisk SR1101 brushes pads filters squeegee replacement parts",
+        "Nilfisk SR1101 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SR1601",
+      "catalog_identity": "nilfisk-sr1601",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SR1601 official exploded parts diagram",
+        "Nilfisk SR1601 manufacturer wiring electrical schematic",
+        "Nilfisk SR1601 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SR1601 genuine OEM spare parts catalog",
+        "Nilfisk SR1601 brushes pads filters squeegee replacement parts",
+        "Nilfisk SR1601 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW 750",
+      "catalog_identity": "nilfisk-sw-750",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW 900",
+      "catalog_identity": "nilfisk-sw-900",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW200",
+      "catalog_identity": "nilfisk-sw200",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SW200 official exploded parts diagram",
+        "Nilfisk SW200 manufacturer wiring electrical schematic",
+        "Nilfisk SW200 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SW200 genuine OEM spare parts catalog",
+        "Nilfisk SW200 brushes pads filters squeegee replacement parts",
+        "Nilfisk SW200 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW250",
+      "catalog_identity": "nilfisk-sw250",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SW250 official exploded parts diagram",
+        "Nilfisk SW250 manufacturer wiring electrical schematic",
+        "Nilfisk SW250 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SW250 genuine OEM spare parts catalog",
+        "Nilfisk SW250 brushes pads filters squeegee replacement parts",
+        "Nilfisk SW250 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW4000",
+      "catalog_identity": "nilfisk-sw4000",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SW4000 official exploded parts diagram",
+        "Nilfisk SW4000 manufacturer wiring electrical schematic",
+        "Nilfisk SW4000 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SW4000 genuine OEM spare parts catalog",
+        "Nilfisk SW4000 brushes pads filters squeegee replacement parts",
+        "Nilfisk SW4000 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW5500",
+      "catalog_identity": "nilfisk-sw5500",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SW5500 official exploded parts diagram",
+        "Nilfisk SW5500 manufacturer wiring electrical schematic",
+        "Nilfisk SW5500 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SW5500 genuine OEM spare parts catalog",
+        "Nilfisk SW5500 brushes pads filters squeegee replacement parts",
+        "Nilfisk SW5500 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW750",
+      "catalog_identity": "nilfisk-sw750",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SW750 official exploded parts diagram",
+        "Nilfisk SW750 manufacturer wiring electrical schematic",
+        "Nilfisk SW750 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SW750 genuine OEM spare parts catalog",
+        "Nilfisk SW750 brushes pads filters squeegee replacement parts",
+        "Nilfisk SW750 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW8000",
+      "catalog_identity": "nilfisk-sw8000",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SW8000 official exploded parts diagram",
+        "Nilfisk SW8000 manufacturer wiring electrical schematic",
+        "Nilfisk SW8000 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SW8000 genuine OEM spare parts catalog",
+        "Nilfisk SW8000 brushes pads filters squeegee replacement parts",
+        "Nilfisk SW8000 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW900",
+      "catalog_identity": "nilfisk-sw900",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [
+        "Nilfisk SW900 official exploded parts diagram",
+        "Nilfisk SW900 manufacturer wiring electrical schematic",
+        "Nilfisk SW900 official service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Nilfisk SW900 genuine OEM spare parts catalog",
+        "Nilfisk SW900 brushes pads filters squeegee replacement parts",
+        "Nilfisk SW900 official parts list exploded view"
+      ]
+    },
+    {
+      "brand": "RCM",
+      "model": "Byte I",
+      "catalog_identity": "rcm-byte-i",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "RCM",
+      "model": "Giga",
+      "catalog_identity": "rcm-giga",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "RCM",
+      "model": "Jumbo",
+      "catalog_identity": "rcm-jumbo",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "RCM",
+      "model": "Mega I",
+      "catalog_identity": "rcm-mega-i",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "TASKI",
+      "model": "ergodisc 165",
+      "catalog_identity": "taski-ergodisc-165",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 1255",
+      "catalog_identity": "taski-swingo-1255",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 150",
+      "catalog_identity": "taski-swingo-150",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 1650",
+      "catalog_identity": "taski-swingo-1650",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 2500",
+      "catalog_identity": "taski-swingo-2500",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 350",
+      "catalog_identity": "taski-swingo-350",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 455",
+      "catalog_identity": "taski-swingo-455",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 755",
+      "catalog_identity": "taski-swingo-755",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 855",
+      "catalog_identity": "taski-swingo-855",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Tennant",
+      "model": "M17",
+      "catalog_identity": "tennant-m17",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Tennant",
+      "model": "T1",
+      "catalog_identity": "tennant-t1",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Tennant",
+      "model": "T12",
+      "catalog_identity": "tennant-t12",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Tennant",
+      "model": "T16",
+      "catalog_identity": "tennant-t16",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Tennant",
+      "model": "T2",
+      "catalog_identity": "tennant-t2",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Tennant",
+      "model": "T300",
+      "catalog_identity": "tennant-t300",
+      "official_document_urls": [
+        "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/T300-T300e/operator-parts-manual/9014524.pdf",
+        "https://www.tennantco.com/en_eu/1/machines/scrubbers/product.t300.walk-behind-floor-scrubber.m-t300.html"
+      ],
+      "official_documents": [
+        {
+          "title": "Tennant T300/T300e – oficjalny parts manual Europe 9014524",
+          "assembly": "Zespoły, rysunki rozstrzelone i wykaz części; weryfikuj numery seryjne",
+          "url": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/T300-T300e/operator-parts-manual/9014524.pdf"
+        },
+        {
+          "title": "Tennant T300 – oficjalna strona produktu i dokumentacja",
+          "assembly": "Instrukcje obsługi i dokumenty serwisowe producenta",
+          "url": "https://www.tennantco.com/en_eu/1/machines/scrubbers/product.t300.walk-behind-floor-scrubber.m-t300.html"
+        }
+      ],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Tennant",
+      "model": "T500",
+      "catalog_identity": "tennant-t500",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Tennant",
+      "model": "T600",
+      "catalog_identity": "tennant-t600",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Tennant",
+      "model": "T7",
+      "catalog_identity": "tennant-t7",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HFM1515-R",
+      "catalog_identity": "numatic-hfm1515-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HFM1523-R",
+      "catalog_identity": "numatic-hfm1523-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HFM1530-R",
+      "catalog_identity": "numatic-hfm1530-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HNS1550-R",
+      "catalog_identity": "numatic-hns1550-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "NLL332-R",
+      "catalog_identity": "numatic-nll332-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT1840G",
+      "catalog_identity": "numatic-tt1840g",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT4045G",
+      "catalog_identity": "numatic-tt4045g",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT4055G",
+      "catalog_identity": "numatic-tt4055g",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT6650G",
+      "catalog_identity": "numatic-tt6650g",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "220NX",
+      "catalog_identity": "numatic-220nx",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "440NX",
+      "catalog_identity": "numatic-440nx",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "440NX FLEX",
+      "catalog_identity": "numatic-440nx-flex",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "440NX DRIVE",
+      "catalog_identity": "numatic-440nx-drive",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TTB1840NX-R",
+      "catalog_identity": "numatic-ttb1840nx-r",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TTB1840G",
+      "catalog_identity": "numatic-ttb1840g",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TTB516NX",
+      "catalog_identity": "numatic-ttb516nx",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL3045",
+      "catalog_identity": "numatic-tbl3045",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL4045",
+      "catalog_identity": "numatic-tbl4045",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL4055",
+      "catalog_identity": "numatic-tbl4055",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL6055",
+      "catalog_identity": "numatic-tbl6055",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL8572",
+      "catalog_identity": "numatic-tbl8572",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "CRL8055",
+      "catalog_identity": "numatic-crl8055",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "CRL8072",
+      "catalog_identity": "numatic-crl8072",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "TVL850NX",
+      "catalog_identity": "numatic-tvl850nx",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "NCC220NX",
+      "catalog_identity": "numatic-ncc220nx",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "NCC440NX",
+      "catalog_identity": "numatic-ncc440nx",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "NCC440NXD",
+      "catalog_identity": "numatic-ncc440nxd",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "244NX-RC",
+      "catalog_identity": "numatic-244nx-rc",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR160",
+      "catalog_identity": "numatic-hvr160",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HET160",
+      "catalog_identity": "numatic-het160",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVX160",
+      "catalog_identity": "numatic-hvx160",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVA160",
+      "catalog_identity": "numatic-hva160",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR160 ECO",
+      "catalog_identity": "numatic-hvr160-eco",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HET160 ECO",
+      "catalog_identity": "numatic-het160-eco",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "GVE370",
+      "catalog_identity": "numatic-gve370",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HWV370",
+      "catalog_identity": "numatic-hwv370",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "CVC370",
+      "catalog_identity": "numatic-cvc370",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR200",
+      "catalog_identity": "numatic-hvr200",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HET200",
+      "catalog_identity": "numatic-het200",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR170",
+      "catalog_identity": "numatic-hvr170",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR170 HEPA",
+      "catalog_identity": "numatic-hvr170-hepa",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR240",
+      "catalog_identity": "numatic-hvr240",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HEN100",
+      "catalog_identity": "numatic-hen100",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "HTY100",
+      "catalog_identity": "numatic-hty100",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "RSV150",
+      "catalog_identity": "numatic-rsv150",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "RSB150NX",
+      "catalog_identity": "numatic-rsb150nx",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "NQS250",
+      "catalog_identity": "numatic-nqs250",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "NQS250B",
+      "catalog_identity": "numatic-nqs250b",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "NVQ240",
+      "catalog_identity": "numatic-nvq240",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "NVQ370",
+      "catalog_identity": "numatic-nvq370",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "NVQ380",
+      "catalog_identity": "numatic-nvq380",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "WV1800DH",
+      "catalog_identity": "numatic-wv1800dh",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD1800DH",
+      "catalog_identity": "numatic-wvd1800dh",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "WV1800AP",
+      "catalog_identity": "numatic-wv1800ap",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD1800AP",
+      "catalog_identity": "numatic-wvd1800ap",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD2000DH",
+      "catalog_identity": "numatic-wvd2000dh",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD2000AP",
+      "catalog_identity": "numatic-wvd2000ap",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "CV900",
+      "catalog_identity": "numatic-cv900",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "CVD900",
+      "catalog_identity": "numatic-cvd900",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    },
+    {
+      "brand": "Numatic",
+      "model": "NUC 244NX",
+      "catalog_identity": "numatic-nuc-244nx",
+      "official_document_urls": [],
+      "official_documents": [],
+      "schematic_search_terms": [],
+      "parts_search_terms": []
+    }
+  ]
+}
