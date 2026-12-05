@@ -6026,6 +6026,61 @@
       ],
       "technical_document_search": "Tennant T7 official operator manual parts list exploded diagram",
       "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 3500",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "Swingo 3500",
+        "TASKI swingo 3500 ride-on"
+      ],
+      "visual_search_terms": [
+        "TASKI swingo 3500 floor scrubber",
+        "TASKI swingo 3500 ride-on scrubber",
+        "TASKI swingo 3500 machine"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "TASKI swingo 3500 ride-on floor scrubber front view"
+        },
+        {
+          "view": "left-side",
+          "query": "TASKI swingo 3500 left side view"
+        },
+        {
+          "view": "right-side",
+          "query": "TASKI swingo 3500 right side view"
+        },
+        {
+          "view": "rear",
+          "query": "TASKI swingo 3500 rear view"
+        },
+        {
+          "view": "controls",
+          "query": "TASKI swingo 3500 operator controls"
+        },
+        {
+          "view": "nameplate",
+          "query": "TASKI swingo 3500 model serial nameplate"
+        },
+        {
+          "view": "brush-deck",
+          "query": "TASKI swingo 3500 brush deck underside"
+        },
+        {
+          "view": "squeegee",
+          "query": "TASKI swingo 3500 squeegee assembly"
+        },
+        {
+          "view": "tank",
+          "query": "TASKI swingo 3500 recovery and solution tanks"
+        }
+      ],
+      "technical_document_search": "TASKI swingo 3500 official parts manual exploded drawings electrical schematic",
+      "data_status": "Model added from TASKI swingo 2500/3500 parts manual; confirm exact regional variant and serial range before ordering."
     }
   ],
   "dataset_version": "2026-12-06-alpha-3.33",
