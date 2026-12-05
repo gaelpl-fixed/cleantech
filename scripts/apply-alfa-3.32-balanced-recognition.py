@@ -59,16 +59,6 @@ replace_once(
 "manufacturer-balanced online fallback"
 )
 replace_once(
-'''            val catalogCandidates = ocrMatches.take(4).flatMap { machine ->''',
-'''            val catalogCandidates = balancedMachineCandidates(machineCatalog, ocrMatches, 18).flatMap { machine ->''',
-"balanced model candidate retrieval"
-)
-replace_once(
-'''                for (machine in ocrMatches.take(3)) {''',
-'''                for (machine in balancedMachineCandidates(machineCatalog, ocrMatches, 18)) {''',
-"balanced per-model reference image retrieval"
-)
-replace_once(
 '''                for (machine in queryMachines.take(4)) {''',
 '''                for (machine in queryMachines.take(18)) {''',
 "expanded balanced online reference prompts"
