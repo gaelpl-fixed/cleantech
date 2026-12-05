@@ -59,6 +59,8 @@ assert len(parts_by_id["numatic-nuc-244nx"].get("verified_oem_parts", [])) >= 8,
 assert len(parts_by_id["numatic-ttb3045nx-r"].get("verified_oem_parts", [])) >= 3, "TTB3045NX-R OEM accessory mapping regression"
 assert len(parts_by_id["nilfisk-sc550"].get("verified_oem_parts", [])) >= 4, "SC550 accessory mapping regression"
 assert len(parts_by_id["nilfisk-sc100"].get("verified_oem_parts", [])) >= 4, "SC100 accessory mapping regression"
+assert len(parts_by_id["tennant-t16"].get("verified_oem_parts", [])) >= 7, "Tennant T16 OEM part mapping regression"
+assert any("9016438.pdf" in u for u in next(x for x in models if x["model"] == "T350")["official_document_urls"]), "Tennant T350 OEM manual missing"
 assert any("915935-TBL4045-4055-4055T-World-Manual.pdf" in u for u in next(x for x in models if x["model"] == "TBL4055")["official_document_urls"]), "TBL4055 OEM manual/diagram link missing"
 
 # Photo-recognition pipeline smoke checks: catalog prompts, balanced OCR merge,
