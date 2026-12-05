@@ -5,44 +5,37 @@ root = Path(sys.argv[1])
 main = root / "app/src/main/java/pl/cleantech/app/MainActivity.kt"
 source = main.read_text(encoding="utf-8")
 
-old = '''            val exact = listOf(ocrManufacturer, ocrModel).filter { it.isNotBlank() }.joinToString(" ").trim()
-            val catalogCandidate = ocrMatches.firstOrNull()?.let { "${it.brand} ${it.model}" }.orEmpty()
-            val visualTerms = labels.map { it.substringBefore(" (").trim() }
-                .filter { it.length >= 3 && !it.equals("machine", true) }
-                .take(3).joinToString(" ")
-            val queries = buildList {
-                if (exact.isNotBlank()) add("$exact cleaning machine")
-                if (catalogCandidate.isNotBlank()) add("$catalogCandidate floor cleaning machine")
-                if (visualTerms.isNotBlank()) add("$visualTerms floor scrubber cleaning machine")
-                if (isEmpty() || (exact.isBlank() && catalogCandidate.isBlank())) add("TASKI scrubber dryer floor cleaning machine")
-            }.distinct().take(4)'''
-new = '''            val exact = listOf(ocrManufacturer, ocrModel).filter { it.isNotBlank() }.joinToString(" ").trim()
+start = source.find("            val exact = listOf(ocrManufacturer, ocrModel)")
+if start < 0:
+    raise SystemExit("Online query block start not found")
+end = source.find("            onlineImageLoading = true", start)
+if end < 0:
+    raise SystemExit("Online query block end not found")
+
+replacement = '''            val exact = listOf(ocrManufacturer, ocrModel).filter { it.isNotBlank() }.joinToString(" ").trim()
             // Search several independently ranked catalog candidates, not only the first OCR hit.
             // Stored aliases help with OCR variants such as NUC 244 NX / NUC244NX-R.
             val catalogCandidates = ocrMatches.take(5).flatMap { machine ->
-                val canonical = "${machine.brand} ${machine.model}"
+                val canonical = "\${machine.brand} \${machine.model}"
                 val aliases = machine.note.substringAfter("ALIAS:", "")
                     .split(";").map { it.trim() }
                     .filter { it.length >= 4 }.take(3)
-                listOf(canonical) + aliases.map { "${machine.brand} $it" }
+                listOf(canonical) + aliases.map { "\${machine.brand} \$it" }
             }.distinct()
             val visualTerms = labels.map { it.substringBefore(" (").trim() }
                 .filter { it.length >= 3 && !it.equals("machine", true) && !it.equals("floor", true) }
                 .take(3).joinToString(" ")
             val queries = buildList {
-                if (exact.isNotBlank()) add("$exact cleaning machine")
-                catalogCandidates.forEach { candidate -> add("$candidate floor cleaning machine") }
-                if (visualTerms.isNotBlank()) add("$visualTerms commercial floor scrubber")
+                if (exact.isNotBlank()) add("\$exact cleaning machine")
+                catalogCandidates.forEach { candidate -> add("\$candidate floor cleaning machine") }
+                if (visualTerms.isNotBlank()) add("\$visualTerms commercial floor scrubber")
                 if (isEmpty()) add("commercial floor cleaning machine scrubber dryer")
-            }.map { it.replace(Regex("\\s+"), " ").trim() }.distinct().take(4)'''
-if old not in source:
-    raise SystemExit("ALFA 3.12 online query construction block not found")
-source = source.replace(old, new, 1)
-
-# Make the search status transparent about multi-candidate retrieval.
+            }.map { it.replace(Regex("\\\\s+"), " ").trim() }.distinct().take(4)
+'''
+source = source[:start] + replacement + source[end:]
 source = source.replace(
-    'onlineImageStatus = "Automatyczne wyszukiwanie zdjęć porównawczych online: ${queries.first()}"',
-    'onlineImageStatus = "Wyszukiwanie zdjęć porównawczych dla ${queries.size} zapytań katalogowych."',
+    'onlineImageStatus = "Automatyczne wyszukiwanie zdjęć porównawczych online: \${queries.first()}"',
+    'onlineImageStatus = "Wyszukiwanie zdjęć porównawczych dla \${queries.size} zapytań katalogowych."',
     1
 )
 
