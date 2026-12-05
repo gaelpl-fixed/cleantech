@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.36 – expanded OEM machine, schematic and parts catalogues
+# Build AML CleanTech ALFA 3.37 – expanded OEM machine, schematic and parts catalogues
 
 on:
   workflow_dispatch:
@@ -34,7 +34,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-      - name: Apply recognition baseline and expand ALFA 3.36 OEM catalogues
+      - name: Apply recognition baseline and expand ALFA 3.37 OEM catalogues
         run: |
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.32-balanced-recognition.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.32.py" "$RUNNER_TEMP/aml33"
@@ -44,6 +44,8 @@ jobs:
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.35-catalog.py" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.36-oem-expansion.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.36-oem.py" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.37-schematics-ui.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.37-schematics-ui.py" "$RUNNER_TEMP/aml33"
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/machine_schematic_index.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/machine_parts_index.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/expanded_manufacturer_models.json" >/dev/null
@@ -53,12 +55,12 @@ jobs:
       - name: Package ALFA 3.36 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.36-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.37-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.36-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.36-source.zip
+          name: AML-CleanTech-by-GAEL-ALFA-3.37-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.37-source.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -117,12 +119,12 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/aml33"
           gradle --init-script "$RUNNER_TEMP/aml-jvm-target.init.gradle" -Pkotlin.jvm.target.validation.mode=warning --no-daemon clean testDebugUnitTest assembleDebug
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E "package: name=|versionCode='67'|versionName='3.36.0-alpha'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E "package: name=|versionCode='68'|versionName='3.37.0-alpha'"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.36-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.37-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
