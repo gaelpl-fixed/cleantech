@@ -226,8 +226,19 @@ if s.count(anchor)!=1: raise SystemExit("Nilfisk OEM Kotlin insertion point miss
 s=s.replace(anchor,nilfisk_kotlin+"\n"+anchor,1)
 s=s.replace("dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })",
             "dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })",1)
-seed_anchor="dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)"
-seed_add=seed_anchor+"""
+host_old='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au")'
+host_new='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au", "c3.thirdlight.com")'
+if s.count(host_old)!=1: raise SystemExit("Numatic diagram download host whitelist anchor missing")
+s=s.replace(host_old,host_new,1)
+anchor="private fun Machine.toEntity() = MachineEntity("
+if s.count(anchor)!=1:raise SystemExit("MainActivity insertion anchor missing")
+s=s.replace(anchor,block+"\n"+anchor,1)
+old='''            dao.insertMissingMachines(bundledMachines.distinctBy { it.brand + "|" + it.model }.map { it.toEntity() })
+            if (dao.partCount() == 0) dao.insertParts(parts.map { it.toEntity() })'''
+new='''            dao.insertMissingMachines(bundledMachines.distinctBy { it.brand + "|" + it.model }.map { it.toEntity() })
+            // Incremental OEM seed: preserve user edits while adding missing OEM records.
+            dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })
+            dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)
             val nilfiskSc1500Oem = mapOf(
                 "56104483" to ("Zestaw gum ssawy Linatex" to "Belka ssąca (510 mm)"),
                 "56104240" to ("Szczotka boczna" to "Osłona przeciwbryzgowa"),
@@ -242,22 +253,7 @@ seed_add=seed_anchor+"""
                     dao.savePart(existing.copy(name=correctedName, model=mergedModel, status="Potwierdzona w katalogu OEM Nilfisk 2024",
                         verificationSource="https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"))
                 }
-            }"""
-if seed_anchor not in s:raise SystemExit("Nilfisk SC1500 seed insertion point missing")
-s=s.replace(seed_anchor,seed_add,1)
-host_old='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au")'
-host_new='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au", "c3.thirdlight.com")'
-if s.count(host_old)!=1: raise SystemExit("Numatic diagram download host whitelist anchor missing")
-s=s.replace(host_old,host_new,1)
-anchor="private fun Machine.toEntity() = MachineEntity("
-if s.count(anchor)!=1:raise SystemExit("MainActivity insertion anchor missing")
-s=s.replace(anchor,block+"\n"+anchor,1)
-old='''            dao.insertMissingMachines(bundledMachines.distinctBy { it.brand + "|" + it.model }.map { it.toEntity() })
-            if (dao.partCount() == 0) dao.insertParts(parts.map { it.toEntity() })'''
-new='''            dao.insertMissingMachines(bundledMachines.distinctBy { it.brand + "|" + it.model }.map { it.toEntity() })
-            // Incremental OEM seed: preserve user edits while adding missing OEM records.
-            dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })
-            dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)'''
+            }'''
 if s.count(old)!=1:raise SystemExit("Room seed anchor missing")
 s=s.replace(old,new,1)
 s=s.replace('if (sameDiagramMachineId(selectedMachineId, "numatic|nuc 244nx")) {','if (listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {',1)
