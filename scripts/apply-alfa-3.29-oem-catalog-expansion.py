@@ -226,10 +226,9 @@ if s.count(anchor)!=1: raise SystemExit("Nilfisk OEM Kotlin insertion point miss
 s=s.replace(anchor,nilfisk_kotlin+"\n"+anchor,1)
 s=s.replace("dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts).map { it.toEntity() })",
             "dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })",1)
-s=s.replace("dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility)",
-            "dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)",1)
-update_anchor="dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)"
-update_add=update_anchor+"""
+seed_anchor="dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })"
+seed_add=seed_anchor+"""
+            dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)
             val nilfiskSc1500Oem = mapOf(
                 "56104483" to ("Zestaw gum ssawy Linatex" to "Belka ssąca (510 mm)"),
                 "56104240" to ("Szczotka boczna" to "Osłona przeciwbryzgowa"),
@@ -244,8 +243,8 @@ update_add=update_anchor+"""
                         verificationSource="https://www.nilfisk.com/media/vhllzu2q/nilfisk_produktkatalog_2024.pdf"))
                 }
             }"""
-if s.count(update_anchor)!=1:raise SystemExit("Nilfisk SC1500 update insertion point missing")
-s=s.replace(update_anchor,update_add,1)
+if s.count(seed_anchor)!=1:raise SystemExit("Nilfisk SC1500 seed insertion point missing")
+s=s.replace(seed_anchor,seed_add,1)
 host_old='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au")'
 host_new='parsed.host.lowercase() in setOf("cdn.numatic.com", "numatic.net.au", "c3.thirdlight.com")'
 if s.count(host_old)!=1: raise SystemExit("Numatic diagram download host whitelist anchor missing")
