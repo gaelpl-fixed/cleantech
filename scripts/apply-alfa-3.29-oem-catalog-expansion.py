@@ -172,7 +172,7 @@ def q(s):return json.dumps(str(s),ensure_ascii=False)
 kparts=[]
 for p in parts:
     vals=[p["brand"],p["model"],p["number"],p["name"],p["verification_status"],"Część OEM",
-          "Rysunek OEM Rev A15 • ilość katalogowa: "+str(p["quantity"]),p["assembly"],"Część zamienna OEM","","","","",p["verification_source"]]
+          "Rysunek OEM Rev A15 • ilość katalogowa: "+str(p["quantity"]),p["assembly"],"Część zamienna OEM","","","",p["verification_source"]]
     kparts.append("    Part("+", ".join(q(v) for v in vals)+")")
 block="\nprivate val numaticNuc244NxOemParts = listOf(\n"+",\n".join(kparts)+"\n)\n"
 block+="""private val numaticNuc244NxOemCompatibility = numaticNuc244NxOemParts.flatMap { part ->
