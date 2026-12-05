@@ -1098,7 +1098,24 @@
         }
       ],
       "technical_document_search": "IPC CT15 official operator manual parts list exploded diagram",
-      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM.",
+      "official_documents": [
+        {
+          "title": "IPC CT15E – rysunki rozstrzelone i lista części LPTE00541",
+          "assembly": "Rama, zbiornik, instalacja i podzespoły – wariant elektryczny CT15E",
+          "url": "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2017/11/CT15E-LPTE00541.pdf"
+        },
+        {
+          "title": "IPC CT15 – oficjalna strona produktu i dokumentacja",
+          "assembly": "Instrukcje i materiały producenta; dobór według wariantu",
+          "url": "https://www.ipcworldwide.com/us/product/ct15/"
+        },
+        {
+          "title": "IPC CT15 – katalog pełnej linii",
+          "assembly": "Katalog produktów IPC",
+          "url": "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2024/05/IPC-Full-Line-Catalog.pdf"
+        }
+      ]
     },
     {
       "brand": "IPC",
@@ -5862,7 +5879,19 @@
         }
       ],
       "technical_document_search": "Tennant T300 official operator manual parts list exploded diagram",
-      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM.",
+      "official_documents": [
+        {
+          "title": "Tennant T300/T300e – oficjalny parts manual Europe 9014524",
+          "assembly": "Zespoły, rysunki rozstrzelone i wykaz części; weryfikuj numery seryjne",
+          "url": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/T300-T300e/operator-parts-manual/9014524.pdf"
+        },
+        {
+          "title": "Tennant T300 – oficjalna strona produktu i dokumentacja",
+          "assembly": "Instrukcje obsługi i dokumenty serwisowe producenta",
+          "url": "https://www.tennantco.com/en_eu/1/machines/scrubbers/product.t300.walk-behind-floor-scrubber.m-t300.html"
+        }
+      ]
     },
     {
       "brand": "Tennant",
