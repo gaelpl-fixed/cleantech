@@ -22,7 +22,7 @@ imports = [
     "import androidx.compose.ui.Alignment",
     "import androidx.compose.ui.graphics.Brush",
     "import androidx.compose.ui.graphics.vector.ImageVector",
-    "import androidx.compose.ui.platform.isSystemInDarkTheme",
+    "import androidx.compose.foundation.isSystemInDarkTheme",
     "import androidx.compose.ui.text.font.FontWeight",
     "import androidx.compose.ui.unit.sp",
 ]
