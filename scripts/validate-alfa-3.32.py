@@ -45,6 +45,8 @@ assert part_ids == model_ids, "parts index is not aligned with machine catalog"
 assert "val families = row.optJSONArray(\"part_families\")" in main, "generic part families not loaded into app"
 assert 'val internalId = "KAT-"' in main, "generic part families need unique non-OEM IDs"
 assert "partRows.map { it.toModel() } + parts" in main, "bundled parts suppressed by Room records"
+assert "loadIndexedOemParts(this@MainActivity)" in main, "indexed OEM parts must use the Activity context"
+assert "loadIndexedOemParts(appContext)" not in main, "unresolved appContext reference in OEM parts import"
 assert "private fun balancedMachineCandidates(" in main
 assert "balancedMachineCandidates(visualCatalog, ocrMatches, 18)" in main
 assert "for (machine in queryMachines.take(18))" in main
