@@ -72,11 +72,11 @@ if new_tokens not in source:
     if old_tokens not in source: raise SystemExit("Missing reference label token parser")
     source = source.replace(old_tokens, new_tokens, 1)
 old = '''        val visualScore = visualHashSimilarity(currentVisualHash, photo.visualHash)
-        val machine = machineCatalog.firstOrNull { "\${it.brand.lowercase()}|\${it.model.lowercase()}" == photo.machineId }
+        val machine = machineCatalog.firstOrNull { "${it.brand.lowercase()}|${it.model.lowercase()}" == photo.machineId }
 '''
 new = '''        val visualScore = visualHashSimilarity(currentVisualHash, photo.visualHash)
         val structureColorScore = visualFeatureSimilarity(currentVisualFeatures, photo.labelsText)
-        val machine = machineCatalog.firstOrNull { "\${it.brand.lowercase()}|\${it.model.lowercase()}" == photo.machineId }
+        val machine = machineCatalog.firstOrNull { "${it.brand.lowercase()}|${it.model.lowercase()}" == photo.machineId }
 '''
 if 'val structureColorScore = visualFeatureSimilarity' not in source:
     if old not in source: raise SystemExit("Missing reference scoring insertion point")
