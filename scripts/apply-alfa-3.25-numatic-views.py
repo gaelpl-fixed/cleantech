@@ -34,8 +34,8 @@ if note not in data.get('matching_notes', ''):
 path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 build = root / 'app/build.gradle.kts'
 config = build.read_text(encoding='utf-8')
-config, a = re.subn(r'versionCode\\s*=\\s*\\d+', 'versionCode = 56', config, count=1)
-config, b = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.25.0-alpha"', config, count=1)
+config, a = re.subn(r'versionCode\s*=\s*\d+', 'versionCode = 56', config, count=1)
+config, b = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.25.0-alpha"', config, count=1)
 if a != 1 or b != 1: raise SystemExit('Could not update ALFA 3.25 version metadata')
 build.write_text(config, encoding='utf-8')
 print(f'Added {added} Numatic FloorCare view prompts; version 3.25.0-alpha')
