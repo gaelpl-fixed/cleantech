@@ -147,7 +147,7 @@ parts_data["dataset_version"] = "2026-12-06-alpha-3.33"
 if len(parts_data.get("models", [])) != len(all_models):
     raise SystemExit("Parts index/model catalog count mismatch")
 (assets / "machine_parts_index.json").write_text(
-    json.dumps(parts_data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+    json.dumps(parts_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
 
 build = app / "app/build.gradle.kts"
