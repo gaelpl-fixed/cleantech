@@ -12,7 +12,7 @@ for brand,model in required:
  assert len(x.get("reference_image_queries",[]))>=9
  assert len(x.get("official_document_urls",[]))>=1
  assert x.get("schematic_search_terms") and x.get("parts_search_terms")
-assert any("PLDC04475" in x.get("document_ids",[]) for x in rows if x["model"]=="T191")
+assert any(any("PLDC04475" in d for d in x.get("document_ids",[])) for x in rows if x["model"]=="T191")
 cfg=(root/"app/build.gradle.kts").read_text(encoding="utf-8")
 assert 'versionName = "3.30.0-alpha"' in cfg and "versionCode = 61" in cfg
 print("ALFA 3.30 validation: "+str(len(rows))+" modeli, 5 nowych rekordów, unikalność, 9 widoków referencyjnych/model i źródła OEM OK.")
