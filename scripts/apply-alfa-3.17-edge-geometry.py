@@ -85,8 +85,8 @@ if new_similarity not in source:
 main.write_text(source, encoding="utf-8")
 build = root / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
-config, c1 = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 48", config, count=1)
-config, c2 = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.17.0-alpha"', config, count=1)
+config, c1 = re.subn(r"versionCode[ ]*=[ ]*[0-9]+", "versionCode = 48", config, count=1)
+config, c2 = re.subn(r'versionName[ ]*=[ ]*"[^"]+"', 'versionName = "3.17.0-alpha"', config, count=1)
 if c1 != 1 or c2 != 1:
     raise SystemExit("Could not safely update ALFA 3.17 version metadata.")
 build.write_text(config, encoding="utf-8")
