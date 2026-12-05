@@ -185,6 +185,26 @@ for item in enriched:
         previous["source_status"] = "verified_oem_parts_included; serial_and_revision_check_required"
     parts_by_id[identity] = previous
 
+# Ensure every previously catalogued machine has a complete set of generic
+# part-family search categories. These are explicitly unverified hints, not OEM
+# part numbers or compatibility claims.
+for model in numatic["models"] + expanded["models"]:
+    identity = norm(model["brand"] + "-" + model["model"])
+    row = parts_by_id.get(identity)
+    if row is None:
+        row = {
+            "machine_id": identity, "brand": model["brand"], "model": model["model"],
+            "part_families": [], "source_status": "generic_categories_only",
+        }
+        parts_by_id[identity] = row
+    existing_categories = {x.get("category") for x in row.get("part_families", [])}
+    for family in generic_families:
+        if family not in existing_categories:
+            row.setdefault("part_families", []).append({
+                "category": family, "part_number": None,
+                "fitment_status": "unverified", "verification_note": generic_note,
+            })
+
 all_models = numatic["models"] + expanded["models"]
 model_ids = [norm(x["brand"] + "-" + x["model"]) for x in all_models]
 if len(model_ids) != len(set(model_ids)):
