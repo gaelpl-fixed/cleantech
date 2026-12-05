@@ -1,0 +1,18 @@
+from pathlib import Path
+import json,re,sys
+root=Path(sys.argv[1]); assets=root/"app/src/main/assets"
+data=json.loads((assets/"expanded_manufacturer_models.json").read_text(encoding="utf-8"))
+rows=data["models"]
+ids=[(x["brand"].lower(),re.sub(r"[^a-z0-9]","",x["model"].lower())) for x in rows]
+assert len(ids)==len(set(ids)),"duplikat modelu"
+required={("Nilfisk","SC550 Series"),("Tennant","T191"),("Tennant","T300"),("Tennant","T500"),("Tennant","T600")}
+for brand,model in required:
+ x=next((x for x in rows if x["brand"]==brand and x["model"]==model),None)
+ assert x is not None,"brak modelu "+brand+" "+model
+ assert len(x.get("reference_image_queries",[]))>=9
+ assert len(x.get("official_document_urls",[]))>=1
+ assert x.get("schematic_search_terms") and x.get("parts_search_terms")
+assert any("PLDC04475" in x.get("document_ids",[]) for x in rows if x["model"]=="T191")
+cfg=(root/"app/build.gradle.kts").read_text(encoding="utf-8")
+assert 'versionName = "3.30.0-alpha"' in cfg and "versionCode = 61" in cfg
+print("ALFA 3.30 validation: "+str(len(rows))+" modeli, 5 nowych rekordów, unikalność, 9 widoków referencyjnych/model i źródła OEM OK.")
