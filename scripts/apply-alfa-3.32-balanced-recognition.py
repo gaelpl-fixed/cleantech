@@ -150,6 +150,113 @@ if len(parts_data.get("models", [])) != len(all_models):
     json.dumps(parts_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
 
+# Expose model-scoped OEM PDFs and verified OEM part numbers in the app UI.
+doc_helper = r"""
+private fun officialDocumentsForMachine(context: Context, machine: Machine?): List<OfficialNumaticDiagram> {
+    if (machine == null) return emptyList()
+    for (file in listOf("numatic_models.json", "expanded_manufacturer_models.json")) {
+        val root = runCatching { JSONObject(context.assets.open(file).bufferedReader(Charsets.UTF_8).use { it.readText() }) }.getOrNull() ?: continue
+        val rows = root.optJSONArray("models") ?: continue
+        for (i in 0 until rows.length()) {
+            val row = rows.optJSONObject(i) ?: continue
+            if (!row.optString("brand").equals(machine.brand, true) || !row.optString("model").equals(machine.model, true)) continue
+            val docs = row.optJSONArray("official_documents") ?: return emptyList()
+            return (0 until docs.length()).mapNotNull { j ->
+                val doc = docs.optJSONObject(j) ?: return@mapNotNull null
+                val url = doc.optString("url")
+                if (!url.startsWith("https://")) null else OfficialNumaticDiagram(doc.optString("title", "Dokument OEM"), doc.optString("assembly", "Dokumentacja producenta"), url)
+            }
+        }
+    }
+    return emptyList()
+}
+"""
+doc_anchor = "private fun sameDiagramMachineId("
+if source.count(doc_anchor) != 1:
+    raise SystemExit("OEM document helper insertion point missing")
+source = source.replace(doc_anchor, doc_helper + "\\n" + doc_anchor, 1)
+
+parts_helper = r"""
+private fun loadIndexedOemParts(context: Context): List<Part> = runCatching {
+    val root = JSONObject(context.assets.open("machine_parts_index.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
+    val models = root.optJSONArray("models") ?: return@runCatching emptyList()
+    buildList {
+        for (i in 0 until models.length()) {
+            val row = models.optJSONObject(i) ?: continue
+            val verified = row.optJSONArray("verified_oem_parts") ?: continue
+            for (j in 0 until verified.length()) {
+                val item = verified.optJSONObject(j) ?: continue
+                val number = item.optString("part_number")
+                if (number.isBlank()) continue
+                val variant = item.optString("variant")
+                add(Part(row.optString("brand"), row.optString("model"), number, item.optString("name"),
+                    "Potwierdzona w katalogu producenta", "Część OEM", variant, "Wg dokumentacji producenta",
+                    "Część OEM", variant, verificationSource = item.optString("source_url")))
+            }
+        }
+    }
+}.getOrDefault(emptyList())
+"""
+parts_anchor = "private val manufacturers = listOf("
+if source.count(parts_anchor) != 1:
+    raise SystemExit("OEM parts helper insertion point missing")
+source = source.replace(parts_anchor, parts_helper + "\\n" + parts_anchor, 1)
+
+parts_import_anchor = "(parts + numaticNuc244NxOemParts + nilfiskOemParts + tennantT191OemParts + taskiSwingo455OemParts).map"
+if source.count(parts_import_anchor) != 1:
+    raise SystemExit("OEM parts import insertion point missing")
+source = source.replace(parts_import_anchor, "(parts + numaticNuc244NxOemParts + nilfiskOemParts + tennantT191OemParts + taskiSwingo455OemParts + loadIndexedOemParts(context)).map", 1)
+
+docs_ui_anchor = '        if (listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {'
+docs_ui = r"""
+        if (machine != null && !listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {
+            val modelDocuments = remember(machine.brand, machine.model) { officialDocumentsForMachine(context, machine) }
+            if (modelDocuments.isNotEmpty()) item {
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("${machine.brand} ${machine.model} – dokumenty OEM", style = MaterialTheme.typography.titleMedium)
+                        Text("Dokumenty ze stron producentów. Możesz otworzyć je online lub pobrać pliki PDF do pamięci aplikacji.", style = MaterialTheme.typography.bodySmall)
+                        modelDocuments.forEach { resource ->
+                            TextButton(onClick = {
+                                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(resource.url))) }
+                                    .onFailure { officialDiagramStatus = "Nie można otworzyć dokumentu: ${it.localizedMessage ?: "błąd"}" }
+                            }, modifier = Modifier.fillMaxWidth()) { Text(resource.title) }
+                        }
+                        Button(enabled = !officialDiagramLoading && modelDocuments.any { it.url.substringBefore('?').endsWith(".pdf", true) },
+                            onClick = {
+                                officialDiagramLoading = true
+                                officialDiagramStatus = "Pobieranie dokumentów OEM…"
+                                diagramScope.launch {
+                                    var downloaded = 0; var skipped = 0; var errors = 0
+                                    val directory = File(context.filesDir, "technical_diagrams").apply { mkdirs() }
+                                    modelDocuments.filter { it.url.substringBefore('?').endsWith(".pdf", true) }.forEach { resource ->
+                                        if (diagrams.any { it.machineId == selectedMachineId && it.source == resource.url }) skipped++
+                                        else {
+                                            val safe = (machine.brand + "_" + machine.model).replace(Regex("[^A-Za-z0-9_-]"), "_")
+                                            val target = File(directory, "${safe}_${UUID.randomUUID()}.pdf")
+                                            try {
+                                                downloadOfficialNumaticDiagram(resource.url, target)
+                                                dao.saveTechnicalDiagram(TechnicalDiagramEntity(UUID.randomUUID().toString(), selectedMachineId,
+                                                    resource.title, resource.assembly, target.absolutePath, resource.url))
+                                                downloaded++
+                                            } catch (_: Exception) { target.delete(); errors++ }
+                                        }
+                                    }
+                                    officialDiagramStatus = "Pobrano: $downloaded • już zapisane: $skipped • błędy: $errors."
+                                    officialDiagramLoading = false
+                                }
+                            }, modifier = Modifier.fillMaxWidth()
+                        ) { Text(if (officialDiagramLoading) "Pobieranie…" else "Pobierz schematy / dokumenty OEM") }
+                        Text(officialDiagramStatus, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
+"""
+if source.count(docs_ui_anchor) != 1:
+    raise SystemExit("OEM docs UI insertion point missing")
+source = source.replace(docs_ui_anchor, docs_ui + "\\n" + docs_ui_anchor, 1)
+
 build = app / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
 config, a = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 64", config, count=1)
