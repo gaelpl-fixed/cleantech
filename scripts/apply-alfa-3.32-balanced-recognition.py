@@ -111,7 +111,7 @@ for filename in ("numatic_models.json", "expanded_manufacturer_models.json"):
             "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części "
             "wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
         )
-    data["dataset_version"] = "2026-12-05-alpha-3.32"
+    data["dataset_version"] = "2026-12-06-alpha-3.33"
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     assets = app / "app/src/main/assets"
     assets.mkdir(parents=True, exist_ok=True)
@@ -131,7 +131,7 @@ for filename in ("numatic_models.json", "expanded_manufacturer_models.json"):
             "schematic_search_terms": item.get("schematic_search_terms", []),
             "parts_search_terms": item.get("parts_search_terms", []),
         })
-index = {"schema_version": 1, "dataset_version": "2026-12-05-alpha-3.32", "models": all_models}
+index = {"schema_version": 1, "dataset_version": "2026-12-06-alpha-3.33", "models": all_models}
 (repo / "data" / "machine_schematic_index.json").write_text(
     json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
@@ -141,12 +141,21 @@ assets.mkdir(parents=True, exist_ok=True)
     json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
 
+parts_source = repo / "data" / "machine_parts_index.json"
+parts_data = json.loads(parts_source.read_text(encoding="utf-8"))
+parts_data["dataset_version"] = "2026-12-06-alpha-3.33"
+if len(parts_data.get("models", [])) != len(all_models):
+    raise SystemExit("Parts index/model catalog count mismatch")
+(assets / "machine_parts_index.json").write_text(
+    json.dumps(parts_data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+)
+
 build = app / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
-config, a = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 63", config, count=1)
-config, b = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.32.0-alpha"', config, count=1)
+config, a = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 64", config, count=1)
+config, b = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.33.0-alpha"', config, count=1)
 if a != 1 or b != 1:
     raise SystemExit(f"Could not update ALFA 3.32 version metadata (code={a}, name={b})")
 build.write_text(config, encoding="utf-8")
 main.write_text(source, encoding="utf-8")
-print(f"ALFA 3.32: manufacturer-balanced retrieval; normalized {len(all_models)} models across both datasets; bundled model-scoped schematic/parts index.")
+print(f"ALFA 3.33: manufacturer-balanced retrieval; normalized {len(all_models)} models across both datasets; bundled model-scoped schematic/parts index.")
