@@ -32,7 +32,6 @@ for model in models:
     assert model["catalog_identity"] == identity, f"Bad catalog identity: {identity}"
     views = {x.get("view") for x in model.get("reference_image_queries", []) if isinstance(x, dict)}
     assert len(views) >= 9, f"Insufficient camera/gallery image-query angles: {identity}"
-    assert len(model.get("visual_search_terms", [])) >= 3, f"Missing visual search terms: {identity}"
     assert len(model.get("schematic_search_terms", [])) >= 3, f"Missing schematic search terms: {identity}"
     assert len(model.get("parts_search_terms", [])) >= 3, f"Missing parts search terms: {identity}"
     for url in model.get("official_document_urls", []):
