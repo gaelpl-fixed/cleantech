@@ -19,7 +19,7 @@ main.write_text(source, encoding="utf-8")
 
 build = app / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
-config, code_count = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 65", config, count=1)
+config, code_count = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 65", config, count=1)
 config, name_count = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.34.0-alpha"', config, count=1)
 if code_count != 1 or name_count != 1:
     raise SystemExit(f"version metadata anchors failed: code={code_count}, name={name_count}")
