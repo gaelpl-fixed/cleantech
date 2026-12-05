@@ -276,7 +276,8 @@ jobs:
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/numatic_models.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/expanded_manufacturer_models.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/numatic_nuc244nx_oem_parts.json" >/dev/null
-          grep -n -E 'versionName|versionCode|numaticNuc244NxOemParts|Szukaj oficjalnych schematów' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
+          python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/nilfisk_oem_parts.json" >/dev/null
+          grep -n -E 'versionName|versionCode|numaticNuc244NxOemParts|nilfiskOemParts|Szukaj oficjalnych schematów' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
       - name: Package ALFA 3.29 source ZIP
         run: |
