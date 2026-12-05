@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Rozszerzony katalog rozpoznawania AML CleanTech. Nazwy modeli i aliasy służą do wyszukiwania OCR i referencji wizualnych; specyfikacje techniczne należy potwierdzać w dokumentacji producenta.",
+  "description": "Rozszerzony katalog rozpoznawania AML CleanTech. Lista modeli Nilfisk oparta na oficjalnych katalogach producenta; modele IPC oparte na katalogu IPC. Aliasy i zapytania zdjęć/dokumentów są wskazówkami wyszukiwania, nie potwierdzonymi zdjęciami ani dokumentami pobranymi do aplikacji.",
   "models": [
     {
       "brand": "Comac",
@@ -5979,5 +5979,10 @@
       "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
     }
   ],
-  "dataset_version": "2026-12-06-alpha-3.33"
+  "dataset_version": "2026-12-06-alpha-3.33",
+  "source_urls": [
+    "https://www.nilfisk.com/media/dyvb4ws1/range-poster-50x70-floorcare-jnhuolj.pdf",
+    "https://www.nilfisk.com/media/vbgkdzn4/nilfisk_online_catalog_2023.pdf",
+    "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2024/05/IPC-Full-Line-Catalog.pdf"
+  ]
 }
