@@ -186,7 +186,7 @@ private fun HomePage(modifier: Modifier, onGo: (String) -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text("AML CLEAN TECH", color = Color(0xFFB7F2E8), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
-                    Text("Technologia czystości.\\nWszystko pod kontrolą.", color = Color.White, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text("Technologia czystości.\nWszystko pod kontrolą.", color = Color.White, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     Text("Maszyny, dokumentacja, części i serwis w jednym miejscu.", color = Color.White.copy(alpha = 0.88f), style = MaterialTheme.typography.bodyMedium)
                     Button(
                         onClick = { onGo("Skanuj") },
