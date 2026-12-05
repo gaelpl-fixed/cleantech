@@ -42,6 +42,8 @@ assert any(x["model"] == "NUC 244NX" and x.get("official_documents") for x in nu
 part_ids = {x["machine_id"] for x in parts_index["models"]}
 model_ids = {x["catalog_identity"] for x in index["models"]}
 assert part_ids == model_ids, "parts index is not aligned with machine catalog"
+assert "val families = row.optJSONArray(\"part_families\")" in main, "generic part families not loaded into app"
+assert "partRows.map { it.toModel() } + parts" in main, "bundled parts suppressed by Room records"
 assert "private fun balancedMachineCandidates(" in main
 assert "balancedMachineCandidates(visualCatalog, ocrMatches, 18)" in main
 assert "for (machine in queryMachines.take(18))" in main
