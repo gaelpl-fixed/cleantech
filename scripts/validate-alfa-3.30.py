@@ -13,6 +13,13 @@ for brand,model in required:
  assert len(x.get("official_document_urls",[]))>=1
  assert x.get("schematic_search_terms") and x.get("parts_search_terms")
 assert any(any("PLDC04475" in d for d in x.get("document_ids",[])) for x in rows if x["model"]=="T191")
+tn=json.loads((assets/"tennant_t191_corded_oem_parts.json").read_text(encoding="utf-8"))
+assert len(tn["parts"])==25
+assert len({x["number"] for x in tn["parts"]})==25
+assert all(x["verification_source"]==tn["source_url"] for x in tn["parts"])
+assert tn["variant"]=="Corded EU/UK only"
+assert "tennantT191OemParts" in main and "tennantT191OemCompatibility" in main
+assert "parts + numaticNuc244NxOemParts + nilfiskOemParts + tennantT191OemParts" in main
 cfg=(root/"app/build.gradle.kts").read_text(encoding="utf-8")
 assert 'versionName = "3.30.0-alpha"' in cfg and "versionCode = 61" in cfg
-print("ALFA 3.30 validation: "+str(len(rows))+" modeli, 5 nowych rekordów, unikalność, 9 widoków referencyjnych/model i źródła OEM OK.")
+print("ALFA 3.30 validation: "+str(len(rows))+" modeli, 5 rekordów dokumentacji OEM i "+str(len(tn["parts"]))+" części Tennant T191; mapowania, 9 widoków/model i źródła OEM OK.")
