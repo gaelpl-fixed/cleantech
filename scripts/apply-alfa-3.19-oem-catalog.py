@@ -2,7 +2,7 @@ from pathlib import Path
 import json, re, sys
 
 root = Path(sys.argv[1])
-source = root / "data/expanded_manufacturer_models.json"
+source = Path(sys.argv[2]) / "data/expanded_manufacturer_models.json"
 data = json.loads(source.read_text(encoding="utf-8"))
 models = data["models"]
 known = {(m["brand"].casefold(), re.sub(r"[^a-z0-9]", "", m["model"].casefold())) for m in models}
@@ -84,14 +84,14 @@ data["description"] = "Expanded OEM-oriented model index with OCR aliases and mu
 source.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 # Copy the enriched data into Android assets and bump the app version.
-app_root = Path(sys.argv[2]) if len(sys.argv) > 2 else root
+app_root = root
 assets = app_root / "app/src/main/assets"
 assets.mkdir(parents=True, exist_ok=True)
 (assets / "expanded_manufacturer_models.json").write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
 build = app_root / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
-config, c1 = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 50", config, count=1)
-config, c2 = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.19.0-alpha"', config, count=1)
+config, c1 = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 50", config, count=1)
+config, c2 = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.19.0-alpha"', config, count=1)
 if c1 != 1 or c2 != 1:
     raise SystemExit("Could not safely update ALFA 3.19 version metadata.")
 build.write_text(config, encoding="utf-8")
