@@ -1,0 +1,3002 @@
+{
+  "schema_version": 1,
+  "description": "Rozszerzony katalog rozpoznawania AML CleanTech. Nazwy modeli i aliasy służą do wyszukiwania OCR i referencji wizualnych; specyfikacje techniczne należy potwierdzać w dokumentacji producenta.",
+  "models": [
+    {
+      "brand": "Kärcher",
+      "model": "B 40 W",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "B40W",
+        "B 40 W Bp"
+      ],
+      "visual_search_terms": [
+        "Kärcher B 40 W cleaning machine",
+        "Kärcher B 40 W floor scrubber",
+        "Kärcher B 40 W front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher B 40 W cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher B 40 W cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher B 40 W control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher B 40 W rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher B 40 W brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher B 40 W official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 50 W",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "B50W"
+      ],
+      "visual_search_terms": [
+        "Kärcher B 50 W cleaning machine",
+        "Kärcher B 50 W floor scrubber",
+        "Kärcher B 50 W front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher B 50 W cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher B 50 W cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher B 50 W control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher B 50 W rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher B 50 W brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher B 50 W official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 60 W",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "B60W"
+      ],
+      "visual_search_terms": [
+        "Kärcher B 60 W cleaning machine",
+        "Kärcher B 60 W floor scrubber",
+        "Kärcher B 60 W front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher B 60 W cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher B 60 W cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher B 60 W control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher B 60 W rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher B 60 W brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher B 60 W official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 80 W",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "B80W"
+      ],
+      "visual_search_terms": [
+        "Kärcher B 80 W cleaning machine",
+        "Kärcher B 80 W floor scrubber",
+        "Kärcher B 80 W front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher B 80 W cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher B 80 W cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher B 80 W control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher B 80 W rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher B 80 W brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher B 80 W official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 90 R",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "B90R"
+      ],
+      "visual_search_terms": [
+        "Kärcher B 90 R cleaning machine",
+        "Kärcher B 90 R floor scrubber",
+        "Kärcher B 90 R front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher B 90 R cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher B 90 R cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher B 90 R control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher B 90 R rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher B 90 R brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher B 90 R official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "B 150 R",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "B150R"
+      ],
+      "visual_search_terms": [
+        "Kärcher B 150 R cleaning machine",
+        "Kärcher B 150 R floor scrubber",
+        "Kärcher B 150 R front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher B 150 R cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher B 150 R cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher B 150 R control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher B 150 R rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher B 150 R brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher B 150 R official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BD 50/50 C",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "BD5050C",
+        "BD 50 50 C"
+      ],
+      "visual_search_terms": [
+        "Kärcher BD 50/50 C cleaning machine",
+        "Kärcher BD 50/50 C floor scrubber",
+        "Kärcher BD 50/50 C front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher BD 50/50 C cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher BD 50/50 C cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher BD 50/50 C control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher BD 50/50 C rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher BD 50/50 C brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher BD 50/50 C official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BD 50/60 C",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "BD5060C"
+      ],
+      "visual_search_terms": [
+        "Kärcher BD 50/60 C cleaning machine",
+        "Kärcher BD 50/60 C floor scrubber",
+        "Kärcher BD 50/60 C front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher BD 50/60 C cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher BD 50/60 C cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher BD 50/60 C control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher BD 50/60 C rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher BD 50/60 C brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher BD 50/60 C official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BD 70/75 W",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "BD7075W"
+      ],
+      "visual_search_terms": [
+        "Kärcher BD 70/75 W cleaning machine",
+        "Kärcher BD 70/75 W floor scrubber",
+        "Kärcher BD 70/75 W front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher BD 70/75 W cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher BD 70/75 W cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher BD 70/75 W control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher BD 70/75 W rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher BD 70/75 W brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher BD 70/75 W official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BR 35/12 C",
+      "type": "Szorowarka kompaktowa",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "BR3512C"
+      ],
+      "visual_search_terms": [
+        "Kärcher BR 35/12 C cleaning machine",
+        "Kärcher BR 35/12 C floor scrubber",
+        "Kärcher BR 35/12 C front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher BR 35/12 C cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher BR 35/12 C cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher BR 35/12 C control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher BR 35/12 C rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher BR 35/12 C brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher BR 35/12 C official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BR 40/10 C",
+      "type": "Szorowarka kompaktowa",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "BR4010C"
+      ],
+      "visual_search_terms": [
+        "Kärcher BR 40/10 C cleaning machine",
+        "Kärcher BR 40/10 C floor scrubber",
+        "Kärcher BR 40/10 C front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher BR 40/10 C cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher BR 40/10 C cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher BR 40/10 C control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher BR 40/10 C rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher BR 40/10 C brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher BR 40/10 C official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "BR 45/22 C",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "BR4522C"
+      ],
+      "visual_search_terms": [
+        "Kärcher BR 45/22 C cleaning machine",
+        "Kärcher BR 45/22 C floor scrubber",
+        "Kärcher BR 45/22 C front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher BR 45/22 C cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher BR 45/22 C cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher BR 45/22 C control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher BR 45/22 C rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher BR 45/22 C brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher BR 45/22 C official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "KM 75/40 W",
+      "type": "Zamiatarka prowadzona",
+      "product_type": "Sweeper",
+      "aliases": [
+        "KM7540W"
+      ],
+      "visual_search_terms": [
+        "Kärcher KM 75/40 W cleaning machine",
+        "Kärcher KM 75/40 W floor scrubber",
+        "Kärcher KM 75/40 W front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher KM 75/40 W cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher KM 75/40 W cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher KM 75/40 W control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher KM 75/40 W rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher KM 75/40 W brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher KM 75/40 W official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Kärcher",
+      "model": "KM 90/60 R",
+      "type": "Zamiatarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "KM9060R"
+      ],
+      "visual_search_terms": [
+        "Kärcher KM 90/60 R cleaning machine",
+        "Kärcher KM 90/60 R floor scrubber",
+        "Kärcher KM 90/60 R front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Kärcher KM 90/60 R cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Kärcher KM 90/60 R cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Kärcher KM 90/60 R control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Kärcher KM 90/60 R rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Kärcher KM 90/60 R brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Kärcher KM 90/60 R official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B30",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "B30"
+      ],
+      "visual_search_terms": [
+        "Hako Scrubmaster B30 cleaning machine",
+        "Hako Scrubmaster B30 floor scrubber",
+        "Hako Scrubmaster B30 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Hako Scrubmaster B30 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Hako Scrubmaster B30 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Hako Scrubmaster B30 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Hako Scrubmaster B30 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Hako Scrubmaster B30 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Hako Scrubmaster B30 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B45",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "B45"
+      ],
+      "visual_search_terms": [
+        "Hako Scrubmaster B45 cleaning machine",
+        "Hako Scrubmaster B45 floor scrubber",
+        "Hako Scrubmaster B45 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Hako Scrubmaster B45 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Hako Scrubmaster B45 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Hako Scrubmaster B45 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Hako Scrubmaster B45 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Hako Scrubmaster B45 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Hako Scrubmaster B45 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B70",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "B70"
+      ],
+      "visual_search_terms": [
+        "Hako Scrubmaster B70 cleaning machine",
+        "Hako Scrubmaster B70 floor scrubber",
+        "Hako Scrubmaster B70 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Hako Scrubmaster B70 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Hako Scrubmaster B70 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Hako Scrubmaster B70 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Hako Scrubmaster B70 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Hako Scrubmaster B70 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Hako Scrubmaster B70 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B90",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "B90"
+      ],
+      "visual_search_terms": [
+        "Hako Scrubmaster B90 cleaning machine",
+        "Hako Scrubmaster B90 floor scrubber",
+        "Hako Scrubmaster B90 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Hako Scrubmaster B90 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Hako Scrubmaster B90 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Hako Scrubmaster B90 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Hako Scrubmaster B90 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Hako Scrubmaster B90 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Hako Scrubmaster B90 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B120 R",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "B120R"
+      ],
+      "visual_search_terms": [
+        "Hako Scrubmaster B120 R cleaning machine",
+        "Hako Scrubmaster B120 R floor scrubber",
+        "Hako Scrubmaster B120 R front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Hako Scrubmaster B120 R cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Hako Scrubmaster B120 R cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Hako Scrubmaster B120 R control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Hako Scrubmaster B120 R rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Hako Scrubmaster B120 R brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Hako Scrubmaster B120 R official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B175 R",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "B175R"
+      ],
+      "visual_search_terms": [
+        "Hako Scrubmaster B175 R cleaning machine",
+        "Hako Scrubmaster B175 R floor scrubber",
+        "Hako Scrubmaster B175 R front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Hako Scrubmaster B175 R cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Hako Scrubmaster B175 R cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Hako Scrubmaster B175 R control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Hako Scrubmaster B175 R rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Hako Scrubmaster B175 R brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Hako Scrubmaster B175 R official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Hako",
+      "model": "Scrubmaster B260 R",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "B260R"
+      ],
+      "visual_search_terms": [
+        "Hako Scrubmaster B260 R cleaning machine",
+        "Hako Scrubmaster B260 R floor scrubber",
+        "Hako Scrubmaster B260 R front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Hako Scrubmaster B260 R cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Hako Scrubmaster B260 R cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Hako Scrubmaster B260 R control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Hako Scrubmaster B260 R rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Hako Scrubmaster B260 R brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Hako Scrubmaster B260 R official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Hako",
+      "model": "Sweepmaster 650",
+      "type": "Zamiatarka prowadzona",
+      "product_type": "Sweeper",
+      "aliases": [
+        "650"
+      ],
+      "visual_search_terms": [
+        "Hako Sweepmaster 650 cleaning machine",
+        "Hako Sweepmaster 650 floor scrubber",
+        "Hako Sweepmaster 650 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Hako Sweepmaster 650 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Hako Sweepmaster 650 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Hako Sweepmaster 650 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Hako Sweepmaster 650 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Hako Sweepmaster 650 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Hako Sweepmaster 650 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Hako",
+      "model": "Sweepmaster 800",
+      "type": "Zamiatarka prowadzona",
+      "product_type": "Sweeper",
+      "aliases": [
+        "800"
+      ],
+      "visual_search_terms": [
+        "Hako Sweepmaster 800 cleaning machine",
+        "Hako Sweepmaster 800 floor scrubber",
+        "Hako Sweepmaster 800 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Hako Sweepmaster 800 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Hako Sweepmaster 800 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Hako Sweepmaster 800 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Hako Sweepmaster 800 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Hako Sweepmaster 800 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Hako Sweepmaster 800 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC100",
+      "type": "Szorowarka kompaktowa",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "SC 100"
+      ],
+      "visual_search_terms": [
+        "Nilfisk SC100 cleaning machine",
+        "Nilfisk SC100 floor scrubber",
+        "Nilfisk SC100 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Nilfisk SC100 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Nilfisk SC100 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Nilfisk SC100 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Nilfisk SC100 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Nilfisk SC100 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Nilfisk SC100 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC250",
+      "type": "Szorowarka kompaktowa",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "SC 250"
+      ],
+      "visual_search_terms": [
+        "Nilfisk SC250 cleaning machine",
+        "Nilfisk SC250 floor scrubber",
+        "Nilfisk SC250 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Nilfisk SC250 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Nilfisk SC250 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Nilfisk SC250 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Nilfisk SC250 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Nilfisk SC250 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Nilfisk SC250 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC350",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "SC 350"
+      ],
+      "visual_search_terms": [
+        "Nilfisk SC350 cleaning machine",
+        "Nilfisk SC350 floor scrubber",
+        "Nilfisk SC350 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Nilfisk SC350 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Nilfisk SC350 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Nilfisk SC350 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Nilfisk SC350 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Nilfisk SC350 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Nilfisk SC350 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC500",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "SC 500"
+      ],
+      "visual_search_terms": [
+        "Nilfisk SC500 cleaning machine",
+        "Nilfisk SC500 floor scrubber",
+        "Nilfisk SC500 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Nilfisk SC500 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Nilfisk SC500 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Nilfisk SC500 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Nilfisk SC500 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Nilfisk SC500 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Nilfisk SC500 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC550",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "SC 550"
+      ],
+      "visual_search_terms": [
+        "Nilfisk SC550 cleaning machine",
+        "Nilfisk SC550 floor scrubber",
+        "Nilfisk SC550 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Nilfisk SC550 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Nilfisk SC550 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Nilfisk SC550 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Nilfisk SC550 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Nilfisk SC550 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Nilfisk SC550 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SC6000",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "SC 6000"
+      ],
+      "visual_search_terms": [
+        "Nilfisk SC6000 cleaning machine",
+        "Nilfisk SC6000 floor scrubber",
+        "Nilfisk SC6000 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Nilfisk SC6000 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Nilfisk SC6000 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Nilfisk SC6000 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Nilfisk SC6000 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Nilfisk SC6000 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Nilfisk SC6000 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "BR 755",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "BR755"
+      ],
+      "visual_search_terms": [
+        "Nilfisk BR 755 cleaning machine",
+        "Nilfisk BR 755 floor scrubber",
+        "Nilfisk BR 755 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Nilfisk BR 755 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Nilfisk BR 755 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Nilfisk BR 755 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Nilfisk BR 755 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Nilfisk BR 755 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Nilfisk BR 755 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "BR 855",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "BR855"
+      ],
+      "visual_search_terms": [
+        "Nilfisk BR 855 cleaning machine",
+        "Nilfisk BR 855 floor scrubber",
+        "Nilfisk BR 855 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Nilfisk BR 855 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Nilfisk BR 855 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Nilfisk BR 855 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Nilfisk BR 855 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Nilfisk BR 855 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Nilfisk BR 855 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW 750",
+      "type": "Zamiatarka prowadzona",
+      "product_type": "Sweeper",
+      "aliases": [
+        "SW750"
+      ],
+      "visual_search_terms": [
+        "Nilfisk SW 750 cleaning machine",
+        "Nilfisk SW 750 floor scrubber",
+        "Nilfisk SW 750 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Nilfisk SW 750 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Nilfisk SW 750 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Nilfisk SW 750 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Nilfisk SW 750 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Nilfisk SW 750 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Nilfisk SW 750 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Nilfisk",
+      "model": "SW 900",
+      "type": "Zamiatarka prowadzona",
+      "product_type": "Sweeper",
+      "aliases": [
+        "SW900"
+      ],
+      "visual_search_terms": [
+        "Nilfisk SW 900 cleaning machine",
+        "Nilfisk SW 900 floor scrubber",
+        "Nilfisk SW 900 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Nilfisk SW 900 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Nilfisk SW 900 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Nilfisk SW 900 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Nilfisk SW 900 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Nilfisk SW 900 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Nilfisk SW 900 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Tennant",
+      "model": "T1",
+      "type": "Szorowarka kompaktowa",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "T-1"
+      ],
+      "visual_search_terms": [
+        "Tennant T1 cleaning machine",
+        "Tennant T1 floor scrubber",
+        "Tennant T1 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Tennant T1 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Tennant T1 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Tennant T1 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Tennant T1 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Tennant T1 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Tennant T1 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Tennant",
+      "model": "T2",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "T-2"
+      ],
+      "visual_search_terms": [
+        "Tennant T2 cleaning machine",
+        "Tennant T2 floor scrubber",
+        "Tennant T2 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Tennant T2 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Tennant T2 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Tennant T2 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Tennant T2 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Tennant T2 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Tennant T2 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Tennant",
+      "model": "T300",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "T-300"
+      ],
+      "visual_search_terms": [
+        "Tennant T300 cleaning machine",
+        "Tennant T300 floor scrubber",
+        "Tennant T300 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Tennant T300 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Tennant T300 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Tennant T300 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Tennant T300 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Tennant T300 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Tennant T300 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Tennant",
+      "model": "T500",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "T-500"
+      ],
+      "visual_search_terms": [
+        "Tennant T500 cleaning machine",
+        "Tennant T500 floor scrubber",
+        "Tennant T500 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Tennant T500 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Tennant T500 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Tennant T500 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Tennant T500 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Tennant T500 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Tennant T500 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Tennant",
+      "model": "T600",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "T-600"
+      ],
+      "visual_search_terms": [
+        "Tennant T600 cleaning machine",
+        "Tennant T600 floor scrubber",
+        "Tennant T600 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Tennant T600 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Tennant T600 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Tennant T600 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Tennant T600 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Tennant T600 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Tennant T600 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Tennant",
+      "model": "T7",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "T-7"
+      ],
+      "visual_search_terms": [
+        "Tennant T7 cleaning machine",
+        "Tennant T7 floor scrubber",
+        "Tennant T7 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Tennant T7 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Tennant T7 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Tennant T7 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Tennant T7 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Tennant T7 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Tennant T7 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Tennant",
+      "model": "T12",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "T-12"
+      ],
+      "visual_search_terms": [
+        "Tennant T12 cleaning machine",
+        "Tennant T12 floor scrubber",
+        "Tennant T12 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Tennant T12 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Tennant T12 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Tennant T12 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Tennant T12 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Tennant T12 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Tennant T12 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Tennant",
+      "model": "T16",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "T-16"
+      ],
+      "visual_search_terms": [
+        "Tennant T16 cleaning machine",
+        "Tennant T16 floor scrubber",
+        "Tennant T16 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Tennant T16 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Tennant T16 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Tennant T16 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Tennant T16 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Tennant T16 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Tennant T16 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Tennant",
+      "model": "M17",
+      "type": "Zamiatarko-szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "M-17"
+      ],
+      "visual_search_terms": [
+        "Tennant M17 cleaning machine",
+        "Tennant M17 floor scrubber",
+        "Tennant M17 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Tennant M17 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Tennant M17 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Tennant M17 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Tennant M17 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Tennant M17 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Tennant M17 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 150",
+      "type": "Szorowarka kompaktowa",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Swingo 150"
+      ],
+      "visual_search_terms": [
+        "TASKI swingo 150 cleaning machine",
+        "TASKI swingo 150 floor scrubber",
+        "TASKI swingo 150 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "TASKI swingo 150 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "TASKI swingo 150 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "TASKI swingo 150 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "TASKI swingo 150 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "TASKI swingo 150 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "TASKI swingo 150 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 2500",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "Swingo 2500"
+      ],
+      "visual_search_terms": [
+        "TASKI swingo 2500 cleaning machine",
+        "TASKI swingo 2500 floor scrubber",
+        "TASKI swingo 2500 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "TASKI swingo 2500 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "TASKI swingo 2500 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "TASKI swingo 2500 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "TASKI swingo 2500 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "TASKI swingo 2500 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "TASKI swingo 2500 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 350",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Swingo 350"
+      ],
+      "visual_search_terms": [
+        "TASKI swingo 350 cleaning machine",
+        "TASKI swingo 350 floor scrubber",
+        "TASKI swingo 350 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "TASKI swingo 350 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "TASKI swingo 350 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "TASKI swingo 350 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "TASKI swingo 350 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "TASKI swingo 350 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "TASKI swingo 350 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 455",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Swingo 455"
+      ],
+      "visual_search_terms": [
+        "TASKI swingo 455 cleaning machine",
+        "TASKI swingo 455 floor scrubber",
+        "TASKI swingo 455 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "TASKI swingo 455 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "TASKI swingo 455 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "TASKI swingo 455 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "TASKI swingo 455 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "TASKI swingo 455 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "TASKI swingo 455 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 755",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Swingo 755"
+      ],
+      "visual_search_terms": [
+        "TASKI swingo 755 cleaning machine",
+        "TASKI swingo 755 floor scrubber",
+        "TASKI swingo 755 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "TASKI swingo 755 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "TASKI swingo 755 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "TASKI swingo 755 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "TASKI swingo 755 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "TASKI swingo 755 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "TASKI swingo 755 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 855",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Swingo 855"
+      ],
+      "visual_search_terms": [
+        "TASKI swingo 855 cleaning machine",
+        "TASKI swingo 855 floor scrubber",
+        "TASKI swingo 855 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "TASKI swingo 855 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "TASKI swingo 855 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "TASKI swingo 855 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "TASKI swingo 855 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "TASKI swingo 855 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "TASKI swingo 855 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 1255",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "Swingo 1255"
+      ],
+      "visual_search_terms": [
+        "TASKI swingo 1255 cleaning machine",
+        "TASKI swingo 1255 floor scrubber",
+        "TASKI swingo 1255 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "TASKI swingo 1255 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "TASKI swingo 1255 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "TASKI swingo 1255 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "TASKI swingo 1255 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "TASKI swingo 1255 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "TASKI swingo 1255 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "TASKI",
+      "model": "swingo 1650",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "Swingo 1650"
+      ],
+      "visual_search_terms": [
+        "TASKI swingo 1650 cleaning machine",
+        "TASKI swingo 1650 floor scrubber",
+        "TASKI swingo 1650 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "TASKI swingo 1650 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "TASKI swingo 1650 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "TASKI swingo 1650 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "TASKI swingo 1650 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "TASKI swingo 1650 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "TASKI swingo 1650 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "TASKI",
+      "model": "ergodisc 165",
+      "type": "Maszyna jednotarczowa / polerka",
+      "product_type": "Single-Disc",
+      "aliases": [
+        "Ergodisc 165"
+      ],
+      "visual_search_terms": [
+        "TASKI ergodisc 165 cleaning machine",
+        "TASKI ergodisc 165 floor scrubber",
+        "TASKI ergodisc 165 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "TASKI ergodisc 165 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "TASKI ergodisc 165 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "TASKI ergodisc 165 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "TASKI ergodisc 165 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "TASKI ergodisc 165 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "TASKI ergodisc 165 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Comac",
+      "model": "Vispa 35",
+      "type": "Szorowarka kompaktowa",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Vispa35"
+      ],
+      "visual_search_terms": [
+        "Comac Vispa 35 cleaning machine",
+        "Comac Vispa 35 floor scrubber",
+        "Comac Vispa 35 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Comac Vispa 35 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Comac Vispa 35 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Comac Vispa 35 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Comac Vispa 35 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Comac Vispa 35 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Comac Vispa 35 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Comac",
+      "model": "Abila 17",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Abila17"
+      ],
+      "visual_search_terms": [
+        "Comac Abila 17 cleaning machine",
+        "Comac Abila 17 floor scrubber",
+        "Comac Abila 17 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Comac Abila 17 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Comac Abila 17 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Comac Abila 17 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Comac Abila 17 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Comac Abila 17 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Comac Abila 17 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Comac",
+      "model": "Antea 50",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Antea50"
+      ],
+      "visual_search_terms": [
+        "Comac Antea 50 cleaning machine",
+        "Comac Antea 50 floor scrubber",
+        "Comac Antea 50 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Comac Antea 50 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Comac Antea 50 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Comac Antea 50 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Comac Antea 50 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Comac Antea 50 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Comac Antea 50 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Comac",
+      "model": "Versa 55",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Versa55"
+      ],
+      "visual_search_terms": [
+        "Comac Versa 55 cleaning machine",
+        "Comac Versa 55 floor scrubber",
+        "Comac Versa 55 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Comac Versa 55 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Comac Versa 55 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Comac Versa 55 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Comac Versa 55 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Comac Versa 55 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Comac Versa 55 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Comac",
+      "model": "Innova 55",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "Innova55"
+      ],
+      "visual_search_terms": [
+        "Comac Innova 55 cleaning machine",
+        "Comac Innova 55 floor scrubber",
+        "Comac Innova 55 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Comac Innova 55 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Comac Innova 55 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Comac Innova 55 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Comac Innova 55 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Comac Innova 55 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Comac Innova 55 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Comac",
+      "model": "Innova 65",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "Innova65"
+      ],
+      "visual_search_terms": [
+        "Comac Innova 65 cleaning machine",
+        "Comac Innova 65 floor scrubber",
+        "Comac Innova 65 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Comac Innova 65 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Comac Innova 65 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Comac Innova 65 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Comac Innova 65 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Comac Innova 65 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Comac Innova 65 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Comac",
+      "model": "C85",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "C 85"
+      ],
+      "visual_search_terms": [
+        "Comac C85 cleaning machine",
+        "Comac C85 floor scrubber",
+        "Comac C85 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Comac C85 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Comac C85 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Comac C85 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Comac C85 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Comac C85 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Comac C85 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Fimap",
+      "model": "Genie XS",
+      "type": "Szorowarka kompaktowa",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "GenieXS"
+      ],
+      "visual_search_terms": [
+        "Fimap Genie XS cleaning machine",
+        "Fimap Genie XS floor scrubber",
+        "Fimap Genie XS front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Fimap Genie XS cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Fimap Genie XS cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Fimap Genie XS control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Fimap Genie XS rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Fimap Genie XS brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Fimap Genie XS official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Fimap",
+      "model": "MMx 50",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "MMx50"
+      ],
+      "visual_search_terms": [
+        "Fimap MMx 50 cleaning machine",
+        "Fimap MMx 50 floor scrubber",
+        "Fimap MMx 50 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Fimap MMx 50 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Fimap MMx 50 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Fimap MMx 50 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Fimap MMx 50 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Fimap MMx 50 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Fimap MMx 50 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Fimap",
+      "model": "Maxima 50",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Maxima50"
+      ],
+      "visual_search_terms": [
+        "Fimap Maxima 50 cleaning machine",
+        "Fimap Maxima 50 floor scrubber",
+        "Fimap Maxima 50 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Fimap Maxima 50 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Fimap Maxima 50 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Fimap Maxima 50 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Fimap Maxima 50 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Fimap Maxima 50 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Fimap Maxima 50 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Fimap",
+      "model": "iMx 50",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "iMx50"
+      ],
+      "visual_search_terms": [
+        "Fimap iMx 50 cleaning machine",
+        "Fimap iMx 50 floor scrubber",
+        "Fimap iMx 50 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Fimap iMx 50 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Fimap iMx 50 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Fimap iMx 50 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Fimap iMx 50 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Fimap iMx 50 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Fimap iMx 50 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Fimap",
+      "model": "MMg 65",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "MMg65"
+      ],
+      "visual_search_terms": [
+        "Fimap MMg 65 cleaning machine",
+        "Fimap MMg 65 floor scrubber",
+        "Fimap MMg 65 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Fimap MMg 65 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Fimap MMg 65 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Fimap MMg 65 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Fimap MMg 65 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Fimap MMg 65 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Fimap MMg 65 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Fimap",
+      "model": "Magna 85",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "Magna85"
+      ],
+      "visual_search_terms": [
+        "Fimap Magna 85 cleaning machine",
+        "Fimap Magna 85 floor scrubber",
+        "Fimap Magna 85 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Fimap Magna 85 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Fimap Magna 85 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Fimap Magna 85 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Fimap Magna 85 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Fimap Magna 85 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Fimap Magna 85 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "IPC",
+      "model": "CT15",
+      "type": "Szorowarka kompaktowa",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "CT 15"
+      ],
+      "visual_search_terms": [
+        "IPC CT15 cleaning machine",
+        "IPC CT15 floor scrubber",
+        "IPC CT15 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "IPC CT15 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "IPC CT15 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "IPC CT15 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "IPC CT15 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "IPC CT15 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "IPC CT15 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "IPC",
+      "model": "CT30",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "CT 30"
+      ],
+      "visual_search_terms": [
+        "IPC CT30 cleaning machine",
+        "IPC CT30 floor scrubber",
+        "IPC CT30 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "IPC CT30 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "IPC CT30 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "IPC CT30 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "IPC CT30 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "IPC CT30 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "IPC CT30 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "IPC",
+      "model": "CT40",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "CT 40"
+      ],
+      "visual_search_terms": [
+        "IPC CT40 cleaning machine",
+        "IPC CT40 floor scrubber",
+        "IPC CT40 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "IPC CT40 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "IPC CT40 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "IPC CT40 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "IPC CT40 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "IPC CT40 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "IPC CT40 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "IPC",
+      "model": "CT51",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "CT 51"
+      ],
+      "visual_search_terms": [
+        "IPC CT51 cleaning machine",
+        "IPC CT51 floor scrubber",
+        "IPC CT51 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "IPC CT51 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "IPC CT51 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "IPC CT51 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "IPC CT51 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "IPC CT51 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "IPC CT51 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "IPC",
+      "model": "CT80",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "CT 80"
+      ],
+      "visual_search_terms": [
+        "IPC CT80 cleaning machine",
+        "IPC CT80 floor scrubber",
+        "IPC CT80 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "IPC CT80 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "IPC CT80 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "IPC CT80 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "IPC CT80 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "IPC CT80 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "IPC CT80 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "IPC",
+      "model": "CT110",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "CT 110"
+      ],
+      "visual_search_terms": [
+        "IPC CT110 cleaning machine",
+        "IPC CT110 floor scrubber",
+        "IPC CT110 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "IPC CT110 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "IPC CT110 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "IPC CT110 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "IPC CT110 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "IPC CT110 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "IPC CT110 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "RCM",
+      "model": "Byte I",
+      "type": "Szorowarka kompaktowa",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Byte 1"
+      ],
+      "visual_search_terms": [
+        "RCM Byte I cleaning machine",
+        "RCM Byte I floor scrubber",
+        "RCM Byte I front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "RCM Byte I cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "RCM Byte I cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "RCM Byte I control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "RCM Byte I rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "RCM Byte I brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "RCM Byte I official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "RCM",
+      "model": "Mega I",
+      "type": "Szorowarka prowadzona",
+      "product_type": "Walk-Behind",
+      "aliases": [
+        "Mega 1"
+      ],
+      "visual_search_terms": [
+        "RCM Mega I cleaning machine",
+        "RCM Mega I floor scrubber",
+        "RCM Mega I front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "RCM Mega I cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "RCM Mega I cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "RCM Mega I control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "RCM Mega I rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "RCM Mega I brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "RCM Mega I official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "RCM",
+      "model": "Giga",
+      "type": "Szorowarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [],
+      "visual_search_terms": [
+        "RCM Giga cleaning machine",
+        "RCM Giga floor scrubber",
+        "RCM Giga front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "RCM Giga cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "RCM Giga cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "RCM Giga control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "RCM Giga rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "RCM Giga brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "RCM Giga official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "RCM",
+      "model": "Jumbo",
+      "type": "Zamiatarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [],
+      "visual_search_terms": [
+        "RCM Jumbo cleaning machine",
+        "RCM Jumbo floor scrubber",
+        "RCM Jumbo front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "RCM Jumbo cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "RCM Jumbo cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "RCM Jumbo control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "RCM Jumbo rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "RCM Jumbo brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "RCM Jumbo official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Dulevo",
+      "model": "D.zero2",
+      "type": "Zamiatarka kompaktowa",
+      "product_type": "Sweeper",
+      "aliases": [
+        "D Zero 2"
+      ],
+      "visual_search_terms": [
+        "Dulevo D.zero2 cleaning machine",
+        "Dulevo D.zero2 floor scrubber",
+        "Dulevo D.zero2 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Dulevo D.zero2 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Dulevo D.zero2 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Dulevo D.zero2 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Dulevo D.zero2 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Dulevo D.zero2 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Dulevo D.zero2 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Dulevo",
+      "model": "75 EH",
+      "type": "Zamiatarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "75EH"
+      ],
+      "visual_search_terms": [
+        "Dulevo 75 EH cleaning machine",
+        "Dulevo 75 EH floor scrubber",
+        "Dulevo 75 EH front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Dulevo 75 EH cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Dulevo 75 EH cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Dulevo 75 EH control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Dulevo 75 EH rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Dulevo 75 EH brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Dulevo 75 EH official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Dulevo",
+      "model": "90 EH",
+      "type": "Zamiatarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [
+        "90EH"
+      ],
+      "visual_search_terms": [
+        "Dulevo 90 EH cleaning machine",
+        "Dulevo 90 EH floor scrubber",
+        "Dulevo 90 EH front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Dulevo 90 EH cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Dulevo 90 EH cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Dulevo 90 EH control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Dulevo 90 EH rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Dulevo 90 EH brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Dulevo 90 EH official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Dulevo",
+      "model": "1100",
+      "type": "Zamiatarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [],
+      "visual_search_terms": [
+        "Dulevo 1100 cleaning machine",
+        "Dulevo 1100 floor scrubber",
+        "Dulevo 1100 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Dulevo 1100 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Dulevo 1100 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Dulevo 1100 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Dulevo 1100 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Dulevo 1100 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Dulevo 1100 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    },
+    {
+      "brand": "Dulevo",
+      "model": "2000",
+      "type": "Zamiatarka samojezdna",
+      "product_type": "Ride-On",
+      "aliases": [],
+      "visual_search_terms": [
+        "Dulevo 2000 cleaning machine",
+        "Dulevo 2000 floor scrubber",
+        "Dulevo 2000 front view"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Dulevo 2000 cleaning machine front view"
+        },
+        {
+          "view": "side",
+          "query": "Dulevo 2000 cleaning machine side view"
+        },
+        {
+          "view": "controls",
+          "query": "Dulevo 2000 control panel handle"
+        },
+        {
+          "view": "nameplate",
+          "query": "Dulevo 2000 rating plate serial number"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Dulevo 2000 brush deck squeegee"
+        }
+      ],
+      "technical_document_search": "Dulevo 2000 official operator manual parts list exploded diagram",
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+    }
+  ]
+}
