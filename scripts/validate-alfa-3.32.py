@@ -29,7 +29,7 @@ assert len(brands) >= 8, f"manufacturer coverage collapsed: {brands}"
 assert len(index["models"]) == len(numatic["models"]) + len(expanded["models"])
 assert "private fun balancedMachineCandidates(" in main
 assert "balancedMachineCandidates(visualCatalog, ocrMatches, 18)" in main
-assert "balancedMachineCandidates(machineCatalog, ocrMatches, 18)" in main
 assert "for (machine in queryMachines.take(18))" in main
+assert "val catalogCandidates = queryMachines.flatMap { machine ->" in main
 assert 'versionCode = 63' in build and 'versionName = "3.32.0-alpha"' in build
 print(f"ALFA 3.32 validation passed: {len(numatic['models'])} Numatic + {len(expanded['models'])} other models, {len(brands)} brands; 9 photo angles and schematic/parts index for every model.")
