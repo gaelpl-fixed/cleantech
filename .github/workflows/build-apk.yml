@@ -216,15 +216,20 @@ jobs:
           grep -n -E 'versionName|versionCode' "$RUNNER_TEMP/aml33/app/build.gradle.kts"
           echo "Expanded model aliases and front/side/rear/control/nameplate/brush image search terms."
 
-      - name: Package ALFA 3.19 source ZIP
+      - name: Apply ALFA 3.20 scan UX and OCR model-code matching
+        run: |
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.20-scan-ux-recognition.py" "$RUNNER_TEMP/aml33"
+          grep -n -E 'compactOcrModelCode|Rozpoznaj maszynę|versionName' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
+
+      - name: Package ALFA 3.20 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.19-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.20-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.19-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.19-source.zip
+          name: AML-CleanTech-by-GAEL-ALFA-3.20-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.20-source.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -287,7 +292,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.19-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.20-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
