@@ -13,6 +13,10 @@ for brand,model in required:
  assert len(x.get("official_document_urls",[]))>=1
  assert x.get("schematic_search_terms") and x.get("parts_search_terms")
 assert any(any("PLDC04475" in d for d in x.get("document_ids",[])) for x in rows if x["model"]=="T191")
+t191_model=next(x for x in rows if x["model"]=="T191")
+assert any("9021983.pdf" in u for u in t191_model["official_document_urls"])
+assert any("9021581.pdf" in u for u in t191_model["official_document_urls"])
+assert any("9021983" in d for d in t191_model["document_ids"])
 tn=json.loads((assets/"tennant_t191_corded_oem_parts.json").read_text(encoding="utf-8"))
 assert len(tn["parts"])==25
 assert len({x["number"] for x in tn["parts"]})==25
