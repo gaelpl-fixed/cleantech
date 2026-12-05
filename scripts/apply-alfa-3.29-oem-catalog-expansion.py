@@ -224,11 +224,10 @@ private val nilfiskOemCompatibility = listOf(
 anchor="private fun Machine.toEntity() = MachineEntity("
 if s.count(anchor)!=1: raise SystemExit("Nilfisk OEM Kotlin insertion point missing")
 s=s.replace(anchor,nilfisk_kotlin+"\n"+anchor,1)
-s=s.replace("dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts).map { it.toEntity() })",
+s=s.replace("dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })",
             "dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })",1)
-seed_anchor="dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })"
+seed_anchor="dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)"
 seed_add=seed_anchor+"""
-            dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)
             val nilfiskSc1500Oem = mapOf(
                 "56104483" to ("Zestaw gum ssawy Linatex" to "Belka ssąca (510 mm)"),
                 "56104240" to ("Szczotka boczna" to "Osłona przeciwbryzgowa"),
@@ -257,7 +256,7 @@ old='''            dao.insertMissingMachines(bundledMachines.distinctBy { it.bra
 new='''            dao.insertMissingMachines(bundledMachines.distinctBy { it.brand + "|" + it.model }.map { it.toEntity() })
             // Incremental OEM seed: preserve user edits while adding missing OEM records.
             dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts).map { it.toEntity() })
-            dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility)'''
+            dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)'''
 if s.count(old)!=1:raise SystemExit("Room seed anchor missing")
 s=s.replace(old,new,1)
 s=s.replace('if (sameDiagramMachineId(selectedMachineId, "numatic|nuc 244nx")) {','if (listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {',1)
