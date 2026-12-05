@@ -5423,7 +5423,17 @@
         }
       ],
       "technical_document_search": "TASKI swingo 150 official operator manual parts list exploded diagram",
-      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM.",
+      "official_documents": [
+        {
+          "title": "TASKI swingo 150 – karta produktu, instrukcje i części",
+          "assembly": "Dokumentacja i wsparcie producenta",
+          "url": "https://nam.taski.com/pl/taski-products/swingo-150/"
+        }
+      ],
+      "official_document_urls": [
+        "https://nam.taski.com/pl/taski-products/swingo-150/"
+      ]
     },
     {
       "brand": "TASKI",
@@ -5537,7 +5547,17 @@
         }
       ],
       "technical_document_search": "TASKI swingo 350 official operator manual parts list exploded diagram",
-      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM."
+      "data_status": "Indeks modelu i aliasów do rozpoznawania; wariant/specyfikację potwierdzić z tabliczki i dokumentacji OEM.",
+      "official_documents": [
+        {
+          "title": "TASKI swingo 350 – karta produktu, instrukcje i części",
+          "assembly": "Dokumentacja i wsparcie producenta",
+          "url": "https://taski.com/pl/taski-products/swingo-350/"
+        }
+      ],
+      "official_document_urls": [
+        "https://taski.com/pl/taski-products/swingo-350/"
+      ]
     },
     {
       "brand": "TASKI",
