@@ -306,18 +306,6 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Package ALFA 3.30 source ZIP
-        run: |
-          cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.30-source.zip" aml33
-      - name: Upload source ZIP
-        uses: actions/upload-artifact@v4
-        with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.31-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.31-source.zip
-          if-no-files-found: error
-          retention-days: 14
-
       - name: Diagnose Kotlin source errors
         run: |
           cd "$RUNNER_TEMP/aml33"
