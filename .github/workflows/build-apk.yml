@@ -7,7 +7,7 @@ on:
     branches: [main, master]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -293,6 +293,25 @@ jobs:
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/expanded_manufacturer_models.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/taski_swingo_455_oem_parts.json" >/dev/null
           grep -n -E 'versionName|versionCode|taskiSwingo455OemParts|taskiSwingo455OemCompatibility' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
+
+      - name: Preserve clean ALFA 3.31 source baseline
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/baseline"
+          rm -rf "$GITHUB_WORKSPACE/baseline/3.31"
+          mkdir -p "$GITHUB_WORKSPACE/baseline/3.31"
+          cp -a "$RUNNER_TEMP/aml33/." "$GITHUB_WORKSPACE/baseline/3.31/"
+          # Keep generated source clean: no build outputs or local Gradle state.
+          find "$GITHUB_WORKSPACE/baseline/3.31" -type d \( -name build -o -name .gradle \) -prune -exec rm -rf {} +
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add baseline/3.31
+          if ! git diff --cached --quiet; then
+            git commit -m "Preserve ALFA 3.31 consolidated source baseline [skip ci]"
+            git push
+          else
+            echo "ALFA 3.31 baseline is already up to date."
+          fi
 
       - name: Apply ALFA 3.32 manufacturer-balanced recognition and schematic index
         run: |
