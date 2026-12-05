@@ -183,15 +183,30 @@ private fun loadIndexedOemParts(context: Context): List<Part> = runCatching {
     buildList {
         for (i in 0 until models.length()) {
             val row = models.optJSONObject(i) ?: continue
-            val verified = row.optJSONArray("verified_oem_parts") ?: continue
-            for (j in 0 until verified.length()) {
-                val item = verified.optJSONObject(j) ?: continue
-                val number = item.optString("part_number")
-                if (number.isBlank()) continue
-                val variant = item.optString("variant")
-                add(Part(row.optString("brand"), row.optString("model"), number, item.optString("name"),
-                    "Potwierdzona w katalogu producenta", "Część OEM", variant, "Wg dokumentacji producenta",
-                    "Część OEM", variant, verificationSource = item.optString("source_url")))
+            val brand = row.optString("brand")
+            val model = row.optString("model")
+            val verified = row.optJSONArray("verified_oem_parts")
+            if (verified != null) {
+                for (j in 0 until verified.length()) {
+                    val item = verified.optJSONObject(j) ?: continue
+                    val number = item.optString("part_number")
+                    if (number.isBlank()) continue
+                    val variant = item.optString("variant")
+                    add(Part(brand, model, number, item.optString("name"),
+                        "Potwierdzona w katalogu części; sprawdź wariant i numer seryjny", "Część OEM",
+                        variant.ifBlank { "Wg dokumentacji producenta" }, "Katalog OEM", "Część OEM", variant,
+                        verificationSource = item.optString("source_url")))
+                }
+            }
+            val families = row.optJSONArray("part_families") ?: continue
+            for (j in 0 until families.length()) {
+                val family = families.optJSONObject(j) ?: continue
+                val category = family.optString("category").trim()
+                if (category.isBlank()) continue
+                add(Part(brand, model, "—", category,
+                    "Rodzina części do wyszukania – numer OEM niepotwierdzony", "Rodzina części",
+                    family.optString("verification_note", "Sprawdź katalog OEM, wariant i numer seryjny."),
+                    category, "Wskazówka wyszukiwania", "Nie zamawiać bez weryfikacji"))
             }
         }
     }
@@ -205,6 +220,13 @@ source = source.replace(parts_anchor, parts_helper + "\n" + parts_anchor, 1)
 app_context_anchor = "private fun AMLCleanTechApp(machineCatalog: List<Machine>, partCatalog: List<Part>, dao: CatalogDao) {\n    var page by remember"
 replace_once(app_context_anchor, "private fun AMLCleanTechApp(machineCatalog: List<Machine>, partCatalog: List<Part>, dao: CatalogDao) {\n    val appContext = LocalContext.current\n    var page by remember", "application context for bundled OEM parts")
 
+replace_once(
+'''            val partCatalog = if (partRows.isEmpty()) parts else partRows.map { it.toModel() }''',
+'''            val partCatalog = (partRows.map { it.toModel() } + parts).distinctBy {
+                "${it.brand.trim().lowercase()}|${it.model.trim().lowercase()}|${it.number.trim().lowercase()}|${it.name.trim().lowercase()}"
+            }''',
+"merge Room parts with bundled verified OEM and generic part-family records"
+)
 parts_import_anchor = "(parts + numaticNuc244NxOemParts + nilfiskOemParts + tennantT191OemParts + taskiSwingo455OemParts).map"
 if source.count(parts_import_anchor) != 1:
     raise SystemExit("OEM parts import insertion point missing")
