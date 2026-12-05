@@ -29,24 +29,24 @@ private fun officialDocumentsForMachine(context: android.content.Context, machin
 if "private data class IndexedMachineDocument" not in s:
     if anchor not in s: raise SystemExit("missing helper anchor")
     s=s.replace(anchor,helper+anchor,1)
-needle='    val machine = machineCatalog.firstOrNull { "\${it.brand.lowercase()}|\${it.model.lowercase()}" == selectedMachineId }\n'
 if "val officialMachineDocuments = remember(selectedMachineId" not in s:
-    if needle not in s: raise SystemExit("missing machine declaration")
-    s=s.replace(needle,needle+'    val officialMachineDocuments = remember(selectedMachineId, machineCatalog) { machine?.let { officialDocumentsForMachine(context, it) } ?: emptyList() }\n',1)
+    line=next((x for x in s.splitlines(True) if x.strip().startswith("val machine = machineCatalog.firstOrNull")),None)
+    if line is None: raise SystemExit("missing machine declaration")
+    s=s.replace(line,line+'    val officialMachineDocuments = remember(selectedMachineId, machineCatalog) { machine?.let { officialDocumentsForMachine(context, it) } ?: emptyList() }\n',1)
 ui_anchor='        if (listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {'
 ui=r'''        if (machine != null) {
             item {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("\${machine.brand} \${machine.model} – dokumentacja producenta", style = MaterialTheme.typography.titleMedium)
+                        Text(machine.brand + " " + machine.model + " – dokumentacja producenta", style = MaterialTheme.typography.titleMedium)
                         if (officialMachineDocuments.isEmpty()) {
                             Text("W indeksie nie ma jeszcze bezpośredniego dokumentu OEM dla tego modelu. Możesz wyszukać dokumentację u producenta.", style = MaterialTheme.typography.bodySmall)
                         } else {
-                            Text("Dokumenty znalezione w indeksie OEM: \${officialMachineDocuments.size}. Otwierają się ze źródła producenta; nie są automatycznie zapisywane offline.", style = MaterialTheme.typography.bodySmall)
+                            Text("Dokumenty znalezione w indeksie OEM: " + officialMachineDocuments.size + ". Otwierają się ze źródła producenta; nie są automatycznie zapisywane offline.", style = MaterialTheme.typography.bodySmall)
                             officialMachineDocuments.forEach { document ->
                                 TextButton(onClick = {
                                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(document.url))) }
-                                        .onFailure { status = "Nie można otworzyć dokumentu: \${it.localizedMessage ?: "błąd"}" }
+                                        .onFailure { status = "Nie można otworzyć dokumentu: " + (it.localizedMessage ?: "błąd") }
                                 }, modifier = Modifier.fillMaxWidth()) { Text(document.title, maxLines = 2) }
                             }
                         }
