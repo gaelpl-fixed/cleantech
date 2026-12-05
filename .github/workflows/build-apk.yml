@@ -198,14 +198,19 @@ jobs:
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.16-visual-features.py" "$RUNNER_TEMP/aml33"
           grep -n -E 'computeVisualFeatureTokens|visualFeatureSimilarity|versionName' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
-      - name: Package ALFA 3.16 source ZIP
+      - name: Apply ALFA 3.17 edge geometry matching
+        run: |
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.17-edge-geometry.py" "$RUNNER_TEMP/aml33"
+          grep -n -E 'vf:e|family-balanced|versionName' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
+
+      - name: Package ALFA 3.17 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.16-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.17-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.16-source
+          name: AML-CleanTech-by-GAEL-ALFA-3.17-source
           path: AML-CleanTech-by-GAEL-ALFA-3.16-source.zip
           if-no-files-found: error
           retention-days: 14
@@ -269,7 +274,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.16-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.17-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
