@@ -26,7 +26,7 @@ records=[
 ]
 for x in records:
  key=x["brand"]+" "+x["model"]
- x["visual_search_terms"]=[key+" official floor scrubber product photo",key+" scrubber dryer manufacturer","""+key+"" floor cleaning machine"]
+ x["visual_search_terms"]=[key+" official floor scrubber product photo",key+" scrubber dryer manufacturer",'"' + key + '" floor cleaning machine']
  x["reference_image_queries"]=[{"view":v,"query":key+" official manufacturer photo "+v+" view"} for v in views]
  x["schematic_search_terms"]=[key+" official parts manual exploded diagram",key+" service manual wiring diagram OEM",key+" manufacturer technical drawings parts list"]
  x["parts_search_terms"]=[key+" official OEM spare parts catalog",key+" brush pad squeegee filter hose spare parts"]
