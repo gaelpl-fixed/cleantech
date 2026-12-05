@@ -255,7 +255,7 @@ old='''            dao.insertMissingMachines(bundledMachines.distinctBy { it.bra
             if (dao.partCount() == 0) dao.insertParts(parts.map { it.toEntity() })'''
 new='''            dao.insertMissingMachines(bundledMachines.distinctBy { it.brand + "|" + it.model }.map { it.toEntity() })
             // Incremental OEM seed: preserve user edits while adding missing OEM records.
-            dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts).map { it.toEntity() })
+            dao.importPartsWithoutOverwrite((parts + numaticNuc244NxOemParts + nilfiskOemParts).map { it.toEntity() })
             dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibility + nilfiskOemCompatibility)'''
 if s.count(old)!=1:raise SystemExit("Room seed anchor missing")
 s=s.replace(old,new,1)
