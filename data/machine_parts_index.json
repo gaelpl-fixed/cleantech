@@ -5763,7 +5763,75 @@
           "verification_note": "Rodzina części do wyszukania; brak potwierdzonego numeru OEM. Sprawdź wariant, szerokość roboczą i numer seryjny."
         }
       ],
-      "source_status": "generic_categories_only"
+      "source_status": "verified_part_numbers_from_swingo_150_E_parts_manual; variant_specific",
+      "verified_oem_parts": [
+        {
+          "part_number": "4128448",
+          "name": "Toothed belt 8-327",
+          "variant": "swingo 150 E; brush drive",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        },
+        {
+          "part_number": "4128972",
+          "name": "O-ring 39.5 x 2.6",
+          "variant": "swingo 150 E; brush drive",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        },
+        {
+          "part_number": "4128828",
+          "name": "Toothed belt 8-174",
+          "variant": "swingo 150 E; brush drive",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        },
+        {
+          "part_number": "4129046",
+          "name": "Blade 23 / 2.5 x 350",
+          "variant": "swingo 150 E; squeegee",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        },
+        {
+          "part_number": "4128917",
+          "name": "Squeegee body",
+          "variant": "swingo 150 E",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        },
+        {
+          "part_number": "4129043",
+          "name": "Blade 21 / 2 x 350",
+          "variant": "swingo 150 E; squeegee",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        },
+        {
+          "part_number": "4129047",
+          "name": "Squeegee complete",
+          "variant": "swingo 150 E",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        },
+        {
+          "part_number": "7517663",
+          "name": "Exchange squeegee kit",
+          "variant": "swingo 150",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        },
+        {
+          "part_number": "7516236",
+          "name": "Cylindrical brush standard",
+          "variant": "swingo 150",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        },
+        {
+          "part_number": "7516237",
+          "name": "Cylindrical brush hard",
+          "variant": "swingo 150",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        },
+        {
+          "part_number": "7519049",
+          "name": "Activefibre padroll",
+          "variant": "swingo 150",
+          "source_url": "https://shop.monsterjanitorial.com/content/Taski/Part%20Manuals/swingo%20150%20E.pdf"
+        }
+      ]
     },
     {
       "machine_id": "taski-swingo-1650",
@@ -9921,7 +9989,75 @@
           "verification_note": "Rodzina części do wyszukania; brak potwierdzonego numeru OEM. Sprawdź wariant, szerokość roboczą i numer seryjny."
         }
       ],
-      "source_status": "generic_categories_only"
+      "source_status": "verified_oem_parts_from_exploded_drawing; serial_and_revision_check_required",
+      "verified_oem_parts": [
+        {
+          "part_number": "913337",
+          "name": "Handle assembly",
+          "variant": "NUC 244NX; handle assembly drawing DRW-35076",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        },
+        {
+          "part_number": "913827",
+          "name": "Waste water tank kit complete",
+          "variant": "NUC 244NX; drawing DRW-31385",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        },
+        {
+          "part_number": "913686",
+          "name": "Battery 36.8700",
+          "variant": "NUC 244NX; verify battery revision and machine serial",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        },
+        {
+          "part_number": "910931",
+          "name": "Hose 600 mm complete with end fittings",
+          "variant": "NUC 244NX; general exploded drawing",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        },
+        {
+          "part_number": "913830",
+          "name": "Squeegee assembly",
+          "variant": "NUC 244NX; drawing DRW-31959",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        },
+        {
+          "part_number": "913432",
+          "name": "Base assembly",
+          "variant": "NUC 244NX; drawing DRW-35236",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        },
+        {
+          "part_number": "913847",
+          "name": "Base assembly DE",
+          "variant": "NUC 244NX; regional/DE variant – confirm by serial",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        },
+        {
+          "part_number": "911286",
+          "name": "Port filter disc",
+          "variant": "NUC 244NX; mid section drawing DRW-31385",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        },
+        {
+          "part_number": "913835",
+          "name": "Ball shut off assembly",
+          "variant": "NUC 244NX; mid section drawing DRW-31385",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        },
+        {
+          "part_number": "914741",
+          "name": "Gasket seal kit",
+          "variant": "NUC 244NX; set of 4; drawing DRW-31385",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        },
+        {
+          "part_number": "915563",
+          "name": "Clean water tank cap kit",
+          "variant": "NUC 244NX; includes items 8 and 9",
+          "source_url": "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"
+        }
+      ]
     }
   ]
 }
