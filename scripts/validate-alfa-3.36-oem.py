@@ -66,7 +66,7 @@ for identity in ("numatic-tt4045", "numatic-tt4055", "numatic-trl720", "numatic-
     assert len(parts_by_id[identity].get("verified_oem_parts", [])) >= 3, f"Numatic OEM parts missing: {identity}"
 for identity in ("numatic-tbl4045", "numatic-tbl4055", "numatic-tbl4055t", "numatic-tbl6055", "numatic-tbl6055t", "numatic-ttb1840nx-r", "numatic-ttb3045nx-r", "numatic-440nx", "numatic-440nx-flex", "numatic-440nx-drive"):
     assert len(parts_by_id[identity].get("verified_oem_parts", [])) >= 2, f"Existing Numatic parts not enriched: {identity}"
-assert any("55943386" in u for u in next(x for x in models if x["model"] == "SC650")["official_document_urls"]), "SC650 OEM parts manual missing"
+assert any("sc650-parts-list-brochure.pdf" in u for u in next(x for x in models if x["model"] == "SC650")["official_document_urls"]), "SC650 OEM parts manual missing"
 assert any("9014524.pdf" in u for u in next(x for x in models if x["model"] == "T300e")["official_document_urls"]), "T300e OEM parts manual missing"
 assert any("tvl850" in u for u in next(x for x in models if x["model"] == "TVL850")["official_document_urls"]), "TVL850 support drawings missing"
 assert any("trl720" in u for u in next(x for x in models if x["model"] == "TRL720")["official_document_urls"]), "TRL720 support drawings missing"
