@@ -10,7 +10,7 @@ if "import androidx.compose.ui.zIndex" not in src:
     if anchor not in src: raise SystemExit("ALFA 3.51: import insertion point missing")
     src=src.replace(anchor,anchor+"\nimport androidx.compose.ui.zIndex",1)
 
-pattern=re.compile(r"@Composable\\s+private fun FloatingSoapBubble\\(index: Int, bubbleDiameter: androidx\\.compose\\.ui\\.unit\\.Dp\\) \\{.*?(?=\\n@Composable\\s+private fun BrandIntroScreen)",re.S)
+pattern=re.compile(r"@Composable\s+private fun FloatingSoapBubble\(index: Int, bubbleDiameter: androidx\.compose\.ui\.unit\.Dp\) \{.*?(?=\n@Composable\s+private fun BrandIntroScreen)",re.S)
 overlay=r'''@Composable
 private fun FloatingSoapBubbleOverlay(bubbleDiameter: androidx.compose.ui.unit.Dp) {
     // One Canvas owns the entire effect. It draws directly in screen pixels,
