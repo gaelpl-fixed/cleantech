@@ -7,7 +7,10 @@ numatic=load("numatic_models.json"); expanded=load("expanded_manufacturer_models
 parts=load("machine_parts_index.json"); schematics=load("machine_schematic_index.json")
 models=numatic["models"]+expanded["models"]; ids=[norm(m["brand"]+"-"+m["model"]) for m in models]
 assert len(ids)==len(set(ids)),"Duplicate model IDs"
-assert [p["machine_id"] for p in parts["models"]]==ids,"Parts index ordering/link mismatch"
+part_ids=[p["machine_id"] for p in parts["models"]]
+if part_ids != ids:
+    mismatch=[(i,ids[i],part_ids[i] if i<len(part_ids) else "<missing>") for i in range(max(len(ids),len(part_ids))) if i>=len(ids) or i>=len(part_ids) or ids[i]!=part_ids[i]]
+    raise AssertionError(f"Parts index ordering/link mismatch; model_count={len(ids)} parts_count={len(part_ids)} first_diffs={mismatch[:12]} missing={sorted(set(ids)-set(part_ids))[:12]} extra={sorted(set(part_ids)-set(ids))[:12]}")
 assert [s["catalog_identity"] for s in schematics["models"]]==ids,"Schematic index ordering/link mismatch"
 igea=next(m for m in models if norm(m["brand"]+"-"+m["model"])=="comac-igea")
 assert len(igea["reference_image_queries"])>=13
