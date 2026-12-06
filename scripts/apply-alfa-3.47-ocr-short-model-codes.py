@@ -5,7 +5,7 @@ root=Path(sys.argv[1]); app=Path(sys.argv[2])
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 src=main.read_text(encoding="utf-8")
 
-pattern = re.compile(r"private fun containsOcrModelAlias\\(.*?(?=\\nprivate data class OcrPlateFields)", re.S)
+pattern = re.compile(r"private fun containsOcrModelAlias\(.*?(?=\nprivate data class OcrPlateFields)", re.S)
 new_block = r'''private fun containsOcrModelAlias(text: String, alias: String, allowShortCode: Boolean = false): Boolean {
     val expected = compactOcrModelCode(alias)
     if (expected.length < 3 || (expected.length < 5 && !allowShortCode)) return false
