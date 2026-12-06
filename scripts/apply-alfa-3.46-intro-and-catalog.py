@@ -89,7 +89,7 @@ private fun FloatingSoapBubble(index: Int) {
         Box(
             Modifier
                 .offset(
-                    x = maxWidth * xPositions[index % xPositions.size] + (sway - 0.5f) * 22.dp,
+                    x = maxWidth * xPositions[index % xPositions.size] + 22.dp * (sway - 0.5f),
                     y = maxHeight * rise - diameter
                 )
                 .size(diameter)
