@@ -92,9 +92,9 @@ if "import androidx.compose.ui.zIndex" not in src:
     if anchor not in src: raise SystemExit("ALFA 3.53: zIndex import anchor missing")
     src=src.replace(anchor,anchor+"\nimport androidx.compose.ui.zIndex",1)
 if "import androidx.compose.ui.draw.shadow" not in src:
-    anchor="import androidx.compose.ui.draw"
+    anchor="import androidx.compose.foundation.clickable"
     if anchor not in src: raise SystemExit("ALFA 3.53: shadow import anchor missing")
-    src=src.replace(anchor,anchor,1)
+    src=src.replace(anchor,anchor+"\nimport androidx.compose.ui.draw.shadow",1)
 main.write_text(src,encoding="utf-8")
 
 build=app/"app/build.gradle.kts"
