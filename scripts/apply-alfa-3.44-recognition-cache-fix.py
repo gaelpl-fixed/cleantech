@@ -66,8 +66,8 @@ if "withTimeoutOrNull(35000L)" not in s: raise SystemExit("ALFA 3.44: async netw
 main.write_text(s,encoding="utf-8")
 build=app/"app/build.gradle.kts"
 cfg=build.read_text(encoding="utf-8")
-cfg,a=re.subn(r"versionCode\\s*=\\s*\\d+","versionCode = 75",cfg,count=1)
-cfg,b=re.subn(r'versionName\\s*=\\s*"[^"]+"','versionName = "3.44.0-alpha"',cfg,count=1)
+cfg,a=re.subn(r"versionCode\s*=\s*\d+","versionCode = 75",cfg,count=1)
+cfg,b=re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "3.44.0-alpha"',cfg,count=1)
 if a!=1 or b!=1: raise SystemExit("ALFA 3.44: failed to update app version")
 build.write_text(cfg,encoding="utf-8")
 print("ALFA 3.44 applied: exact OCR plate hits skip web image search; visual-web candidate downloads and feature extraction moved off main thread; max 3 queries/3 images with timeouts and stale temp-cache cleanup; app version 3.44.")
