@@ -16,7 +16,7 @@ for item in imports:
         if anchor not in src: raise SystemExit("ALFA 3.49: import insertion point missing")
         src=src.replace(anchor, anchor+"\n"+item, 1)
 
-pattern=re.compile(r"@Composable\\s+private fun FloatingSoapBubble\\(index: Int\\) \\{.*?(?=\\n@Composable\\s+private fun BrandIntroScreen)",re.S)
+pattern=re.compile(r"@Composable\s+private fun FloatingSoapBubble\(index: Int\) \{.*?(?=\n@Composable\s+private fun BrandIntroScreen)",re.S)
 bubble=r'''@Composable
 private fun FloatingSoapBubble(index: Int) {
     // Opaque, cartoon-style soap bubbles: saturated pearlescent fill,
@@ -109,8 +109,8 @@ main.write_text(src,encoding="utf-8")
 
 build=app/"app/build.gradle.kts"
 cfg=build.read_text(encoding="utf-8")
-cfg,n1=re.subn(r"versionCode\\s*=\\s*79","versionCode = 80",cfg,count=1)
-cfg,n2=re.subn(r'versionName\\s*=\\s*"3\\.48\\.0-alpha"','versionName = "3.49.0-alpha"',cfg,count=1)
+cfg,n1=re.subn(r"versionCode\s*=\s*79","versionCode = 80",cfg,count=1)
+cfg,n2=re.subn(r'versionName\s*=\s*"3\.48\.0-alpha"','versionName = "3.49.0-alpha"',cfg,count=1)
 if n1!=1 or n2!=1: raise SystemExit("ALFA 3.49: version metadata not found")
 build.write_text(cfg,encoding="utf-8")
 print("ALFA 3.49 applied: 11 opaque cartoon-style pearlescent bubbles (42–64dp), bright thick rims, glossy highlights, dimensional shadows, explicit top z-index, rise/sway motion and tap-to-pop; version 80 / 3.49.0-alpha.")
