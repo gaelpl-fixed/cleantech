@@ -13,10 +13,11 @@ def load(path):
 def norm(value):
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
-expanded_path = data / "expanded_manufacturer_models.json"
-parts_path = data / "machine_parts_index.json"
-schematic_path = data / "machine_schematic_index.json"
-numatic, expanded = load(data / "numatic_models.json"), load(expanded_path)
+numatic_path = assets / "numatic_models.json"
+expanded_path = assets / "expanded_manufacturer_models.json"
+parts_path = assets / "machine_parts_index.json"
+schematic_path = assets / "machine_schematic_index.json"
+numatic, expanded = load(numatic_path), load(expanded_path)
 parts, schematics = load(parts_path), load(schematic_path)
 models = numatic["models"] + expanded["models"]
 by_key = {(m["brand"].lower(), m["model"].lower()): m for m in models}
@@ -153,8 +154,6 @@ for obj in (expanded,parts,schematics):
     obj["dataset_version"] = "2026-12-06-alpha-3.40"
 for path,obj in ((expanded_path,expanded),(parts_path,parts),(schematic_path,schematics)):
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-for filename in ("expanded_manufacturer_models.json","machine_parts_index.json","machine_schematic_index.json"):
-    (assets/filename).write_text((data/filename).read_text(encoding="utf-8"),encoding="utf-8")
 build = app/"app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
 config,a = re.subn(r"versionCode\s*=\s*\d+","versionCode = 71",config,count=1)
