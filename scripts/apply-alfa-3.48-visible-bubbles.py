@@ -6,7 +6,7 @@ main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 src=main.read_text(encoding="utf-8")
 
 if "import androidx.compose.foundation.border" not in src:
-    src=src.replace("import androidx.compose.foundation.clickable", "import androidx.compose.foundation.clickable\\nimport androidx.compose.foundation.border", 1)
+    src=src.replace("import androidx.compose.foundation.clickable", "import androidx.compose.foundation.clickable\nimport androidx.compose.foundation.border", 1)
 
 pattern=re.compile(r"@Composable\s+private fun FloatingSoapBubble\(index: Int\) \{.*?(?=\n@Composable\s+private fun BrandIntroScreen)",re.S)
 bubble=r'''@Composable
