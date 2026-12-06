@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.40 – Comac Igea OEM catalogue expansion (detailed index diagnostics)
+# Build AML CleanTech ALFA 3.40 – Comac Igea OEM catalogue expansion (use bundled assets for full index rebuild)
 
 on:
   workflow_dispatch:
