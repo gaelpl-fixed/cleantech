@@ -3,6 +3,13 @@ import json,re,sys
 root=Path(sys.argv[1]); app=Path(sys.argv[2]); data=root/"data"; assets=app/"app/src/main/assets"
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
 num=load(assets/"numatic_models.json"); exp=load(assets/"expanded_manufacturer_models.json")
+build_path=app/"app/build.gradle.kts"
+build_text=build_path.read_text(encoding="utf-8")
+build_text,n=re.subn(r"versionCode\s*=\s*\d+", "versionCode = 76", build_text, count=1)
+if n != 1: raise SystemExit("ALFA 3.45: expected one versionCode declaration")
+build_text,n=re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.45.0-alpha"', build_text, count=1)
+if n != 1: raise SystemExit("ALFA 3.45: expected one versionName declaration")
+build_path.write_text(build_text,encoding="utf-8")
 parts=load(assets/"machine_parts_index.json"); schem=load(assets/"machine_schematic_index.json")
 models=num["models"]+exp["models"]
 def norm(x): return re.sub(r"[^a-z0-9]+","-",x.lower()).strip("-")
