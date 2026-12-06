@@ -76,7 +76,7 @@ jobs:
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/numatic_models.json" >/dev/null
           grep -n -E 'BrandIntroScreen|FloatingSoapBubble|balancedMachineCandidates|versionName|versionCode' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
-      - name: Package ALFA 3.48 source ZIP
+      - name: Package ALFA 3.49 source ZIP
         run: |
           cd "$RUNNER_TEMP"
           zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.49-source.zip" aml33
