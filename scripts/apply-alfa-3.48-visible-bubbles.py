@@ -5,7 +5,7 @@ root=Path(sys.argv[1]); app=Path(sys.argv[2])
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 src=main.read_text(encoding="utf-8")
 
-pattern=re.compile(r"@Composable\\s+private fun FloatingSoapBubble\\(index: Int\\) \\{.*?(?=\\n@Composable\\s+private fun BrandIntroScreen)",re.S)
+pattern=re.compile(r"@Composable\s+private fun FloatingSoapBubble\(index: Int\) \{.*?(?=\n@Composable\s+private fun BrandIntroScreen)",re.S)
 bubble=r'''@Composable
 private fun FloatingSoapBubble(index: Int) {
     // Larger, high-contrast bubbles are drawn above the intro content so
@@ -88,8 +88,8 @@ main.write_text(src,encoding="utf-8")
 
 build=app/"app/build.gradle.kts"
 cfg=build.read_text(encoding="utf-8")
-cfg,n1=re.subn(r"versionCode\\s*=\\s*78","versionCode = 79",cfg,count=1)
-cfg,n2=re.subn(r'versionName\\s*=\\s*"3\\.47\\.0-alpha"','versionName = "3.48.0-alpha"',cfg,count=1)
+cfg,n1=re.subn(r"versionCode\s*=\s*78","versionCode = 79",cfg,count=1)
+cfg,n2=re.subn(r'versionName\s*=\s*"3\.47\.0-alpha"','versionName = "3.48.0-alpha"',cfg,count=1)
 if n1!=1 or n2!=1: raise SystemExit("ALFA 3.48: version metadata not found")
 build.write_text(cfg,encoding="utf-8")
 print("ALFA 3.48 applied: 9 larger high-contrast outlined bubbles; bubbles drawn above intro content; retained rise/sway motion and tap-to-pop; version 79 / 3.48.0-alpha.")
