@@ -17,10 +17,11 @@ main=(root/"app/src/main/java/pl/cleantech/app/MainActivity.kt").read_text(encod
 assert "Wyszukaj i zapisz zdjęcia dla wszystkich modeli" in main
 assert "commonsImageTitleMatchesModel" in main
 assert '"CANDIDATE"' in main
+assert "candidatePhotos" in main and "Potwierdź i użyj" in main and "Odrzuć" in main
 assert 'it.imageType == "REFERENCE"' in main, "recognition must use confirmed references only"
 assert "machineId" in main and "visualFeatureTokensFromFile(target)" in main
 assert "machine_image_references" in (root/"app/src/main/java/pl/cleantech/app/CatalogDatabase.kt").read_text(encoding="utf-8")
 ET.parse(root/"app/src/main/AndroidManifest.xml")
 build=(root/"app/build.gradle.kts").read_text(encoding="utf-8")
 assert "versionCode = 74" in build and 'versionName = "3.43.0-alpha"' in build
-print(f"ALFA 3.43 VALIDATION PASSED: {len(models)} models; ordered parts/schematic links; equal photo-query coverage; all-model Commons batch retrieval; model-title and reusable-license filters; offline candidate files linked by machineId; unconfirmed candidates excluded from recognition; Android XML integrity.")
+print(f"ALFA 3.43 VALIDATION PASSED: {len(models)} models; ordered parts/schematic links; equal photo-query coverage; all-model Commons batch retrieval; model-title and reusable-license filters; offline candidate files linked by machineId; unconfirmed candidates excluded from recognition and manually reviewable/promotable; Android XML integrity.")
