@@ -156,8 +156,8 @@ for filename in ("expanded_manufacturer_models.json","machine_parts_index.json",
     (assets/filename).write_text((data/filename).read_text(encoding="utf-8"),encoding="utf-8")
 build = app/"app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
-config,a = re.subn(r"versionCode\\s*=\\s*\\d+","versionCode = 71",config,count=1)
-config,b = re.subn(r'versionName\\s*=\\s*"[^"]+"','versionName = "3.40.0-alpha"',config,count=1)
+config,a = re.subn(r"versionCode\s*=\s*\d+","versionCode = 71",config,count=1)
+config,b = re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "3.40.0-alpha"',config,count=1)
 if a != 1 or b != 1: raise SystemExit("Nie udało się ustawić wersji ALFA 3.40.")
 build.write_text(config,encoding="utf-8")
 print("ALFA 3.40 applied: " + str(len(models)+len(load(data/"numatic_models.json")["models"])) + " total models; Comac Igea; 13 image-query angles; 2 OEM document links; 11 manufacturer-listed parts; ordered indexes.")
