@@ -84,6 +84,7 @@ if key not in by_key:
         {"title":"Comac Igea – instrukcja użytkowania i konserwacji, strona 9: schemat części","assembly":"Ilustracja części rozstrzelonych i tabela 11 pozycji; instrukcja producenta","url":manual_url,"document_type":"operator_manual_and_spare_parts_diagram"},
         {"title":"Comac Igea – katalog części i zespołów OEM","assembly":"22 grupy zespołów: obudowa, podstawa szczotki, zbiorniki, ssawa, silnik ssący i układ wody","url":parts_portal,"document_type":"manufacturer_parts_catalog"}
     ]
+    expanded["models"].append(model)
     models.append(model)
     by_key[key] = model
 else:
