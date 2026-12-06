@@ -4,7 +4,7 @@ root=Path(sys.argv[1]); assets=root/"app/src/main/assets"
 main=(root/"app/src/main/java/pl/cleantech/app/MainActivity.kt").read_text(encoding="utf-8")
 build=(root/"app/build.gradle.kts").read_text(encoding="utf-8")
 start=main.index("private fun FloatingSoapBubbleOverlay")
-end=main.index("@Composable\\nprivate fun BrandIntroScreen",start)
+end=main.index("@Composable\nprivate fun BrandIntroScreen",start)
 overlay=main[start:end]
 for c in ["0xFFBDF7FF","0xFF62DDF2","0xFFB9A5FF","0xFFFFA9DD"]:
     assert f"Color({c}).copy(alpha = 0.5f)" in overlay
