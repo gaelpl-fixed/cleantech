@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.41 – add Tennant T350 stand-on OEM model, schematics and verified parts
+# Build AML CleanTech ALFA 3.42 – appearance-only recognition scoring using locally confirmed reference images
 
 on:
   workflow_dispatch:
@@ -54,20 +54,22 @@ jobs:
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.40-comac-igea.py" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.41-tennant-t350.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.41-tennant-t350.py" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.42-appearance-recognition.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.42-appearance-recognition.py" "$RUNNER_TEMP/aml33"
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/machine_schematic_index.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/machine_parts_index.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/expanded_manufacturer_models.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/numatic_models.json" >/dev/null
           grep -n -E 'balancedMachineCandidates|versionName|versionCode' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
-      - name: Package ALFA 3.41 source ZIP
+      - name: Package ALFA 3.42 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.41-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.42-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.41-source
+          name: AML-CleanTech-by-GAEL-ALFA-3.42-source
           path: AML-CleanTech-by-GAEL-ALFA-3.41-source.zip
           if-no-files-found: error
           retention-days: 14
@@ -127,12 +129,12 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/aml33"
           gradle --init-script "$RUNNER_TEMP/aml-jvm-target.init.gradle" -Pkotlin.jvm.target.validation.mode=warning --no-daemon clean testDebugUnitTest assembleDebug
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E "package: name=|versionCode='72'|versionName='3.41.0-alpha'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E "package: name=|versionCode='73'|versionName='3.42.0-alpha'"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.41-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.42-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
