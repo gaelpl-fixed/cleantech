@@ -299,6 +299,6 @@ build = app/"app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
 config,a = re.subn(r"versionCode\s*=\s*\d+","versionCode = 72",config,count=1)
 config,b = re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "3.41.0-alpha"',config,count=1)
-if a != 1 or b != 1: raise SystemExit("Nie udało się ustawić wersji ALFA 3.40.")
+if a != 1 or b != 1: raise SystemExit("Nie udało się ustawić wersji ALFA 3.41.")
 build.write_text(config,encoding="utf-8")
 print("ALFA 3.41 applied: " + str(len(models)) + " total models; Comac Igea and Tennant T350; 13 image-query angles each; 35 Tennant OEM parts; ordered indexes.")
