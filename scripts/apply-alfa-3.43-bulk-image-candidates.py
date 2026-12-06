@@ -10,7 +10,7 @@ newui="                    Text(\"Pobierane są tylko obrazy z rozpoznaną licen
 if state not in s or license not in s: raise SystemExit("ALFA 3.43: MainActivity anchors not found")
 s=s.replace(state,newstate,1).replace(license,newui,1)
 refline = '    val referencePhotos = savedImages.filter { it.imageType == "REFERENCE" }'
-newrefline = refline + '\\n    val candidatePhotos = savedImages.filter { it.imageType == "CANDIDATE" }'
+newrefline = refline + '\n    val candidatePhotos = savedImages.filter { it.imageType == "CANDIDATE" }'
 if refline not in s: raise SystemExit("ALFA 3.43: reference list anchor not found")
 s=s.replace(refline,newrefline,1)
 reviewAnchor = '                    Text("Zdjęcia referencyjne: ${referencePhotos.size}", style = MaterialTheme.typography.labelLarge)'
