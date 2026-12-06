@@ -338,7 +338,7 @@ if "Pokaż dokumentację Numatic NUC 244NX" in source or special in source:
     raise SystemExit("Pozostał wyróżniony element NUC w interfejsie.")
 
 # Use model-level uniform sampling when OCR has no reliable preference; do not balance by brand.
-candidate_pattern = re.compile(r"private fun balancedMachineCandidates\\([\\s\\S]*?\\n}\\n")
+candidate_pattern = re.compile(r"private fun balancedMachineCandidates\([\s\S]*?\n}\n")
 candidate = '''private fun balancedMachineCandidates(
     catalog: List<Machine>,
     preferred: List<Machine>,
@@ -355,12 +355,15 @@ source, count = candidate_pattern.subn(candidate, source, count=1)
 if count != 1: raise SystemExit("Nie udało się zastąpić ważenia producentów równym doborem modeli.")
 
 # No machine is preselected or given a shortcut. The user chooses any model from the same list.
-source = re.sub(
-    r'var selectedMachineId by remember \\{ mutableStateOf\\(machineCatalog\\.firstOrNull\\(\\)\\?\\.let \\{ "\\$\\{it\\.brand\\.lowercase\\(\\)\\}\\|\\$\\{it\\.model\\.lowercase\\(\\)\\}" \\}\\.orEmpty\\(\\)\\) \\}',
+source, selected_count = re.subn(
+    r'var selectedMachineId by remember \{ mutableStateOf\(machineCatalog\.firstOrNull\(\)\?\.let \{ .+? \}\.orEmpty\(\)\) \}',
     'var selectedMachineId by remember { mutableStateOf("") }',
     source,
     count=1
 )
+if selected_count != 1:
+    raise SystemExit("Nie udało się wyzerować domyślnego wyboru modelu.")
+
 
 # Add a generic OEM PDF cache to the same panel for every model, in index order.
 download_helper = r'''
@@ -472,7 +475,7 @@ for filename in ("numatic_models.json","expanded_manufacturer_models.json","mach
 
 build = app / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
-config, a = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 70", config, count=1)
+config, a = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 70", config, count=1)
 config, b = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.39.0-alpha"', config, count=1)
 if a != 1 or b != 1: raise SystemExit("Nie udało się ustawić wersji 3.39.")
 build.write_text(config, encoding="utf-8")
