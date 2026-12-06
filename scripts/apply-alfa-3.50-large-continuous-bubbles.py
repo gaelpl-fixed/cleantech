@@ -1,11 +1,12 @@
 from pathlib import Path
-import re,sys
+import sys
 
 root=Path(sys.argv[1]); app=Path(sys.argv[2])
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 src=main.read_text(encoding="utf-8")
 
-pattern=re.compile(r"@Composable\\s+private fun FloatingSoapBubble\\(index: Int\\) \\{.*?(?=\\n@Composable\\s+private fun BrandIntroScreen)",re.S)
+start=src.index("@Composable\nprivate fun FloatingSoapBubble(index: Int) {")
+end=src.index("\n@Composable\nprivate fun BrandIntroScreen",start)
 bubble=r'''@Composable
 private fun FloatingSoapBubble(index: Int, bubbleDiameter: androidx.compose.ui.unit.Dp) {
     // Every bubble is exactly 75% of the START button width.
@@ -85,12 +86,11 @@ private fun FloatingSoapBubble(index: Int, bubbleDiameter: androidx.compose.ui.u
         }
     }
 }'''
-src,n=pattern.subn(lambda _:bubble,src,count=1)
-if n!=1: raise SystemExit("ALFA 3.50: FloatingSoapBubble block not found")
+src=src[:start]+bubble+src[end:]
 
 signature="private fun BrandIntroScreen(onStart: () -> Unit) {"
 if src.count(signature)!=1: raise SystemExit("ALFA 3.50: BrandIntroScreen signature mismatch")
-src=src.replace(signature,signature+"\\n    val startButtonWidth = 176.dp",1)
+src=src.replace(signature,signature+"\n    val startButtonWidth = 176.dp",1)
 old="repeat(11) { FloatingSoapBubble(it) }"
 if src.count(old)!=1: raise SystemExit("ALFA 3.50: expected 11-bubble overlay missing")
 src=src.replace(old,"repeat(11) { FloatingSoapBubble(it, startButtonWidth * 0.75f) }",1)
@@ -100,8 +100,9 @@ main.write_text(src,encoding="utf-8")
 
 build=app/"app/build.gradle.kts"
 cfg=build.read_text(encoding="utf-8")
-cfg,n1=re.subn(r"versionCode\\s*=\\s*80","versionCode = 81",cfg,count=1)
-cfg,n2=re.subn(r'versionName\\s*=\\s*"3\\.49\\.0-alpha"','versionName = "3.50.0-alpha"',cfg,count=1)
-if n1!=1 or n2!=1: raise SystemExit("ALFA 3.50: version metadata not found")
+if cfg.count("versionCode = 80")!=1 or cfg.count('versionName = "3.49.0-alpha"')!=1:
+    raise SystemExit("ALFA 3.50: version metadata not found")
+cfg=cfg.replace("versionCode = 80","versionCode = 81",1)
+cfg=cfg.replace('versionName = "3.49.0-alpha"','versionName = "3.50.0-alpha"',1)
 build.write_text(cfg,encoding="utf-8")
 print("ALFA 3.50 applied: all 11 bubbles are 75% of START width (132dp at 176dp); continuous upward looping motion for the entire intro; bubbles remain above the content; version 81 / 3.50.0-alpha.")
