@@ -9,7 +9,7 @@ models=numatic["models"]+expanded["models"]; ids=[norm(m["brand"]+"-"+m["model"]
 assert len(ids)==len(set(ids)),"Duplicate model IDs"
 part_ids=[p["machine_id"] for p in parts["models"]]
 if part_ids != ids:
-    mismatch=[(i,ids[i],part_ids[i] if i<len(part_ids) else "<missing>") for i in range(max(len(ids),len(part_ids))) if i>=len(ids) or i>=len(part_ids) or ids[i]!=part_ids[i]]
+    mismatch=[(i,ids[i] if i<len(ids) else "<missing>",part_ids[i] if i<len(part_ids) else "<missing>") for i in range(max(len(ids),len(part_ids))) if i>=len(ids) or i>=len(part_ids) or ids[i]!=part_ids[i]]
     raise AssertionError(f"Parts index ordering/link mismatch; model_count={len(ids)} parts_count={len(part_ids)} first_diffs={mismatch[:12]} missing={sorted(set(ids)-set(part_ids))[:12]} extra={sorted(set(part_ids)-set(ids))[:12]}")
 assert [s["catalog_identity"] for s in schematics["models"]]==ids,"Schematic index ordering/link mismatch"
 igea=next(m for m in models if norm(m["brand"]+"-"+m["model"])=="comac-igea")
