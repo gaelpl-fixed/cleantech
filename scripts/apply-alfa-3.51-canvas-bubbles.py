@@ -25,11 +25,12 @@ private fun FloatingSoapBubbleOverlay(bubbleDiameter: androidx.compose.ui.unit.D
         ),
         label = "soap-bubble-canvas-phase"
     )
+    val density = androidx.compose.ui.platform.LocalDensity.current
     val xPositions = listOf(0.08f, 0.28f, 0.50f, 0.72f, 0.92f, 0.17f, 0.39f, 0.61f, 0.83f, 0.31f, 0.69f)
     Canvas(Modifier.fillMaxSize().zIndex(10000f)) {
-        val radius = with(androidx.compose.ui.platform.LocalDensity.current) { bubbleDiameter.toPx() } / 2f
-        val rim = with(androidx.compose.ui.platform.LocalDensity.current) { 3.dp.toPx() }
-        val innerRim = with(androidx.compose.ui.platform.LocalDensity.current) { 1.2.dp.toPx() }
+        val radius = with(density) { bubbleDiameter.toPx() } / 2f
+        val rim = with(density) { 3.dp.toPx() }
+        val innerRim = with(density) { 1.2.dp.toPx() }
         val shineWidth = radius * 0.70f
         val shineHeight = radius * 0.34f
         for (index in xPositions.indices) {
