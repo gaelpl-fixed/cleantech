@@ -476,7 +476,7 @@ for filename in ("numatic_models.json","expanded_manufacturer_models.json","mach
 build = app / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
 config, a = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 70", config, count=1)
-config, b = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.39.0-alpha"', config, count=1)
+config, b = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.39.0-alpha"', config, count=1)
 if a != 1 or b != 1: raise SystemExit("Nie udało się ustawić wersji 3.39.")
 build.write_text(config, encoding="utf-8")
 main.write_text(source, encoding="utf-8")
