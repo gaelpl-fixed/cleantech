@@ -82,7 +82,10 @@ if key not in by_key:
     ]
     model["official_documents"] = [
         {"title":"Comac Igea – instrukcja użytkowania i konserwacji, strona 9: schemat części","assembly":"Ilustracja części rozstrzelonych i tabela 11 pozycji; instrukcja producenta","url":manual_url,"document_type":"operator_manual_and_spare_parts_diagram"},
-        {"title":"Comac Igea – katalog części i zespołów OEM","assembly":"22 grupy zespołów: obudowa, podstawa szczotki, zbiorniki, ssawa, silnik ssący i układ wody","url":parts_portal,"document_type":"manufacturer_parts_catalog"}
+        {"title":"Comac Igea – katalog części i zespołów OEM","assembly":"22 grupy zespołów: obudowa, podstawa szczotki, zbiorniki, ssawa, silnik ssący i układ wody","url":parts_portal,"document_type":"manufacturer_parts_catalog"},
+        {"title":"Comac Igea – rysunki obsługowe i konserwacyjne, strona 12","assembly":"Rysunki demontażu baterii, szczotki, zbiorników, korków spustowych i filtra roztworu","url":manual_url+"#page=12","document_type":"maintenance_diagrams"},
+        {"title":"Comac Igea – schemat ssawy i filtra wylotowego, strona 13","assembly":"Rysunki ssawy, gum przedniej i tylnej, mocowania ssawy i wkładów filtra powietrza","url":manual_url+"#page=13","document_type":"maintenance_diagrams"},
+        {"title":"Comac Igea – polska karta produktu i instrukcja","assembly":"Dodatkowe źródło dystrybutora; nie zastępuje instrukcji OEM","url":"https://agapit.pl/maszyna-czyszczaca-comac-igea","document_type":"distributor_product_page"}
     ]
     expanded["models"].append(model)
     models.append(model)
@@ -95,6 +98,13 @@ else:
         model["official_documents"].append({"title":"Comac Igea – instrukcja użytkowania i konserwacji, strona 9: schemat części","assembly":"Ilustracja części rozstrzelonych i tabela 11 pozycji; instrukcja producenta","url":manual_url,"document_type":"operator_manual_and_spare_parts_diagram"})
     if parts_portal not in have:
         model["official_documents"].append({"title":"Comac Igea – katalog części i zespołów OEM","assembly":"22 grupy zespołów: obudowa, podstawa szczotki, zbiorniki, ssawa, silnik ssący i układ wody","url":parts_portal,"document_type":"manufacturer_parts_catalog"})
+    page_docs = [
+        {"title":"Comac Igea – rysunki obsługowe i konserwacyjne, strona 12","assembly":"Rysunki demontażu baterii, szczotki, zbiorników, korków spustowych i filtra roztworu","url":manual_url+"#page=12","document_type":"maintenance_diagrams"},
+        {"title":"Comac Igea – schemat ssawy i filtra wylotowego, strona 13","assembly":"Rysunki ssawy, gum przedniej i tylnej, mocowania ssawy i wkładów filtra powietrza","url":manual_url+"#page=13","document_type":"maintenance_diagrams"},
+        {"title":"Comac Igea – polska karta produktu i instrukcja","assembly":"Dodatkowe źródło dystrybutora; nie zastępuje instrukcji OEM","url":"https://agapit.pl/maszyna-czyszczaca-comac-igea","document_type":"distributor_product_page"}
+    ]
+    have.update(d.get("url") for d in model["official_documents"])
+    model["official_documents"].extend(d for d in page_docs if d["url"] not in have)
 
 # Manufacturer manual, page 9, explicitly lists these Igea part codes.
 oem_parts = [
