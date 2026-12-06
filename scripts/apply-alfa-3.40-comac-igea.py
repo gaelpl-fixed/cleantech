@@ -16,8 +16,9 @@ def norm(value):
 expanded_path = data / "expanded_manufacturer_models.json"
 parts_path = data / "machine_parts_index.json"
 schematic_path = data / "machine_schematic_index.json"
-expanded, parts, schematics = load(expanded_path), load(parts_path), load(schematic_path)
-models = expanded["models"]
+numatic, expanded = load(data / "numatic_models.json"), load(expanded_path)
+parts, schematics = load(parts_path), load(schematic_path)
+models = numatic["models"] + expanded["models"]
 by_key = {(m["brand"].lower(), m["model"].lower()): m for m in models}
 key = ("comac", "igea")
 manual_url = "https://www.ifmcomac.com/mmifmcomac/Images/Comac/um/um-comac-igea-floor-scrubber.pdf"
@@ -160,4 +161,4 @@ config,a = re.subn(r"versionCode\s*=\s*\d+","versionCode = 71",config,count=1)
 config,b = re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "3.40.0-alpha"',config,count=1)
 if a != 1 or b != 1: raise SystemExit("Nie udało się ustawić wersji ALFA 3.40.")
 build.write_text(config,encoding="utf-8")
-print("ALFA 3.40 applied: " + str(len(models)+len(load(data/"numatic_models.json")["models"])) + " total models; Comac Igea; 13 image-query angles; 2 OEM document links; 11 manufacturer-listed parts; ordered indexes.")
+print("ALFA 3.40 applied: " + str(len(models)) + " total models; Comac Igea; 13 image-query angles; 2 OEM document links; 11 manufacturer-listed parts; ordered indexes.")
