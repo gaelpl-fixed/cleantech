@@ -47,6 +47,8 @@ assert len(igea["reference_image_queries"])>=13
 docs={d["url"] for d in igea["official_documents"]}
 manual="https://www.ifmcomac.com/mmifmcomac/Images/Comac/um/um-comac-igea-floor-scrubber.pdf"
 assert manual in docs
+assert manual+"#page=12" in docs and manual+"#page=13" in docs
+assert "https://agapit.pl/maszyna-czyszczaca-comac-igea" in docs
 row=parts_by_id["comac-igea"]
 numbers={p["part_number"] for p in row["verified_oem_parts"] if p["source_url"]==manual}
 required_numbers={"440974","441033","439888","441025","224800","224615","441023","227332","224619","440905","440904"}
