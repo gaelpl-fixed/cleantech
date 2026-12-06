@@ -133,9 +133,12 @@ jobs:
 
       - name: Build APK
         run: |
+          set -euo pipefail
           cd "$RUNNER_TEMP/aml33"
           gradle --init-script "$RUNNER_TEMP/aml-jvm-target.init.gradle" -Pkotlin.jvm.target.validation.mode=warning --no-daemon clean testDebugUnitTest assembleDebug
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E "package: name=|versionCode='76'|versionName='3.45.0-alpha'"
+          BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk)
+          echo "$BADGING" | grep -F "versionCode='76' versionName='3.45.0-alpha'"
+          echo "$BADGING" | grep -F "package: name='pl.cleantech.app'"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
