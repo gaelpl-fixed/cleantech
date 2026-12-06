@@ -18,5 +18,7 @@ for m,p,s in zip(models,parts["models"],schem["models"]):
  for x in p.get("verified_oem_parts",[]):
   assert x.get("part_number") and x.get("source_url","").startswith("https://")
 assert len(models)>=198
+build=(root/"app/build.gradle.kts").read_text(encoding="utf-8")
+assert "versionCode = 76" in build and 'versionName = "3.45.0-alpha"' in build, "APK version metadata mismatch"
 ET.parse(root/"app/src/main/AndroidManifest.xml")
 print(f"ALFA 3.45 VALIDATION PASSED: {len(models)} catalog models; ordered one-to-one parts/schematic links; >=18 part families/model; >=10 parts and schematic queries/model; official model-document URLs linked; verified OEM provenance retained; XML integrity.")
