@@ -4,7 +4,7 @@ import json,re,sys
 root=Path(sys.argv[1]); app=Path(sys.argv[2])
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 src=main.read_text(encoding="utf-8")
-pattern=re.compile(r"@Composable\\s+private fun FloatingSoapBubbleOverlay\\(bubbleDiameter: androidx\\.compose\\.ui\\.unit\\.Dp\\) \\{.*?(?=\\n@Composable\\s+private fun BrandIntroScreen)",re.S)
+pattern=re.compile(r"@Composable\s+private fun FloatingSoapBubbleOverlay\(bubbleDiameter: androidx\.compose\.ui\.unit\.Dp\) \{.*?(?=\n@Composable\s+private fun BrandIntroScreen)",re.S)
 m=pattern.search(src)
 if not m: raise SystemExit("ALFA 3.54: frame-clock bubble overlay not found")
 overlay=m.group(0)
@@ -61,12 +61,12 @@ schem["models"]=[smap[i] for i in ids]
 parts["dataset_version"]="3.54"
 schem["dataset_version"]="3.54"
 for name,obj in [("machine_parts_index.json",parts),("machine_schematic_index.json",schem)]:
-    (assets/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
-    (root/"data"/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (assets/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (root/"data"/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 build=app/"app/build.gradle.kts"
 cfg=build.read_text(encoding="utf-8")
-cfg,n1=re.subn(r"versionCode\\s*=\\s*84","versionCode = 85",cfg,count=1)
-cfg,n2=re.subn(r'versionName\\s*=\\s*"3\\.53\\.0-alpha"','versionName = "3.54.0-alpha"',cfg,count=1)
+cfg,n1=re.subn(r"versionCode\s*=\s*84","versionCode = 85",cfg,count=1)
+cfg,n2=re.subn(r'versionName\s*=\s*"3\.53\.0-alpha"','versionName = "3.54.0-alpha"',cfg,count=1)
 if n1!=1 or n2!=1: raise SystemExit("ALFA 3.54: expected version 3.53 metadata not found")
 build.write_text(cfg,encoding="utf-8")
 print(f"ALFA 3.54 applied: 50% bubble fill alpha; retained 11 bubbles, 75% START diameter, rim/highlights/shadow/motion; {len(ids)} models received +4 unverified part-family search categories and +3 schematic search dimensions; model order and verified OEM rows preserved.")
