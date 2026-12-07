@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.62 – verified Kärcher B 40 Ep exploded drawing
+# Build AML CleanTech ALFA 3.62 – TASKI swingo 755 exploded parts and provenance validation
 
 on:
   workflow_dispatch:
