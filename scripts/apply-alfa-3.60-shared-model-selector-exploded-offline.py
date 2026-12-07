@@ -58,14 +58,9 @@ for obj in (num,exp,parts,sch): obj["dataset_version"]="2026-12-07-alpha-3.60"
 for path,obj in ((num_path,num),(exp_path,exp),(parts_path,parts),(sch_path,sch)): write(path,obj); write(assets/path.name,obj)
 
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"; s=main.read_text(encoding="utf-8")
-old='''            val bundledMachineCatalog = remember {
-                machines + loadNumaticMachinesFromAssets(this@MainActivity) + loadExpandedManufacturerMachinesFromAssets(this@MainActivity)
-            }
-            // Room is user-editable, but it must never suppress newer bundled OEM models.
-            // Keep persisted rows first, then append any model missing from the database.
-            val machineCatalog = (machineRows.map { it.toModel() } + bundledMachineCatalog)
-                .distinctBy { "\${it.brand.trim().lowercase()}|\${it.model.trim().lowercase()}" }
-            val partCatalog = (partRows.map { it.toModel() } + parts).distinctBy { it.brand.trim().lowercase() + "|" + it.number.trim() }'''
+start=s.find("            val bundledMachineCatalog = remember {")
+end=s.find("            AMLCleanTechApp(machineCatalog, partCatalog, dao)",start)
+if start<0 or end<0: raise SystemExit("ALFA 3.60: shared catalog block boundaries not found")
 new='''            val bundledMachineCatalog = remember {
                 val loaded = machines + loadNumaticMachinesFromAssets(this@MainActivity) + loadExpandedManufacturerMachinesFromAssets(this@MainActivity)
                 val standardNuc = loaded.firstOrNull { it.brand.equals("Numatic", true) && it.model.replace(" ", "").equals("NUC244NX", true) }
@@ -76,11 +71,11 @@ new='''            val bundledMachineCatalog = remember {
             }
             // Bundled manufacturer records are authoritative for model identity and prevent stale Room rows hiding models.
             val machineCatalog = (bundledMachineCatalog + machineRows.map { it.toModel() })
-                .distinctBy { "\${it.brand.trim().lowercase()}|\${it.model.trim().lowercase()}" }
+                .distinctBy { "${it.brand.trim().lowercase()}|${it.model.trim().lowercase()}" }
             val bundledIndexedOemParts = remember { loadOfflineVerifiedPartsFromAssets(this@MainActivity) }
             val partCatalog = (bundledIndexedOemParts + partRows.map { it.toModel() } + parts)
-                .distinctBy { it.brand.trim().lowercase() + "|" + it.number.trim() }'''
-if old not in s: raise SystemExit("ALFA 3.60: shared catalog block not found")
+                .distinctBy { it.brand.trim().lowercase() + "|" + it.number.trim() }
+
 s=s.replace(old,new,1)
 helper=r'''
 private fun loadOfflineVerifiedPartsFromAssets(context: android.content.Context): List<Part> = runCatching {
