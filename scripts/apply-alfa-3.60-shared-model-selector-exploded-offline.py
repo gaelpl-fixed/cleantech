@@ -76,7 +76,7 @@ new='''            val bundledMachineCatalog = remember {
             val partCatalog = (bundledIndexedOemParts + partRows.map { it.toModel() } + parts)
                 .distinctBy { it.brand.trim().lowercase() + "|" + it.number.trim() }
 
-s=s.replace(old,new,1)
+s=s[:start]+new+s[end:]
 helper=r'''
 private fun loadOfflineVerifiedPartsFromAssets(context: android.content.Context): List<Part> = runCatching {
     val root = org.json.JSONObject(context.assets.open("machine_parts_index.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
@@ -124,13 +124,8 @@ state_new='''    var recordTypeExpanded by remember { mutableStateOf(false) }
     val assemblies ='''
 if state not in s: raise SystemExit("ALFA 3.60: PartsPage state anchor missing")
 s=s.replace(state,state_new,1)
-old_filter='''        (assembly == "Wszystkie zespoły" || it.assembly.equals(assembly, true) || compatibilityRows.any { relation -> relation.partId == "\${it.brand.lowercase()}|\${it.number}" && relation.assembly.equals(assembly, true) })
-    }'''
-new_filter='''        (assembly == "Wszystkie zespoły" || it.assembly.equals(assembly, true) || compatibilityRows.any { relation -> relation.partId == "\${it.brand.lowercase()}|\${it.number}" && relation.assembly.equals(assembly, true) }) &&
-        (selectedMachineId.isBlank() || it.model.equals(selectedMachine?.model, true) ||
-            it.model.split(Regex("[/,]")).any { modelName -> modelName.trim().equals(selectedMachine?.model, true) } ||
-            compatibilityRows.any { relation -> relation.machineId == selectedMachineId && relation.partId == "\${it.brand.lowercase()}|\${it.number}" })
-    }'''
+old_filter='        (assembly == "Wszystkie zespoły" || it.assembly.equals(assembly, true) || compatibilityRows.any { relation -> relation.partId == "${it.brand.lowercase()}|${it.number}" && relation.assembly.equals(assembly, true) })\n    }'
+new_filter='        (assembly == "Wszystkie zespoły" || it.assembly.equals(assembly, true) || compatibilityRows.any { relation -> relation.partId == "${it.brand.lowercase()}|${it.number}" && relation.assembly.equals(assembly, true) }) &&\n        (selectedMachineId.isBlank() || it.model.equals(selectedMachine?.model, true) || it.model.split(Regex("[/,]")).any { modelName -> modelName.trim().equals(selectedMachine?.model, true) } || compatibilityRows.any { relation -> relation.machineId == selectedMachineId && relation.partId == "${it.brand.lowercase()}|${it.number}" })\n    }'
 if old_filter not in s: raise SystemExit("ALFA 3.60: PartsPage filter anchor missing")
 s=s.replace(old_filter,new_filter,1)
 search_anchor='''        item { OutlinedTextField(search, onSearch, Modifier.fillMaxWidth(), label = { Text("Nazwa lub numer katalogowy") }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true) }
