@@ -17,9 +17,11 @@ def slug(value):
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
 numatic_path = data / "numatic_models.json"
+expanded_path = data / "expanded_manufacturer_models.json"
 parts_path = data / "machine_parts_index.json"
 schematic_path = data / "machine_schematic_index.json"
 numatic = read_json(numatic_path)
+expanded = read_json(expanded_path)
 parts = read_json(parts_path)
 schematics = read_json(schematic_path)
 
@@ -163,7 +165,7 @@ for model in (standard, rc):
     row["official_document_urls"] = list(dict.fromkeys(row.get("official_document_urls", []) + [d["url"] for d in model.get("official_documents", []) if d.get("url","").startswith("https://")]))
 
 # Canonical catalog identity, part index and schematic index must remain in the same model order.
-all_models = models
+all_models = models + expanded["models"]
 ids = [slug(x["brand"] + "-" + x["model"]) for x in all_models]
 if len(ids) != len(set(ids)):
     raise SystemExit("ALFA 3.57: duplicate machine identities.")
