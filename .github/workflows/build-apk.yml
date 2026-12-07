@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.54 – 50% translucent frame-clock bubbles and expanded offline parts/schematics (validated patch revision)
+# Build AML CleanTech ALFA 3.54 – 50% translucent frame-clock bubbles and expanded offline parts/schematics (validated patch revision 2)
 
 on:
   workflow_dispatch:
