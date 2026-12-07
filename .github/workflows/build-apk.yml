@@ -86,15 +86,15 @@ jobs:
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/numatic_models.json" >/dev/null
           grep -n -E 'BrandIntroScreen|FloatingSoapBubble|balancedMachineCandidates|versionName|versionCode' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
-      - name: Package ALFA 3.53 source ZIP
+      - name: Package ALFA 3.54 source ZIP
         run: |
           cd "$RUNNER_TEMP"
           zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.54-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.53-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.53-source.zip
+          name: AML-CleanTech-by-GAEL-ALFA-3.54-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.54-source.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -161,7 +161,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.53-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.54-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
