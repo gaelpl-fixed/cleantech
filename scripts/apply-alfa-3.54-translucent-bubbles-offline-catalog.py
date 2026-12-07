@@ -7,6 +7,15 @@ src=main.read_text(encoding="utf-8")
 start=src.index("private fun FloatingSoapBubbleOverlay")
 end=src.index("private fun BrandIntroScreen", start)
 overlay=src[start:end]
+for old,new in [
+    ("Color.White,\\n                                Color(0xFFBDF7FF)","Color.White.copy(alpha = 0.5f),\\n                                Color(0xFFBDF7FF).copy(alpha = 0.5f)"),
+    ("Color(0xFF62DDF2)","Color(0xFF62DDF2).copy(alpha = 0.5f)"),
+    ("Color(0xFFB9A5FF)","Color(0xFFB9A5FF).copy(alpha = 0.5f)"),
+    ("Color(0xFFFFA9DD)","Color(0xFFFFA9DD).copy(alpha = 0.5f)"),
+]:
+    if old not in overlay: raise SystemExit("ALFA 3.54: missing bubble fill stop: "+old)
+    overlay=overlay.replace(old,new,1)
+src=src[:start]+overlay+src[end:]
 
 main.write_text(src,encoding="utf-8")
 
