@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.66 – balanced Nilfisk SC500 OEM parts catalogue
+# Build AML CleanTech ALFA 3.67 – balanced Nilfisk SC500 OEM parts catalogue
 
 on:
   workflow_dispatch:
@@ -285,6 +285,8 @@ jobs:
           python3 "$RUNNER_TEMP/validate-alfa-3.65-karcher-bd5050.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.66-nilfisk-sc500.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.66-nilfisk-sc500.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.67-fimap-genie-b.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.67-fimap-genie-b.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/machine_schematic_index.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/machine_parts_index.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/expanded_manufacturer_models.json" >/dev/null
@@ -294,11 +296,11 @@ jobs:
       - name: Package ALFA 3.66 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.66-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.67-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.66-source
+          name: AML-CleanTech-by-GAEL-ALFA-3.67-source
           path: AML-CleanTech-by-GAEL-ALFA-3.66-source.zip
           if-no-files-found: error
           retention-days: 14
@@ -360,13 +362,13 @@ jobs:
           cd "$RUNNER_TEMP/aml33"
           gradle --init-script "$RUNNER_TEMP/aml-jvm-target.init.gradle" -Pkotlin.jvm.target.validation.mode=warning --no-daemon clean testDebugUnitTest assembleDebug
           BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk)
-          echo "$BADGING" | grep -F "versionCode='97' versionName='3.66.0-alpha'"
+          echo "$BADGING" | grep -F "versionCode='98' versionName='3.67.0-alpha'"
           echo "$BADGING" | grep -F "package: name='pl.cleantech.app'"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.66-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.67-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
