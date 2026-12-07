@@ -114,7 +114,7 @@ private suspend fun downloadOfficialMachineDocument(url: String, target: File): 
 '''
     main = main[:end] + helper + main[end:]
 
-machine_anchor = '    val machine = machineCatalog.firstOrNull { it.brand.lowercase() + "|" + it.model.lowercase() == selectedMachineId }'
+machine_anchor = '    val machine = machineCatalog.firstOrNull { "' + chr(36) + '{it.brand.lowercase()}|' + chr(36) + '{it.model.lowercase()}" == selectedMachineId }'
 if "val officialMachineDocuments = remember(machine?.brand, machine?.model)" not in main:
     if machine_anchor not in main: raise SystemExit("ALFA 3.59: technical diagrams selected-machine anchor not found.")
     block = machine_anchor + '''
