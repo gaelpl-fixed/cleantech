@@ -153,9 +153,12 @@ if "val officialMachineDocuments = remember(machine?.brand, machine?.model)" not
         .any { sameDiagramMachineId(selectedMachineId, it) }'''
     main = main.replace(machine_anchor, block, 1)
 
-ui_anchor = '        if (listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {'
+card_anchor = 'Text("Numatic NUC 244NX – dokumentacja producenta"'
 if "Pobierz dostępne pliki PDF dla wybranego modelu" not in main:
-    if ui_anchor not in main: raise SystemExit("ALFA 3.59: Numatic-specific document card anchor not found.")
+    card_index = main.find(card_anchor)
+    if card_index < 0: raise SystemExit("ALFA 3.59: Numatic document card title not found.")
+    insert_at = main.rfind("        if (", 0, card_index)
+    if insert_at < 0: raise SystemExit("ALFA 3.59: could not locate document-card condition.")
     ui = '''
         if (machine != null && officialMachineDocuments.isNotEmpty() && !isNuc244Machine) {
             item {
@@ -213,7 +216,7 @@ if "Pobierz dostępne pliki PDF dla wybranego modelu" not in main:
             }
         }
 '''
-    main = main.replace(ui_anchor, ui + "\n" + ui_anchor, 1)
+    main = main[:insert_at] + ui + "\n" + main[insert_at:]
 
 main_path.write_text(main, encoding="utf-8")
 build_path = app / "app/build.gradle.kts"
