@@ -20,7 +20,7 @@ next(m for m in exp if m["brand"]=="Nilfisk" and m["model"]=="SC650")
 assert "https://www.nilfisk.com/media/vzgnwqp0/en-uk-sc650-parts-list-brochure.pdf" in next(x for x in sch if x["catalog_identity"]=="nilfisk-sc650")["official_document_urls"]
 assert not any("SC650" in u for u in next(x for x in sch if x["catalog_identity"]=="nilfisk-sc6500")["official_document_urls"])
 t=next(m for m in exp if m["brand"]=="Tennant" and m["model"]=="T350"); assert any(d["url"].endswith("/9016437.pdf") for d in t["official_documents"])
-assert any(d["url"].endswith("/9016437.pdf") for d in next(x for x in sch if x["catalog_identity"]=="tennant-t350")["official_document_urls"])
+assert any(u.endswith("/9016437.pdf") for u in next(x for x in sch if x["catalog_identity"]=="tennant-t350")["official_document_urls"])
 main=(app/"app/src/main/java/pl/cleantech/app/MainActivity.kt").read_text(encoding="utf-8"); build=(app/"app/build.gradle.kts").read_text(encoding="utf-8"); ET.parse(app/"app/src/main/AndroidManifest.xml")
 for token in ["val standardNuc = loaded.firstOrNull","val machineCatalog = (bundledMachineCatalog + machineRows.map","loadOfflineVerifiedPartsFromAssets","PartsPage(Modifier.padding(padding), partCatalog, compatibilityRows, machineCatalog","Model maszyny","selectedMachineId.isBlank()","officialMachineDocuments.isNotEmpty()","downloadableMachinePdfs","EXP-001060-NUC244NX-Exploded-Drawing.pdf"]: assert token in main, token
 assert "pds_b_95_rs.pdf" not in next(m for m in exp if m["brand"]=="Kärcher" and m["model"]=="B 40 RS").get("official_documents",[])
