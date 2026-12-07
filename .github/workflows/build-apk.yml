@@ -92,8 +92,8 @@ jobs:
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.59-per-model-pdf-offline.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.60-shared-model-selector-exploded-offline.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.60-shared-model-selector-exploded-offline.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
-          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.62-kaercher-b40-ep.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
-          python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.62-kaercher-b40-ep.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.61-kaercher-b40-ep.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.61-kaercher-b40-ep.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.62-taski-755-parts.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.62-taski-755-parts.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/machine_schematic_index.json" >/dev/null
