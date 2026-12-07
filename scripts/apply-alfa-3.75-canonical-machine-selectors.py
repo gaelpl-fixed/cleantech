@@ -149,7 +149,7 @@ source = source.replace(
     1
 )
 source = source.replace('machineCatalog.forEach { machine -> DropdownMenuItem', 'canonicalMachineCatalog(machineCatalog).forEach { machine -> DropdownMenuItem')
-source = source.replace('machineCatalog.forEach { item -> DropdownMenuItem', 'canonicalMachineCatalog(machineCatalog).forEach { item ->')
+source = source.replace('machineCatalog.forEach { item -> DropdownMenuItem(', 'canonicalMachineCatalog(machineCatalog).forEach { item -> DropdownMenuItem(')
 source = source.replace('val filtered = machineCatalog.filter {', 'val filtered = canonicalMachineCatalog(machineCatalog).filter {', 1)
 
 if "canonicalMachineCatalog(bundledMachineCatalog + machineRows.map { it.toModel() })" not in source:
