@@ -47,7 +47,9 @@ for m in all_models:
  urls=[]
  for field in ("official_documents","documents"): urls.extend(d.get("url","") for d in m.get(field,[]) if d.get("url","").startswith("https://"))
  if m.get("brand","").lower()=="numatic" and m.get("model","").upper()=="NUC 244NX": urls.extend(d["url"] for d in nuc["official_documents"])
- sr["official_document_urls"]=list(dict.fromkeys([u for u in sr.get("official_document_urls",[]) if u.startswith("https://")]+urls))
+ existing_urls=[u for u in sr.get("official_document_urls",[]) if u.startswith("https://")]
+ if m.get("brand","").lower()=="numatic" and m.get("model","").upper()=="NUC 244NX": existing_urls=[u for u in existing_urls if "c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX" not in u]
+ sr["official_document_urls"]=list(dict.fromkeys(existing_urls+urls))
  sr["schematic_search_terms"]=list(dict.fromkeys(sr.get("schematic_search_terms",[])+m.get("schematic_search_terms",[])))
  sr["parts_search_terms"]=list(dict.fromkeys(sr.get("parts_search_terms",[])+m.get("parts_search_terms",[])))
 part_rows.sort(key=lambda x: ids.index(x["machine_id"]) if x["machine_id"] in ids else 999999)
@@ -73,7 +75,7 @@ new_lines=[
 '            }',
 '            // Bundled manufacturer records are authoritative for model identity and prevent stale Room rows hiding models.',
 '            val machineCatalog = (bundledMachineCatalog + machineRows.map { it.toModel() })',
-'                .distinctBy { "\${it.brand.trim().lowercase()}|\${it.model.trim().lowercase()}" }',
+'                .distinctBy { "${it.brand.trim().lowercase()}|${it.model.trim().lowercase()}" }',
 '            val bundledIndexedOemParts = remember { loadOfflineVerifiedPartsFromAssets(this@MainActivity) }',
 '            val partCatalog = (bundledIndexedOemParts + partRows.map { it.toModel() } + parts)',
 '                .distinctBy { it.brand.trim().lowercase() + "|" + it.number.trim() }'
