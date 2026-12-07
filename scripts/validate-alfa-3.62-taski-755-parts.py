@@ -11,7 +11,7 @@ assert [x["catalog_identity"] for x in sch]==ids
 identity="taski-swingo-755"; pdf="https://taskicentrum.cz/uploads/s/l/f/t/lftexk67kdkl/file/tdJY859T.pdf"
 m=next(x for x in exp if x["catalog_identity"]==identity)
 doc=next(x for x in m["official_documents"] if x["url"]==pdf)
-assert doc["document_type"]=="third_party_exploded_parts_pdf" and "third-party" in doc["assembly"].lower()
+assert doc["document_type"]=="third_party_exploded_parts_pdf" and "zewnętrznym archiwum" in doc["assembly"].lower()
 p=next(x for x in parts if x["machine_id"]==identity)
 found={x["part_number"]:x for x in p["verified_oem_parts"]}
 assert {"4122899","4128714","4128315"}.issubset(found)
