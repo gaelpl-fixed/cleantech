@@ -116,8 +116,8 @@ private suspend fun downloadOfficialMachineDocument(url: String, target: File): 
 
 machine_anchor = '    val machine = machineCatalog.firstOrNull { "' + chr(36) + '{it.brand.lowercase()}|' + chr(36) + '{it.model.lowercase()}" == selectedMachineId }'
 if "val downloadableMachinePdfs = officialMachineDocuments.filter" not in main:
-    docs_decl = '    val officialMachineDocuments = remember(selectedMachineId, machineCatalog) { machine?.let { officialDocumentsForMachine(context, it) } ?: emptyList() }'
-    docs_index = main.find(docs_decl)
+    docs_marker = "officialMachineDocuments = remember(selectedMachineId"
+    docs_index = main.find(docs_marker)
     if docs_index < 0: raise SystemExit("ALFA 3.59: ALFA 3.37 indexed OEM documents declaration not found.")
     docs_end = main.find("\n", docs_index)
     if docs_end < 0: raise SystemExit("ALFA 3.59: end of OEM document declaration not found.")
