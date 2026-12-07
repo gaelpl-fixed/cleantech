@@ -40,7 +40,7 @@ if [x["catalog_identity"] for x in sch["models"]]!=all_ids: raise SystemExit("AL
 for obj in (exp,parts,sch): obj["dataset_version"]="2026-12-07-alpha-3.62"
 for p,o in ((exp_path,exp),(parts_path,parts),(sch_path,sch)): write(p,o); write(assets/p.name,o)
 bp=app/"app/build.gradle.kts"; b=bp.read_text(encoding="utf-8")
-b,n1=re.subn(r"versionCode\\s*=\\s*\\d+","versionCode = 93",b,count=1)
+b,n1=re.subn(r"versionCode\s*=\s*\d+","versionCode = 93",b,count=1)
 b,n2=re.subn(r'versionName\\s*=\\s*"[^"]+"','versionName = "3.62.0-alpha"',b,count=1)
 if n1!=1 or n2!=1: raise SystemExit("ALFA 3.62: version metadata not found")
 bp.write_text(b,encoding="utf-8")
