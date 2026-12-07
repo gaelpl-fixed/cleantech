@@ -5,41 +5,39 @@ app=Path(sys.argv[1])
 main_path=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 main=main_path.read_text(encoding="utf-8")
 
-# Remove the old Numatic-only shortcut by locating its unique label and enclosing item.
-shortcut_label='Text("Pokaż dokumentację Numatic NUC 244NX")'
+# Remove any legacy Numatic-only shortcut if present in this baseline.
+shortcut_label='Pokaż dokumentację Numatic NUC 244NX'
 label_at=main.find(shortcut_label)
-if label_at<0:
-    raise SystemExit("ALFA 3.74: expected NUC shortcut label not found.")
-item_start=main.rfind("        item {",0,label_at)
-if item_start<0: raise SystemExit("ALFA 3.74: cannot locate NUC shortcut item.")
-brace=main.find("{",item_start)
-depth=0; item_end=None
-for i in range(brace,len(main)):
-    if main[i]=="{": depth+=1
-    elif main[i]=="}":
-        depth-=1
-        if depth==0:
-            item_end=i+1
-            break
-if item_end is None: raise SystemExit("ALFA 3.74: cannot close NUC shortcut item.")
-main=main[:item_start]+main[item_end:]
- 
-start_token='        if (listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {'
-start=main.find(start_token)
-if start<0:
-    raise SystemExit("ALFA 3.74: legacy NUC-only document panel not found.")
-brace=main.find("{",start)
-depth=0; end=None
-for i in range(brace,len(main)):
-    if main[i]=="{": depth+=1
-    elif main[i]=="}":
-        depth-=1
-        if depth==0:
-            end=i+1
-            break
-if end is None: raise SystemExit("ALFA 3.74: cannot find end of NUC-only panel.")
-main=main[:start]+main[end:]
+if label_at>=0:
+    item_start=main.rfind("        item {",0,label_at)
+    if item_start<0: raise SystemExit("ALFA 3.74: cannot locate enclosing NUC shortcut item.")
+    brace=main.find("{",item_start); depth=0; item_end=None
+    for i in range(brace,len(main)):
+        if main[i]=="{": depth+=1
+        elif main[i]=="}":
+            depth-=1
+            if depth==0: item_end=i+1; break
+    if item_end is None: raise SystemExit("ALFA 3.74: cannot close NUC shortcut item.")
+    main=main[:item_start]+main[item_end:]
 
+# Remove the legacy NUC-specific downloader card; its documents are in the same
+# model-indexed OEM list used by all manufacturers.
+nuc_heading='Numatic NUC 244NX – dokumentacja producenta'
+heading_at=main.find(nuc_heading)
+if heading_at>=0:
+    start=main.rfind('        if (listOf(',0,heading_at)
+    if start<0:
+        start=main.rfind('        if (',0,heading_at)
+    if start<0: raise SystemExit("ALFA 3.74: cannot locate enclosing NUC-only document panel.")
+    brace=main.find("{",start); depth=0; block_end=None
+    for i in range(brace,len(main)):
+        if main[i]=="{": depth+=1
+        elif main[i]=="}":
+            depth-=1
+            if depth==0: block_end=i+1; break
+    if block_end is None: raise SystemExit("ALFA 3.74: cannot close NUC-only document panel.")
+    main=main[:start]+main[block_end:]
+ 
 helper='''private fun isCachedTechnicalPdfValid(path: String): Boolean = runCatching {
     val file = File(path)
     if (!file.isFile || file.length() < 6 || !path.lowercase().endsWith(".pdf")) return@runCatching false
