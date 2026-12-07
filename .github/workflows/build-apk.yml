@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.62 – TASKI swingo 755 exploded parts and provenance validation
+# Build AML CleanTech ALFA 3.62 – TASKI swingo 755 exploded parts and corrected provenance validation
 
 on:
   workflow_dispatch:
