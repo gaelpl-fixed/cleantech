@@ -12,7 +12,7 @@ assert [x["catalog_identity"] for x in schem]==ids
 main=(app/"app/src/main/java/pl/cleantech/app/MainActivity.kt").read_text(encoding="utf-8")
 build=(app/"app/build.gradle.kts").read_text(encoding="utf-8")
 ET.parse(app/"app/src/main/AndroidManifest.xml")
-for token in ["downloadOfficialMachineDocument","officialMachineDocuments","downloadableMachinePdfs","Pobierz dostępne pliki PDF dla wybranego modelu","40 * 1024 * 1024","%PDF-","technical_diagrams"]:
+for token in ["downloadOfficialMachineDocument","officialMachineDocuments","downloadableMachinePdfs","Pobierz dostępne pliki PDF dla wybranego modelu","Dokument przekracza limit 40 MB.","%PDF-","technical_diagrams"]:
     assert token in main, token
 assert "versionCode = 90" in build and 'versionName = "3.59.0-alpha"' in build
 k=next(m for m in exp if m["brand"]=="Kärcher" and m["model"]=="B 40 RS")
