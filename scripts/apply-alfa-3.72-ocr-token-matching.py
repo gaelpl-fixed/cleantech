@@ -37,8 +37,8 @@ source = source.replace(old_query, new_query, 1)
 
 build = app / "app/build.gradle.kts"
 config = build.read_text(encoding="utf-8")
-config, c = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 103", config, count=1)
-config, n = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.72.0-alpha"', config, count=1)
+config, c = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 103", config, count=1)
+config, n = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.72.0-alpha"', config, count=1)
 if c != 1 or n != 1:
     raise SystemExit(f"ALFA 3.72: version metadata update failed code={c} name={n}")
 main.write_text(source, encoding="utf-8")
