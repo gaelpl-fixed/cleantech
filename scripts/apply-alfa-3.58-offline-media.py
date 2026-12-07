@@ -200,7 +200,7 @@ if "seedBundledReferenceImages" not in main:
                 context.assets.open("reference_images_manifest.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
             )
             val images = manifest.optJSONArray("images") ?: org.json.JSONArray()
-            val existingSources = savedImages.map { it.sourceNotes }.toSet()
+            val existingSources = savedImages.map { it.note }.toSet()
             val directory = File(context.filesDir, "machine-reference-bundled").apply { mkdirs() }
             for (index in 0 until images.length()) {
                 val item = images.optJSONObject(index) ?: continue
@@ -218,7 +218,7 @@ if "seedBundledReferenceImages" not in main:
                 val bitmap = BitmapFactory.decodeFile(target.absolutePath) ?: error("Nie można odczytać zasobu $fileName")
                 val hash = try { computeVisualHash(bitmap) } finally { /* recycled below after feature extraction */ }
                 val features = try { computeVisualFeatureTokens(bitmap) } finally { bitmap.recycle() }
-                val notes = "$sourceTag • Wikimedia Commons • \${item.optString("license")} • autor: \${item.optString("author")} • \${item.optString("source_url")}"
+                val notes = sourceTag + " • Wikimedia Commons • " + item.optString("license") + " • autor: " + item.optString("author") + " • " + item.optString("source_url")
                 dao.insertMachineImageReference(
                     MachineImageReferenceEntity(
                         UUID.randomUUID().toString(), machineId, target.absolutePath, "REFERENCE",
