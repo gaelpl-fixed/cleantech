@@ -4,16 +4,10 @@ import json,re,sys
 root=Path(sys.argv[1]); app=Path(sys.argv[2])
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 src=main.read_text(encoding="utf-8")
-pattern=re.compile(r"@Composable\s+private fun FloatingSoapBubbleOverlay\(bubbleDiameter: androidx\.compose\.ui\.unit\.Dp\) \{.*?(?=\n@Composable\s+private fun BrandIntroScreen)",re.S)
-m=pattern.search(src)
-if not m: raise SystemExit("ALFA 3.54: frame-clock bubble overlay not found")
-overlay=m.group(0)
-colors=["0xFFBDF7FF","0xFF62DDF2","0xFFB9A5FF","0xFFFFA9DD"]
-for color in colors:
-    old=f"Color({color})"
-    if old not in overlay: raise SystemExit(f"ALFA 3.54: missing fill color {color}")
-    overlay=overlay.replace(old,f"Color({color}).copy(alpha = 0.5f)")
-src=src[:m.start()]+overlay+src[m.end():]
+start=src.index("private fun FloatingSoapBubbleOverlay")
+end=src.index("private fun BrandIntroScreen", start)
+overlay=src[start:end]
+
 main.write_text(src,encoding="utf-8")
 
 assets=app/"app/src/main/assets"
