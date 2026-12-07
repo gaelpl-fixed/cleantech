@@ -75,7 +75,7 @@ new='''            val bundledMachineCatalog = remember {
             val bundledIndexedOemParts = remember { loadOfflineVerifiedPartsFromAssets(this@MainActivity) }
             val partCatalog = (bundledIndexedOemParts + partRows.map { it.toModel() } + parts)
                 .distinctBy { it.brand.trim().lowercase() + "|" + it.number.trim() }
-            """
+            '''
 
 s=s[:start]+new+s[end:]
 helper=r'''
