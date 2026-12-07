@@ -81,6 +81,7 @@ records=[
 ("E212600000","Przewód akumulatora, zestaw 3 szt.","Tav. 0.9 – napęd i wentylator","EH only"),
 ("E212700000","Przewód akumulatora","Tav. 0.9 – napęd i wentylator","EH only"),
 ("6157030888","Taca akumulatorów","Tav. 0.9 – napęd i wentylator","EH only"),
+("E013100000","Akumulator, 4 sztuki w zespole","Tav. 0.9 – napęd i wentylator","EH only"),
 ("2080030917","Kompletny most tylny, wariant Mod. EH","Tav. 0.11 – most tylny","EH only"),
 ("B460400315","Łańcuch przekładni, wariant Mod. EH","Tav. 0.11 – most tylny","EH only"),
 ("4070030156","Kompletny zestaw koła tylnego superelastycznego","Tav. 0.12 – koła tylne i hamulce","ogólny; wariant opony"),
