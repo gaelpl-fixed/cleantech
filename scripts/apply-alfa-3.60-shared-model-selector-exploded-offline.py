@@ -121,10 +121,19 @@ state='    var recordTypeExpanded by remember { mutableStateOf(false) }\n    val
 state_new='    var recordTypeExpanded by remember { mutableStateOf(false) }\n    var selectedMachineId by remember { mutableStateOf("") }\n    var machineExpanded by remember { mutableStateOf(false) }\n    val selectedMachine = machineCatalog.firstOrNull { it.brand.trim().lowercase() + "|" + it.model.trim().lowercase() == selectedMachineId }\n    val machineOptions = machineCatalog.sortedWith(compareBy<Machine> { it.brand.lowercase() }.thenBy { it.model.lowercase() })\n    val assemblies ='
 if state not in s: raise SystemExit("ALFA 3.60: PartsPage state anchor missing")
 s=s.replace(state,state_new,1)
-old_filter='        (assembly == "Wszystkie zespoły" || it.assembly.equals(assembly, true) || compatibilityRows.any { relation -> relation.partId == "\${it.brand.lowercase()}|\${it.number}" && relation.assembly.equals(assembly, true) })\n    }'
-new_filter='        (assembly == "Wszystkie zespoły" || it.assembly.equals(assembly, true) || compatibilityRows.any { relation -> relation.partId == "\${it.brand.lowercase()}|\${it.number}" && relation.assembly.equals(assembly, true) }) &&\n        (selectedMachineId.isBlank() || it.model.equals(selectedMachine?.model, true) || it.model.split(Regex("[/,]")).any { modelName -> modelName.trim().equals(selectedMachine?.model, true) } || compatibilityRows.any { relation -> relation.machineId == selectedMachineId && relation.partId == "\${it.brand.lowercase()}|\${it.number}" })\n    }'
-if old_filter not in s: raise SystemExit("ALFA 3.60: PartsPage filter anchor missing")
-s=s.replace(old_filter,new_filter,1)
+parts_page_start=s.find("private fun PartsPage(")
+filter_start=s.find("    val filtered = partCatalog.filter {",parts_page_start)
+lazy_start=s.find("\n    LazyColumn",filter_start)
+if parts_page_start<0 or filter_start<0 or lazy_start<0: raise SystemExit("ALFA 3.60: PartsPage filter boundaries not found")
+filter_block=s[filter_start:lazy_start]
+close_index=filter_block.rfind("\n    }")
+if close_index<0: raise SystemExit("ALFA 3.60: PartsPage filter close not found")
+machine_predicate='''        && (selectedMachineId.isBlank() || it.model.equals(selectedMachine?.model, true) ||
+            it.model.split(Regex("[/,]")).any { modelName -> modelName.trim().equals(selectedMachine?.model, true) } ||
+            compatibilityRows.any { relation -> relation.machineId == selectedMachineId && relation.partId == it.brand.lowercase() + "|" + it.number })'''
+filter_block=filter_block[:close_index]+"\n"+machine_predicate+filter_block[close_index:]
+s=s[:filter_start]+filter_block+s[lazy_start:]
+
 search_anchor='        item { OutlinedTextField(search, onSearch, Modifier.fillMaxWidth(), label = { Text("Nazwa lub numer katalogowy") }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true) }\n        item {'
 machine_ui_lines=[
 '        item { OutlinedTextField(search, onSearch, Modifier.fillMaxWidth(), label = { Text("Nazwa lub numer katalogowy") }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true) }',
