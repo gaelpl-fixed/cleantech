@@ -86,7 +86,7 @@ main_path.write_text(main,encoding="utf-8")
 
 build_path=app/"app/build.gradle.kts"
 build=build_path.read_text(encoding="utf-8")
-build=re.sub(r"versionCode\\s*=\\s*\\d+","versionCode = 105",build,count=1)
+build=re.sub(r"versionCode\s*=\s*\d+","versionCode = 105",build,count=1)
 build=re.sub(r'versionName\\s*=\\s*"[^"]+"','versionName = "3.74.0-alpha"',build,count=1)
 if "versionCode = 105" not in build or 'versionName = "3.74.0-alpha"' not in build:
     raise SystemExit("ALFA 3.74: could not set version metadata.")
