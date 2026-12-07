@@ -33,8 +33,8 @@ main.write_text(src,encoding="utf-8")
 
 build=app/"app/build.gradle.kts"
 cfg=build.read_text(encoding="utf-8")
-cfg,n1=re.subn(r"versionCode\\s*=\\s*85","versionCode = 86",cfg,count=1)
-cfg,n2=re.subn(r'versionName\\s*=\\s*"3\\.54\\.0-alpha"','versionName = "3.55.0-alpha"',cfg,count=1)
+cfg,n1=re.subn(r"versionCode\s*=\s*85","versionCode = 86",cfg,count=1)
+cfg,n2=re.subn(r'versionName\s*=\s*"3\.54\.0-alpha"','versionName = "3.55.0-alpha"',cfg,count=1)
 if n1!=1 or n2!=1:
     raise SystemExit("ALFA 3.55: expected 3.54 version metadata not found")
 build.write_text(cfg,encoding="utf-8")
