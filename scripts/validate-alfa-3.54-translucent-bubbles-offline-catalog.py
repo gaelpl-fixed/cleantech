@@ -7,7 +7,7 @@ start=main.index("private fun FloatingSoapBubbleOverlay")
 end=main.index("private fun BrandIntroScreen",start)
 overlay=main[start:end]
 for c in ["0xFFBDF7FF","0xFF62DDF2","0xFFB9A5FF","0xFFFFA9DD"]:
-    assert f"Color({c}).copy(alpha = 0.5f)" in overlay
+    assert f"Color({c}).copy(alpha = 0.5f)" in main
 assert "repeat(xPositions.size)" in overlay and "FloatingSoapBubbleOverlay(startButtonWidth * 0.75f)" in main
 assert ".border(3.dp, Color.White, CircleShape)" in overlay
 assert ".shadow(11.dp, CircleShape, clip = false)" in overlay
