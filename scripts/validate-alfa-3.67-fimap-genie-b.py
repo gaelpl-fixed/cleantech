@@ -25,4 +25,4 @@ assert "versionCode = 98" in b and 'versionName = "3.67.0-alpha"' in b
 ET.parse(app/"app/src/main/AndroidManifest.xml")
 for n in ["expanded_manufacturer_models.json","machine_parts_index.json","machine_schematic_index.json"]:
  assert read(repo/"data"/n)==read(assets/n), "data/assets mismatch "+n
-print(f"ALFA 3.67 VALIDATION PASSED: 202 unique models; FIMAP Genie B has {len(pn)} catalogue-listed part numbers; correct parts manual association, recognition queries, ordered indices, synchronized assets and version 98.")
+print(f"ALFA 3.67 DATA AND LINK VALIDATION PASSED: 202 unique models; FIMAP Genie B has {len(pn)} catalogue-listed part numbers; correct parts manual association, recognition queries, ordered indices, synchronized assets and version 98.")
