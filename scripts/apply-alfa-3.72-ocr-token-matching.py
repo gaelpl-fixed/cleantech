@@ -3,9 +3,11 @@ import re, sys
 app = Path(sys.argv[2])
 main = app / "app/src/main/java/pl/cleantech/app/MainActivity.kt"
 source = main.read_text(encoding="utf-8")
-source, count = re.subn(r"(?m)^\s*if\s*\(compactOcrModelCode\(text\)\.contains\(expected\)\)\s*return true\s*$",
-    "    // Whole-payload substring matching disabled; contiguous OCR tokens only.", source, count=1)
-if count != 1: raise SystemExit(f"ALFA 3.72: OCR matcher anchor count={count}")
+pattern = r"(?m)^.*compactOcrModelCode\(text\).*contains\(expected\).*$"
+source, count = re.subn(pattern, "    // Disabled whole-OCR substring match; use token-bounded matching below.", source, count=1)
+if count != 1:
+    near = [x for x in source.splitlines() if "contains(expected)" in x or "compactOcrModelCode(text)" in x]
+    raise SystemExit(f"ALFA 3.72: OCR matcher pattern count={count}; candidates={near[:8]}")
 rank = ".thenByDescending{compactOcrModelCode(it.third).length})"
 if source.count(rank) != 1: raise SystemExit("ALFA 3.72: ranking anchor missing")
 source = source.replace(rank, """.thenByDescending{compactOcrModelCode(it.third).length}
@@ -22,4 +24,4 @@ config, v = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.72.0-alpha"'
 if c != 1 or v != 1: raise SystemExit(f"ALFA 3.72: version metadata update failed code={c} name={v}")
 main.write_text(source, encoding="utf-8")
 build.write_text(config, encoding="utf-8")
-print("ALFA 3.72 applied: OCR token matching and balanced neutral image search.")
+print("ALFA 3.72 applied.")
