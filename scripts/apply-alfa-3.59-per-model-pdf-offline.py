@@ -115,43 +115,19 @@ private suspend fun downloadOfficialMachineDocument(url: String, target: File): 
     main = main[:end] + helper + main[end:]
 
 machine_anchor = '    val machine = machineCatalog.firstOrNull { "' + chr(36) + '{it.brand.lowercase()}|' + chr(36) + '{it.model.lowercase()}" == selectedMachineId }'
-if "val officialMachineDocuments = remember(machine?.brand, machine?.model)" not in main:
-    if machine_anchor not in main: raise SystemExit("ALFA 3.59: technical diagrams selected-machine anchor not found.")
-    block = machine_anchor + '''
-    val officialMachineDocuments = remember(machine?.brand, machine?.model) {
-        if (machine == null) emptyList() else {
-            listOf("numatic_models.json", "expanded_manufacturer_models.json").flatMap { assetName ->
-                runCatching {
-                    val root = org.json.JSONObject(context.assets.open(assetName).bufferedReader(Charsets.UTF_8).use { it.readText() })
-                    val rows = root.optJSONArray("models") ?: org.json.JSONArray()
-                    buildList {
-                        for (index in 0 until rows.length()) {
-                            val row = rows.optJSONObject(index) ?: continue
-                            if (!row.optString("brand").equals(machine.brand, true) ||
-                                !row.optString("model").equals(machine.model, true)) continue
-                            for (field in listOf("official_documents", "documents")) {
-                                val docs = row.optJSONArray(field) ?: continue
-                                for (docIndex in 0 until docs.length()) {
-                                    val doc = docs.optJSONObject(docIndex) ?: continue
-                                    val url = doc.optString("url")
-                                    if (url.startsWith("https://")) add(OfficialNumaticDiagram(
-                                        doc.optString("title", "Dokument producenta"),
-                                        doc.optString("assembly", "Dokumentacja techniczna"), url
-                                    ))
-                                }
-                            }
-                        }
-                    }
-                }.getOrDefault(emptyList())
-            }.distinctBy { it.url }
-        }
-    }
+if "val downloadableMachinePdfs = officialMachineDocuments.filter" not in main:
+    docs_decl = '    val officialMachineDocuments = remember(selectedMachineId, machineCatalog) { machine?.let { officialDocumentsForMachine(context, it) } ?: emptyList() }'
+    docs_index = main.find(docs_decl)
+    if docs_index < 0: raise SystemExit("ALFA 3.59: ALFA 3.37 indexed OEM documents declaration not found.")
+    docs_end = main.find("\n", docs_index)
+    if docs_end < 0: raise SystemExit("ALFA 3.59: end of OEM document declaration not found.")
+    extra = '''
     val downloadableMachinePdfs = officialMachineDocuments.filter {
         it.url.substringBefore("?").substringBefore("#").endsWith(".pdf", true)
     }
     val isNuc244Machine = listOf("numatic|nuc 244nx", "numatic|nuc 244nx-r", "numatic|244nx-rc")
         .any { sameDiagramMachineId(selectedMachineId, it) }'''
-    main = main.replace(machine_anchor, block, 1)
+    main = main[:docs_end] + extra + main[docs_end:]
 
 ui_anchor = '        item { OutlinedTextField(source, { source = it }, label = { Text("Źródło / dokument / strona (opcjonalnie)") }, modifier = Modifier.fillMaxWidth(), singleLine = true) }'
 if "Pobierz dostępne pliki PDF dla wybranego modelu" not in main:
@@ -193,7 +169,7 @@ if "Pobierz dostępne pliki PDF dla wybranego modelu" not in main:
                                                 downloadOfficialMachineDocument(resource.url, target)
                                                 dao.saveTechnicalDiagram(TechnicalDiagramEntity(
                                                     UUID.randomUUID().toString(), selectedMachineId, resource.title,
-                                                    resource.assembly, target.absolutePath, resource.url
+                                                    resource.title, target.absolutePath, resource.url
                                                 ))
                                                 downloaded++
                                             } catch (_: Exception) {
