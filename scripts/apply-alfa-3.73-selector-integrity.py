@@ -33,7 +33,7 @@ nuc_parts=next(p for p in parts if p["machine_id"]==nuc_id)
 nuc_schematic=next(s for s in schematics if s["catalog_identity"]==nuc_id)
 assert len(nuc_parts.get("verified_oem_parts",[]))>=18
 required="https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf"
-assert required in nuc.get("official_documents",[]) and required in nuc_schematic.get("official_document_urls",[])
+assert required in {d.get("url") for d in nuc.get("official_documents",[])} and required in nuc_schematic.get("official_document_urls",[])
 assert all(u.startswith("https://") for s in schematics for u in s.get("official_document_urls",[]))
 # No variant leakage: standard NUC aliases must not include RC; RC must be a separate catalog record.
 rc=next(m for m in num if m.get("brand")=="Numatic" and m.get("model")=="244NX-RC")
