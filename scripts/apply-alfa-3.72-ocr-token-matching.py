@@ -3,16 +3,15 @@ import re, sys
 app = Path(sys.argv[2])
 main = app / "app/src/main/java/pl/cleantech/app/MainActivity.kt"
 source = main.read_text(encoding="utf-8")
-pattern = r"(?m)^.*compactOcrModelCode\(text\).*contains\(expected\).*$"
-source, count = re.subn(pattern, "    // Disabled whole-OCR substring match; use token-bounded matching below.", source, count=1)
+pattern = re.compile(r"(?m)^\s*if\s*\(\s*compactOcrModelCode\(text\)\.contains\(expected\)\s*\)\s*return true\s*$")
+source, count = pattern.subn("    // Whole-payload substring matching disabled; contiguous OCR tokens only.", source, count=1)
 if count != 1:
-    near = [x for x in source.splitlines() if "contains(expected)" in x or "compactOcrModelCode(text)" in x]
-    raise SystemExit(f"ALFA 3.72: OCR matcher pattern count={count}; candidates={near[:8]}")
-rank = ".thenByDescending{compactOcrModelCode(it.third).length})"
-if source.count(rank) != 1: raise SystemExit("ALFA 3.72: ranking anchor missing")
-source = source.replace(rank, """.thenByDescending{compactOcrModelCode(it.third).length}
+    raise SystemExit(f"ALFA 3.72: OCR matcher anchor count={count}")
+rank = re.compile(r"\.thenByDescending\s*\{\s*compactOcrModelCode\(it\.third\)\.length\s*\}\s*\)")
+source, rc = rank.subn(""".thenByDescending { compactOcrModelCode(it.third).length }
         .thenBy { it.first.brand.lowercase() }
-        .thenBy { it.first.model.lowercase() })""", 1)
+        .thenBy { it.first.model.lowercase() })""", source, count=1)
+if rc != 1: raise SystemExit(f"ALFA 3.72: ranking anchor count={rc}")
 q = re.compile(r'(?m)^\s*val firstCandidate = ocrMatches\.firstOrNull\(\)\n\s*if \(firstCandidate != null\).*?\n\s*else "commercial floor scrubber cleaning machine"$')
 source, qc = q.subn('''                                    if (visualGroups.isNotEmpty()) "\${visualGroups.first()} commercial floor cleaning machine"
                                     else "commercial floor scrubber cleaning machine"''', source, count=1)
@@ -24,4 +23,4 @@ config, v = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.72.0-alpha"'
 if c != 1 or v != 1: raise SystemExit(f"ALFA 3.72: version metadata update failed code={c} name={v}")
 main.write_text(source, encoding="utf-8")
 build.write_text(config, encoding="utf-8")
-print("ALFA 3.72 applied.")
+print("ALFA 3.72 applied: token-bounded OCR matching, deterministic ordering, neutral image query.")
