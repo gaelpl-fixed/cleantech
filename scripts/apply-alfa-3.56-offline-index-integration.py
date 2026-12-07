@@ -133,7 +133,7 @@ tree_ui = '''            item {
 if source.count(advanced_anchor) != 1: raise SystemExit("ALFA 3.56: identification tree insertion point not found")
 source = source.replace(advanced_anchor, tree_ui + advanced_anchor, 1)
 
-terms_anchor = '    val machine = machineCatalog.firstOrNull { "\${it.brand.lowercase()}|\${it.model.lowercase()}" == selectedMachineId }'
+terms_anchor = '    val machine = machineCatalog.firstOrNull { "' + chr(36) + '{it.brand.lowercase()}|' + chr(36) + '{it.model.lowercase()}" == selectedMachineId }'
 if source.count(terms_anchor) != 1: raise SystemExit("ALFA 3.56: technical-diagram selected machine anchor not found")
 source = source.replace(terms_anchor, terms_anchor + '\n    val indexedSchematicSearchTerms = remember(selectedMachineId) { machine?.let { loadOfflineSchematicSearchTerms(context, it.brand, it.model) } ?: emptyList() }', 1)
 schematic_anchor = '        item { Text("Zapisane schematy", style = MaterialTheme.typography.titleLarge) }'
