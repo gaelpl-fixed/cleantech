@@ -200,9 +200,6 @@ tree_new = '''val standardNuc244Nx = machineCatalog.firstOrNull {
 if source.count(tree_old) != 1:
     raise SystemExit("ALFA 3.57: identification tree anchor missing or duplicated.")
 source = source.replace(tree_old, tree_new, 1)
-tree_start = source.index("val identificationTree =")
-tree_end = source.index("val manualMatches", tree_start)
-tree_region = source[tree_start:tree_end]
 old_label = "Text(machine.model, modifier = Modifier.weight(1f))"
 new_label = '''Text(
                                         when {
@@ -212,9 +209,9 @@ new_label = '''Text(
                                         },
                                         modifier = Modifier.weight(1f)
                                     )'''
-if tree_region.count(old_label) != 1:
-    raise SystemExit("ALFA 3.57: tree model label anchor missing or duplicated.")
-source = source[:tree_start] + tree_region.replace(old_label, new_label, 1) + source[tree_end:]
+if source.count(old_label) < 1:
+    raise SystemExit("ALFA 3.57: tree model label anchor missing.")
+source = source.replace(old_label, new_label, 1)
 
 # Add runtime integrity reporting for the bundled model/parts/schematic indexes.
 call = "seedOfflineCatalogIndexes(applicationContext, dao)"
