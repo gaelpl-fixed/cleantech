@@ -97,9 +97,11 @@ anchor = 'dao.insertCompatibilityWithoutOverwrite(numaticNuc244NxOemCompatibilit
 if source.count(anchor) != 1: raise SystemExit("ALFA 3.56: startup compatibility seed anchor not found")
 source = source.replace(anchor, anchor + '\n            seedOfflineCatalogIndexes(applicationContext, dao)', 1)
 old_parts = 'val partCatalog = if (partRows.isEmpty()) parts else partRows.map { it.toModel() }'
-new_parts = 'val partCatalog = (partRows.map { it.toModel() } + parts).distinctBy { it.brand.trim().lowercase() + "|" + it.number.trim() }'
-if source.count(old_parts) != 1: raise SystemExit("ALFA 3.56: partCatalog selection anchor not found")
-source = source.replace(old_parts, new_parts, 1)
+if source.count(old_parts) == 1:
+    new_parts = 'val partCatalog = (partRows.map { it.toModel() } + parts).distinctBy { it.brand.trim().lowercase() + "|" + it.number.trim() }'
+    source = source.replace(old_parts, new_parts, 1)
+elif 'val partCatalog = (partRows.map { it.toModel() } + parts).distinctBy {' not in source:
+    raise SystemExit("ALFA 3.56: unknown partCatalog merge implementation")
 
 state_anchor = 'var catalogSearch by remember { mutableStateOf("") }'
 if source.count(state_anchor) != 1: raise SystemExit("ALFA 3.56: scanner catalog search state not found")
