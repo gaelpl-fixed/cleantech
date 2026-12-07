@@ -57,56 +57,58 @@ if [x["catalog_identity"] for x in sch_rows]!=ids: raise SystemExit("ALFA 3.60: 
 for obj in (num,exp,parts,sch): obj["dataset_version"]="2026-12-07-alpha-3.60"
 for path,obj in ((num_path,num),(exp_path,exp),(parts_path,parts),(sch_path,sch)): write(path,obj); write(assets/path.name,obj)
 
+
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"; s=main.read_text(encoding="utf-8")
 start=s.find("            val bundledMachineCatalog = remember {")
 end=s.find("            AMLCleanTechApp(machineCatalog, partCatalog, dao)",start)
 if start<0 or end<0: raise SystemExit("ALFA 3.60: shared catalog block boundaries not found")
-new='''            val bundledMachineCatalog = remember {
-                val loaded = machines + loadNumaticMachinesFromAssets(this@MainActivity) + loadExpandedManufacturerMachinesFromAssets(this@MainActivity)
-                val standardNuc = loaded.firstOrNull { it.brand.equals("Numatic", true) && it.model.replace(" ", "").equals("NUC244NX", true) }
-                    ?: Machine("Numatic", "NUC 244NX", "Walk-Behind", "Standardowa kompaktowa szorowarka pionowa – osobny model, nie RC",
-                        "Standard / non-RC", listOf("Model: NUC 244NX", "Akumulator: NX300 Li-Ion", "Szerokość robocza: 440 mm"),
-                        "Model standardowy; części i schematy przypisane do NUC 244NX, nie do wersji RC", "Szorowarki")
-                (loaded + standardNuc).distinctBy { it.brand.trim().lowercase() + "|" + it.model.trim().lowercase() }
-            }
-            // Bundled manufacturer records are authoritative for model identity and prevent stale Room rows hiding models.
-            val machineCatalog = (bundledMachineCatalog + machineRows.map { it.toModel() })
-                .distinctBy { "${it.brand.trim().lowercase()}|${it.model.trim().lowercase()}" }
-            val bundledIndexedOemParts = remember { loadOfflineVerifiedPartsFromAssets(this@MainActivity) }
-            val partCatalog = (bundledIndexedOemParts + partRows.map { it.toModel() } + parts)
-                .distinctBy { it.brand.trim().lowercase() + "|" + it.number.trim() }
-            '''
-
+new_lines=[
+'            val bundledMachineCatalog = remember {',
+'                val loaded = machines + loadNumaticMachinesFromAssets(this@MainActivity) + loadExpandedManufacturerMachinesFromAssets(this@MainActivity)',
+'                val standardNuc = loaded.firstOrNull { it.brand.equals("Numatic", true) && it.model.replace(" ", "").equals("NUC244NX", true) }',
+'                    ?: Machine("Numatic", "NUC 244NX", "Walk-Behind", "Standardowa kompaktowa szorowarka pionowa – osobny model, nie RC",',
+'                        "Standard / non-RC", listOf("Model: NUC 244NX", "Akumulator: NX300 Li-Ion", "Szerokość robocza: 440 mm"),',
+'                        "Model standardowy; części i schematy przypisane do NUC 244NX, nie do wersji RC", "Szorowarki")',
+'                (loaded + standardNuc).distinctBy { it.brand.trim().lowercase() + "|" + it.model.trim().lowercase() }',
+'            }',
+'            // Bundled manufacturer records are authoritative for model identity and prevent stale Room rows hiding models.',
+'            val machineCatalog = (bundledMachineCatalog + machineRows.map { it.toModel() })',
+'                .distinctBy { "\${it.brand.trim().lowercase()}|\${it.model.trim().lowercase()}" }',
+'            val bundledIndexedOemParts = remember { loadOfflineVerifiedPartsFromAssets(this@MainActivity) }',
+'            val partCatalog = (bundledIndexedOemParts + partRows.map { it.toModel() } + parts)',
+'                .distinctBy { it.brand.trim().lowercase() + "|" + it.number.trim() }'
+]
+new="\n".join(new_lines)+"\n"
 s=s[:start]+new+s[end:]
-helper=r'''
-private fun loadOfflineVerifiedPartsFromAssets(context: android.content.Context): List<Part> = runCatching {
-    val root = org.json.JSONObject(context.assets.open("machine_parts_index.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
-    val rows = root.optJSONArray("models") ?: org.json.JSONArray()
-    buildList {
-        for (i in 0 until rows.length()) {
-            val row = rows.optJSONObject(i) ?: continue
-            val brand = row.optString("brand").trim(); val model = row.optString("model").trim()
-            if (brand.isBlank() || model.isBlank()) continue
-            val oem = row.optJSONArray("verified_oem_parts") ?: continue
-            for (j in 0 until oem.length()) {
-                val item = oem.optJSONObject(j) ?: continue
-                val number = item.optString("part_number").trim(); val name = item.optString("name").trim()
-                val source = item.optString("source_url").trim()
-                if (number.isBlank() || name.isBlank() || !source.startsWith("https://")) continue
-                val variant = item.optString("variant").trim()
-                add(Part(brand, model, number, name, "Pozycja OEM w indeksie offline — potwierdź wariant i numer seryjny",
-                    "Część OEM", "Źródło producenta: $source. $variant", variant.ifBlank { "Zespół według rysunku OEM" },
-                    "OEM — katalog producenta", variant, "", "", source))
-            }
-        }
-    }.distinctBy { it.brand.lowercase() + "|" + it.number }
-}.getOrDefault(emptyList())
-
-'''
+helper_lines=[
+'private fun loadOfflineVerifiedPartsFromAssets(context: android.content.Context): List<Part> = runCatching {',
+'    val root = org.json.JSONObject(context.assets.open("machine_parts_index.json").bufferedReader(Charsets.UTF_8).use { it.readText() })',
+'    val rows = root.optJSONArray("models") ?: org.json.JSONArray()',
+'    buildList {',
+'        for (i in 0 until rows.length()) {',
+'            val row = rows.optJSONObject(i) ?: continue',
+'            val brand = row.optString("brand").trim(); val model = row.optString("model").trim()',
+'            if (brand.isBlank() || model.isBlank()) continue',
+'            val oem = row.optJSONArray("verified_oem_parts") ?: continue',
+'            for (j in 0 until oem.length()) {',
+'                val item = oem.optJSONObject(j) ?: continue',
+'                val number = item.optString("part_number").trim(); val name = item.optString("name").trim()',
+'                val source = item.optString("source_url").trim()',
+'                if (number.isBlank() || name.isBlank() || !source.startsWith("https://")) continue',
+'                val variant = item.optString("variant").trim()',
+'                add(Part(brand, model, number, name, "Pozycja OEM w indeksie offline — potwierdź wariant i numer seryjny",',
+'                    "Część OEM", "Źródło producenta: $source. $variant", variant.ifBlank { "Zespół według rysunku OEM" },',
+'                    "OEM — katalog producenta", variant, "", "", source))',
+'            }',
+'        }',
+'    }.distinctBy { it.brand.lowercase() + "|" + it.number }',
+'}.getOrDefault(emptyList())',
+''
+]
 anchor='class MainActivity : ComponentActivity() {'
 if "private fun loadOfflineVerifiedPartsFromAssets" not in s:
  if anchor not in s: raise SystemExit("ALFA 3.60: helper anchor missing")
- s=s.replace(anchor,helper+anchor,1)
+ s=s.replace(anchor,"\n".join(helper_lines)+"\n"+anchor,1)
 old_call='PartsPage(Modifier.padding(padding), partCatalog, compatibilityRows, search, { search = it }, { selectedPart = it })'
 new_call='PartsPage(Modifier.padding(padding), partCatalog, compatibilityRows, machineCatalog, search, { search = it }, { selectedPart = it })'
 if old_call not in s: raise SystemExit("ALFA 3.60: PartsPage call missing")
@@ -115,50 +117,40 @@ old_sig='private fun PartsPage(modifier: Modifier, partCatalog: List<Part>, comp
 new_sig='private fun PartsPage(modifier: Modifier, partCatalog: List<Part>, compatibilityRows: List<CompatibilityEntity>, machineCatalog: List<Machine>, search: String, onSearch: (String) -> Unit, onSelect: (Part) -> Unit) {'
 if old_sig not in s: raise SystemExit("ALFA 3.60: PartsPage signature missing")
 s=s.replace(old_sig,new_sig,1)
-state='''    var recordTypeExpanded by remember { mutableStateOf(false) }
-    val assemblies ='''
-state_new='''    var recordTypeExpanded by remember { mutableStateOf(false) }
-    var selectedMachineId by remember { mutableStateOf("") }
-    var machineExpanded by remember { mutableStateOf(false) }
-    val selectedMachine = machineCatalog.firstOrNull { it.brand.trim().lowercase() + "|" + it.model.trim().lowercase() == selectedMachineId }
-    val machineOptions = machineCatalog.sortedWith(compareBy<Machine> { it.brand.lowercase() }.thenBy { it.model.lowercase() })
-    val assemblies ='''
+state='    var recordTypeExpanded by remember { mutableStateOf(false) }\n    val assemblies ='
+state_new='    var recordTypeExpanded by remember { mutableStateOf(false) }\n    var selectedMachineId by remember { mutableStateOf("") }\n    var machineExpanded by remember { mutableStateOf(false) }\n    val selectedMachine = machineCatalog.firstOrNull { it.brand.trim().lowercase() + "|" + it.model.trim().lowercase() == selectedMachineId }\n    val machineOptions = machineCatalog.sortedWith(compareBy<Machine> { it.brand.lowercase() }.thenBy { it.model.lowercase() })\n    val assemblies ='
 if state not in s: raise SystemExit("ALFA 3.60: PartsPage state anchor missing")
 s=s.replace(state,state_new,1)
-old_filter='        (assembly == "Wszystkie zespoły" || it.assembly.equals(assembly, true) || compatibilityRows.any { relation -> relation.partId == "${it.brand.lowercase()}|${it.number}" && relation.assembly.equals(assembly, true) })\n    }'
-new_filter='        (assembly == "Wszystkie zespoły" || it.assembly.equals(assembly, true) || compatibilityRows.any { relation -> relation.partId == "${it.brand.lowercase()}|${it.number}" && relation.assembly.equals(assembly, true) }) &&\n        (selectedMachineId.isBlank() || it.model.equals(selectedMachine?.model, true) || it.model.split(Regex("[/,]")).any { modelName -> modelName.trim().equals(selectedMachine?.model, true) } || compatibilityRows.any { relation -> relation.machineId == selectedMachineId && relation.partId == "${it.brand.lowercase()}|${it.number}" })\n    }'
+old_filter='        (assembly == "Wszystkie zespoły" || it.assembly.equals(assembly, true) || compatibilityRows.any { relation -> relation.partId == "\${it.brand.lowercase()}|\${it.number}" && relation.assembly.equals(assembly, true) })\n    }'
+new_filter='        (assembly == "Wszystkie zespoły" || it.assembly.equals(assembly, true) || compatibilityRows.any { relation -> relation.partId == "\${it.brand.lowercase()}|\${it.number}" && relation.assembly.equals(assembly, true) }) &&\n        (selectedMachineId.isBlank() || it.model.equals(selectedMachine?.model, true) || it.model.split(Regex("[/,]")).any { modelName -> modelName.trim().equals(selectedMachine?.model, true) } || compatibilityRows.any { relation -> relation.machineId == selectedMachineId && relation.partId == "\${it.brand.lowercase()}|\${it.number}" })\n    }'
 if old_filter not in s: raise SystemExit("ALFA 3.60: PartsPage filter anchor missing")
 s=s.replace(old_filter,new_filter,1)
-search_anchor='''        item { OutlinedTextField(search, onSearch, Modifier.fillMaxWidth(), label = { Text("Nazwa lub numer katalogowy") }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true) }
-        item {'''
-machine_ui='''        item { OutlinedTextField(search, onSearch, Modifier.fillMaxWidth(), label = { Text("Nazwa lub numer katalogowy") }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true) }
-        item {
-            ExposedDropdownMenuBox(expanded = machineExpanded, onExpandedChange = { machineExpanded = it }) {
-                OutlinedTextField(value = selectedMachine?.let { it.brand + " " + it.model } ?: "Wszystkie modele",
-                    onValueChange = {}, readOnly = true, label = { Text("Model maszyny") },
-                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(machineExpanded) }, modifier = Modifier.fillMaxWidth().menuAnchor())
-                ExposedDropdownMenu(expanded = machineExpanded, onDismissRequest = { machineExpanded = false }) {
-                    DropdownMenuItem(text = { Text("Wszystkie modele") }, onClick = { selectedMachineId = ""; machineExpanded = false })
-                    machineOptions.forEach { model -> DropdownMenuItem(text = { Text(model.brand + " " + model.model) }, onClick = {
-                        selectedMachineId = model.brand.trim().lowercase() + "|" + model.model.trim().lowercase(); machineExpanded = false
-                    }) }
-                }
-            }
-        }
-        item {'''
+search_anchor='        item { OutlinedTextField(search, onSearch, Modifier.fillMaxWidth(), label = { Text("Nazwa lub numer katalogowy") }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true) }\n        item {'
+machine_ui_lines=[
+'        item { OutlinedTextField(search, onSearch, Modifier.fillMaxWidth(), label = { Text("Nazwa lub numer katalogowy") }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true) }',
+'        item {',
+'            ExposedDropdownMenuBox(expanded = machineExpanded, onExpandedChange = { machineExpanded = it }) {',
+'                OutlinedTextField(value = selectedMachine?.let { it.brand + " " + it.model } ?: "Wszystkie modele",',
+'                    onValueChange = {}, readOnly = true, label = { Text("Model maszyny") },',
+'                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(machineExpanded) }, modifier = Modifier.fillMaxWidth().menuAnchor())',
+'                ExposedDropdownMenu(expanded = machineExpanded, onDismissRequest = { machineExpanded = false }) {',
+'                    DropdownMenuItem(text = { Text("Wszystkie modele") }, onClick = { selectedMachineId = ""; machineExpanded = false })',
+'                    machineOptions.forEach { model -> DropdownMenuItem(text = { Text(model.brand + " " + model.model) }, onClick = {',
+'                        selectedMachineId = model.brand.trim().lowercase() + "|" + model.model.trim().lowercase(); machineExpanded = false',
+'                    }) }',
+'                }',
+'            }',
+'        }',
+'        item {'
+]
 if search_anchor not in s: raise SystemExit("ALFA 3.60: PartsPage UI anchor missing")
-s=s.replace(search_anchor,machine_ui,1)
+s=s.replace(search_anchor,"\n".join(machine_ui_lines),1)
 old_nav='onClick = { page = item; search = ""; selectedPart = null; selectedMachine = null },'
 new_nav='onClick = { page = item; search = ""; selectedPart = null; selectedMachine = null; if (item == "Maszyny") { type = "Wszystkie"; brand = "Wszyscy producenci"; productGroup = "Wszystkie grupy" } },'
 if old_nav not in s: raise SystemExit("ALFA 3.60: nav anchor missing")
 s=s.replace(old_nav,new_nav,1)
-old_diags='''    OfficialNumaticDiagram("NUC 244NX / 244NX-R / 244NX-RC – rysunek rozstrzelony OEM Rev A15 (63 pozycje)", "Zespoły, warianty i numery części", "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf"),
-    OfficialNumaticDiagram("NUC 244NX – oficjalny rysunek rozstrzelony EXP-001060", "Kompletny schemat części", "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf"),
-    OfficialNumaticDiagram("NUC 244NX – szczegółowy diagram części, lipiec 2024", "Uchwyt, sekcja środkowa i podstawa", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Jul-2024.pdf"),
-    OfficialNumaticDiagram("NUC 244NX – rysunek ogólny, luty 2024", "Zespół ogólny i lista części", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Feb-2024.pdf")'''
-new_diags='''    OfficialNumaticDiagram("NUC 244NX – oficjalny rysunek rozstrzelony EXP-001060", "Kompletny schemat części wersji standardowej", "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf"),
-    OfficialNumaticDiagram("NUC 244NX – szczegółowy diagram części, sierpień 2024", "DRW-35252, DRW-31385 i powiązane zespoły", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"),
-    OfficialNumaticDiagram("NUC 244NX – rysunek rozstrzelony, luty 2024", "Wcześniejsza rewizja do porównania", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Feb-2024.pdf")'''
+old_diags='    OfficialNumaticDiagram("NUC 244NX / 244NX-R / 244NX-RC – rysunek rozstrzelony OEM Rev A15 (63 pozycje)", "Zespoły, warianty i numery części", "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf"),\n    OfficialNumaticDiagram("NUC 244NX – oficjalny rysunek rozstrzelony EXP-001060", "Kompletny schemat części", "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf"),\n    OfficialNumaticDiagram("NUC 244NX – szczegółowy diagram części, lipiec 2024", "Uchwyt, sekcja środkowa i podstawa", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Jul-2024.pdf"),\n    OfficialNumaticDiagram("NUC 244NX – rysunek ogólny, luty 2024", "Zespół ogólny i lista części", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Feb-2024.pdf")'
+new_diags='    OfficialNumaticDiagram("NUC 244NX – oficjalny rysunek rozstrzelony EXP-001060", "Kompletny schemat części wersji standardowej", "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf"),\n    OfficialNumaticDiagram("NUC 244NX – szczegółowy diagram części, sierpień 2024", "DRW-35252, DRW-31385 i powiązane zespoły", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"),\n    OfficialNumaticDiagram("NUC 244NX – rysunek rozstrzelony, luty 2024", "Wcześniejsza rewizja do porównania", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Feb-2024.pdf")'
 if old_diags not in s: raise SystemExit("ALFA 3.60: Numatic drawing list not found")
 s=s.replace(old_diags,new_diags,1)
 old_cond='if (listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {'
