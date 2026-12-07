@@ -3,7 +3,7 @@ import re, sys
 app = Path(sys.argv[2])
 main = app / "app/src/main/java/pl/cleantech/app/MainActivity.kt"
 source = main.read_text(encoding="utf-8")
-pattern = re.compile(r"(?m)^\s*if\s*\(\s*compactOcrModelCode\(text\)\.contains\(expected\)\s*\)\s*return true\s*$")
+pattern = re.compile(r"(?m)^.*compactOcrModelCode\(text\)\.contains\(expected\).*return true.*$")
 source, count = pattern.subn("    // Whole-payload substring matching disabled; contiguous OCR tokens only.", source, count=1)
 if count != 1:
     raise SystemExit(f"ALFA 3.72: OCR matcher anchor count={count}")
