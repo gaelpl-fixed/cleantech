@@ -1,5 +1,5 @@
 name: Build AML CleanTech APK
-# Build AML CleanTech ALFA 3.59 – per-model offline PDF downloads and CC0 references
+# Build AML CleanTech ALFA 3.60 – shared machine selector and offline exploded drawings
 
 on:
   workflow_dispatch:
@@ -90,21 +90,23 @@ jobs:
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.58-offline-media.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.59-per-model-pdf-offline.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.59-per-model-pdf-offline.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/apply-alfa-3.60-shared-model-selector-exploded-offline.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
+          python3 "$GITHUB_WORKSPACE/scripts/validate-alfa-3.60-shared-model-selector-exploded-offline.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/aml33"
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/machine_schematic_index.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/machine_parts_index.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/expanded_manufacturer_models.json" >/dev/null
           python3 -m json.tool "$RUNNER_TEMP/aml33/app/src/main/assets/numatic_models.json" >/dev/null
           grep -n -E 'BrandIntroScreen|FloatingSoapBubble|balancedMachineCandidates|versionName|versionCode' "$RUNNER_TEMP/aml33/app/src/main/java/pl/cleantech/app/MainActivity.kt" "$RUNNER_TEMP/aml33/app/build.gradle.kts"
 
-      - name: Package ALFA 3.59 source ZIP
+      - name: Package ALFA 3.60 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.59-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.60-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.59-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.59-source.zip
+          name: AML-CleanTech-by-GAEL-ALFA-3.60-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.60-source.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -165,13 +167,13 @@ jobs:
           cd "$RUNNER_TEMP/aml33"
           gradle --init-script "$RUNNER_TEMP/aml-jvm-target.init.gradle" -Pkotlin.jvm.target.validation.mode=warning --no-daemon clean testDebugUnitTest assembleDebug
           BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk)
-          echo "$BADGING" | grep -F "versionCode='90' versionName='3.59.0-alpha'"
+          echo "$BADGING" | grep -F "versionCode='91' versionName='3.60.0-alpha'"
           echo "$BADGING" | grep -F "package: name='pl.cleantech.app'"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.59-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.60-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
