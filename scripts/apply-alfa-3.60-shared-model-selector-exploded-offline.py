@@ -158,14 +158,10 @@ old_nav='onClick = { page = item; search = ""; selectedPart = null; selectedMach
 new_nav='onClick = { page = item; search = ""; selectedPart = null; selectedMachine = null; if (item == "Maszyny") { type = "Wszystkie"; brand = "Wszyscy producenci"; productGroup = "Wszystkie grupy" } },'
 if old_nav not in s: raise SystemExit("ALFA 3.60: nav anchor missing")
 s=s.replace(old_nav,new_nav,1)
-old_diags='    OfficialNumaticDiagram("NUC 244NX / 244NX-R / 244NX-RC – rysunek rozstrzelony OEM Rev A15 (63 pozycje)", "Zespoły, warianty i numery części", "https://c3.thirdlight.com/file/24/BGSGrfzBG.G2G67BGbr7BG44gfi/NUC244NX%20Master%20%20kit%20exploded.pdf"),\n    OfficialNumaticDiagram("NUC 244NX – oficjalny rysunek rozstrzelony EXP-001060", "Kompletny schemat części", "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf"),\n    OfficialNumaticDiagram("NUC 244NX – szczegółowy diagram części, lipiec 2024", "Uchwyt, sekcja środkowa i podstawa", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Jul-2024.pdf"),\n    OfficialNumaticDiagram("NUC 244NX – rysunek ogólny, luty 2024", "Zespół ogólny i lista części", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Feb-2024.pdf")'
-new_diags='    OfficialNumaticDiagram("NUC 244NX – oficjalny rysunek rozstrzelony EXP-001060", "Kompletny schemat części wersji standardowej", "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf"),\n    OfficialNumaticDiagram("NUC 244NX – szczegółowy diagram części, sierpień 2024", "DRW-35252, DRW-31385 i powiązane zespoły", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"),\n    OfficialNumaticDiagram("NUC 244NX – rysunek rozstrzelony, luty 2024", "Wcześniejsza rewizja do porównania", "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Feb-2024.pdf")'
-if old_diags not in s: raise SystemExit("ALFA 3.60: Numatic drawing list not found")
-s=s.replace(old_diags,new_diags,1)
-old_cond='if (listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {'
-new_cond='if (sameDiagramMachineId(selectedMachineId, "numatic|nuc 244nx")) {'
-if old_cond not in s: raise SystemExit("ALFA 3.60: Numatic shared diagram condition not found")
-s=s.replace(old_cond,new_cond,1)
+generic_condition='if (machine != null && officialMachineDocuments.isNotEmpty() && !isNuc244Machine) {'
+if generic_condition not in s: raise SystemExit("ALFA 3.60: generic OEM document card exclusion not found")
+s=s.replace(generic_condition,'if (machine != null && officialMachineDocuments.isNotEmpty()) {',1)
+
 bp=app/"app/build.gradle.kts"; b=bp.read_text(encoding="utf-8")
 b,n1=re.subn(r"versionCode\s*=\s*\d+","versionCode = 91",b,count=1); b,n2=re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "3.60.0-alpha"',b,count=1)
 if n1!=1 or n2!=1: raise SystemExit("ALFA 3.60: version metadata missing")
