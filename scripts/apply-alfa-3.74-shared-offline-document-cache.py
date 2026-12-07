@@ -5,19 +5,25 @@ app=Path(sys.argv[1])
 main_path=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 main=main_path.read_text(encoding="utf-8")
 
-# A generic, selected-model document panel already exists for every catalogue entry.
-# Remove the old Numatic-only shortcut and its duplicate downloader; NUC PDFs stay in
-# the per-model machine_schematic_index and use the same offline flow as all brands.
-shortcut='''        item {
-            OutlinedButton(onClick = { selectedMachineId = "numatic|nuc 244nx"; selectedDiagramId = "" },
-                modifier = Modifier.fillMaxWidth()
-            ) { Text("Pokaż dokumentację Numatic NUC 244NX") }
-        }
-'''
-if shortcut not in main:
-    raise SystemExit("ALFA 3.74: expected NUC shortcut not found; source layout changed.")
-main=main.replace(shortcut,"",1)
-
+# Remove the old Numatic-only shortcut by locating its unique label and enclosing item.
+shortcut_label='Text("Pokaż dokumentację Numatic NUC 244NX")'
+label_at=main.find(shortcut_label)
+if label_at<0:
+    raise SystemExit("ALFA 3.74: expected NUC shortcut label not found.")
+item_start=main.rfind("        item {",0,label_at)
+if item_start<0: raise SystemExit("ALFA 3.74: cannot locate NUC shortcut item.")
+brace=main.find("{",item_start)
+depth=0; item_end=None
+for i in range(brace,len(main)):
+    if main[i]=="{": depth+=1
+    elif main[i]=="}":
+        depth-=1
+        if depth==0:
+            item_end=i+1
+            break
+if item_end is None: raise SystemExit("ALFA 3.74: cannot close NUC shortcut item.")
+main=main[:item_start]+main[item_end:]
+ 
 start_token='        if (listOf("numatic|nuc 244nx","numatic|nuc 244nx-r","numatic|244nx-rc").any { sameDiagramMachineId(selectedMachineId,it) }) {'
 start=main.find(start_token)
 if start<0:
