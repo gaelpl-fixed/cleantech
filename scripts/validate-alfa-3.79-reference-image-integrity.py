@@ -19,10 +19,10 @@ for item in images:
     data = path.read_bytes()
     assert len(data) == item["bytes"] and len(data) >= 50000, item["file"]
     assert hashlib.sha256(data).hexdigest() == item["sha256"], item["file"]
-    assert data.startswith(b"\\xff\\xd8") and data.endswith(b"\\xff\\xd9"), item["file"]
+    assert data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"), item["file"]
     for field in ("brand", "model", "view", "license", "license_url", "author", "source_url"):
         assert str(item.get(field, "")).strip(), (item["file"], field)
 build = (app / "app/build.gradle.kts").read_text(encoding="utf-8")
-assert re.search(r"versionCode\\s*=\\s*110", build)
+assert re.search(r"versionCode\s*=\s*110", build)
 assert 'versionName = "3.79.0-alpha"' in build
 print(f"ALFA 3.79 VALIDATION PASSED: {len(images)} bundled JPEGs; machine IDs exist; filenames unique; SHA-256, byte sizes, JPEG markers and attribution/license provenance valid; version 110.")
