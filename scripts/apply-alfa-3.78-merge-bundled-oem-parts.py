@@ -80,8 +80,8 @@ for item in skipped[:10]:
 build_path = root / "app/build.gradle.kts"
 build = build_path.read_text(encoding="utf-8")
 import re
-build, c = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 109", build, count=1)
-build, n = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.78.0-alpha"', build, count=1)
+build, c = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 109", build, count=1)
+build, n = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.78.0-alpha"', build, count=1)
 if c != 1 or n != 1:
     raise SystemExit(f"Version metadata update failed: code={c}, name={n}")
 build_path.write_text(build, encoding="utf-8")
