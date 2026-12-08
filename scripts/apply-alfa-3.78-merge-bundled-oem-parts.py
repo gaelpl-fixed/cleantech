@@ -35,6 +35,7 @@ def merge_part(row, item, source_default, label):
         "assembly": str(item.get("assembly") or "Zespół do ustalenia").strip(),
         "variant": str(item.get("variant") or item.get("note") or "Sprawdź wariant i numer seryjny").strip(),
         "source_url": source,
+        "fitment_models": list(item.get("machine_models") or [row.get("model", "")]),
         "verification_status": str(item.get("verification_status") or "Pozycja wykazana w dokumencie OEM; potwierdź wariant i numer seryjny").strip(),
         "note": str(item.get("note") or "").strip()
     })
