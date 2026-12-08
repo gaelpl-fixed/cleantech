@@ -43,8 +43,8 @@ manifest["dataset_version"] = "2026-12-08-alpha-3.79"
 manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 build_file = app / "app/build.gradle.kts"
 build = build_file.read_text(encoding="utf-8")
-build, n_code = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 110", build, count=1)
-build, n_name = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.79.0-alpha"', build, count=1)
+build, n_code = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 110", build, count=1)
+build, n_name = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.79.0-alpha"', build, count=1)
 if n_code != 1 or n_name != 1:
     raise SystemExit("ALFA 3.79: version metadata not found")
 build_file.write_text(build, encoding="utf-8")
