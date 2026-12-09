@@ -10,8 +10,6 @@ models = json.loads((assets / "expanded_manufacturer_models.json").read_text(enc
 parts = json.loads((assets / "machine_parts_index.json").read_text(encoding="utf-8"))["models"]
 schematics = json.loads((assets / "machine_schematic_index.json").read_text(encoding="utf-8"))["models"]
 
-# Each bundled photograph must point to one exact catalogue identity and matching
-# parts/schematic rows. A coincidental ID in only one auxiliary index is insufficient.
 catalog = {}
 for row in models:
     identity = row.get("catalog_identity")
@@ -46,8 +44,8 @@ manifest["dataset_version"] = "2026-12-09-alpha-3.80"
 manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 build_file = app / "app/build.gradle.kts"
 build = build_file.read_text(encoding="utf-8")
-build, n_code = re.subn(r"versionCode\\s*=\\s*\\d+", "versionCode = 111", build, count=1)
-build, n_name = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.80.0-alpha"', build, count=1)
+build, n_code = re.subn(r"versionCode\s*=\s*\d+", "versionCode = 111", build, count=1)
+build, n_name = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.80.0-alpha"', build, count=1)
 if n_code != 1 or n_name != 1:
     raise SystemExit("ALFA 3.80: version metadata not found")
 build_file.write_text(build, encoding="utf-8")
