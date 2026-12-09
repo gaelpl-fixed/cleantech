@@ -49,9 +49,12 @@ assert len(p[rc_id].get("verified_oem_parts", [])) >= 40
 for item in p[rc_id]["verified_oem_parts"]:
     fitment = item.get("fitment_models")
     assert fitment and "244NX-RC" in fitment, f"RC OEM part lacks exact fitment: {item.get('part_number')}"
-assert any("NUC244NX" in u for u in s[standard_id].get("official_document_urls", []))
-assert not any("NUC244NX" in u and "RC" not in u for u in s[rc_id].get("official_document_urls", [])), "standard NUC drawing leaked into RC"
-assert any("244nx-rc" in u.lower() for u in s[rc_id].get("official_document_urls", [])), "RC technical document missing"
+standard_urls = [u.casefold() for u in s[standard_id].get("official_document_urls", [])]
+rc_urls = [u.casefold() for u in s[rc_id].get("official_document_urls", [])]
+assert any("/nuc244nx/" in u for u in standard_urls), "standard NUC technical document missing"
+assert not any("/nuc244nx-rc/" in u for u in standard_urls), "RC technical document leaked into standard NUC"
+assert any("/nuc244nx-rc/" in u for u in rc_urls), "RC technical document missing"
+assert not any(u.endswith("/nuc244nx/") for u in rc_urls), "standard NUC technical document leaked into RC"
 main = (app / "app/src/main/java/pl/cleantech/app/MainActivity.kt").read_text(encoding="utf-8")
 assert "canonicalMachineCatalog(bundledMachineCatalog + machineRows.map { it.toModel() })" in main
 assert "val machineOptions = canonicalMachineCatalog(machineCatalog)" in main
