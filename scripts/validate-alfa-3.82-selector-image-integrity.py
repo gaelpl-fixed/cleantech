@@ -26,8 +26,8 @@ def one(rows, predicate, label):
     assert len(found) == 1, f"{label}: expected exactly one, found {len(found)}"
     return found[0]
 
-standard = one(numatic, lambda x: x["brand"].casefold() == "numatic" and re.sub(r"\\s+", "", x["model"]).casefold() == "nuc244nx", "standard NUC 244NX")
-rc = one(numatic, lambda x: x["brand"].casefold() == "numatic" and re.sub(r"[\\s-]+", "", x["model"]).casefold() in ("244nxrc", "nuc244nxrc"), "NUC 244NX-RC")
+standard = one(numatic, lambda x: x["brand"].casefold() == "numatic" and re.sub(r"\s+", "", x["model"]).casefold() == "nuc244nx", "standard NUC 244NX")
+rc = one(numatic, lambda x: x["brand"].casefold() == "numatic" and re.sub(r"[\s-]+", "", x["model"]).casefold() in ("244nxrc", "nuc244nxrc"), "NUC 244NX-RC")
 assert standard["model"] == "NUC 244NX" and rc["model"] == "244NX-RC"
 standard_id = slug(standard["brand"] + " " + standard["model"])
 rc_id = slug(rc["brand"] + " " + rc["model"])
