@@ -26,7 +26,7 @@ manual = "https://www.tennantco.com/content/dam/tennant/tennantco/products/machi
 assert any(x["url"] == manual and x["document_type"] == "official_oem_parts_manual_and_exploded_drawings" for x in model["official_documents"])
 part = next(x for x in parts if x["machine_id"] == "tennant-t5")
 numbers = {x["part_number"]: x for x in part["verified_oem_parts"]}
-expected = {"9002562","1073334","130487","100038","1220203","1220204","1220205","9002566","1024868","1028723","1023809"}
+expected = {"9002562","1073334","130487","100038","1011093","30406","08712","9002565","1024112","1220203","1220204","1220205","9002566","1024868","1028723","1023809"}
 assert set(numbers) == expected
 assert all(x["fitment_models"] == ["T5"] for x in numbers.values())
 assert all(x["fitment_status"] == "manufacturer-listed" and x["source_url"] == manual for x in numbers.values())
@@ -51,4 +51,4 @@ assert "versionCode = 115" in build and 'versionName = "3.84.0-alpha"' in build
 ET.parse(app / "app/src/main/AndroidManifest.xml")
 main = (app / "app/src/main/java/pl/cleantech/app/MainActivity.kt").read_text(encoding="utf-8")
 assert "reference_images_manifest.json" in main and "machine-reference-bundled" in main and "MachineImageReferenceEntity" in main
-print("ALFA 3.84 VALIDATION PASSED: 204 unique models; Tennant T5 has exact machine/parts/schematic index links; 11 OEM part numbers from Tennant 9002329; T5 manual indexed as official exploded-parts reference; CC BY-SA 4.0 photo crop has verified source attribution and SHA-256; offline image seeding path, Android manifest and version 115 checked.")
+print("ALFA 3.84 VALIDATION PASSED: 204 unique models; Tennant T5 has exact machine/parts/schematic index links; 16 OEM part numbers from Tennant 9002329; T5 manual indexed as official exploded-parts reference; CC BY-SA 4.0 photo crop has verified source attribution and SHA-256; offline image seeding path, Android manifest and version 115 checked.")
