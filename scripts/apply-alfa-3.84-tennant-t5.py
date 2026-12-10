@@ -122,7 +122,7 @@ schematic_row = {
 schematics["models"].append(schematic_row)
 
 # Bundle only the Tennant T5 portion of the freely licensed Commons photograph.
-image_url = "https://upload.wikimedia.org/wikipedia/commons/5/54/Floor_scrubbers.jpg"
+image_url = "https://upload.wikimedia.org/wikipedia/commons/5/55/Floor_scrubbers.jpg"
 request = urllib.request.Request(image_url, headers={"User-Agent": "AML-CleanTech/3.84 (offline repair reference app)"})
 with urllib.request.urlopen(request, timeout=60) as response:
     original = response.read()
