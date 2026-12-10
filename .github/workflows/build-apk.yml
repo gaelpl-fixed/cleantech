@@ -8,6 +8,10 @@ on:
   pull_request:
     branches: [main, master]
 
+concurrency:
+  group: aml-cleantech-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
