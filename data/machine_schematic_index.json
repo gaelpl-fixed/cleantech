@@ -3193,6 +3193,26 @@
         "TASKI swingo 3500 brushes pads squeegee blades filters replacement parts",
         "TASKI swingo 3500 parts list exploded view"
       ]
+    },
+    {
+      "brand": "Hako",
+      "model": "Jonas 1450",
+      "catalog_identity": "hako-jonas-1450",
+      "official_document_urls": [],
+      "third_party_document_urls": [
+        "https://www.mixtcar.ru/upload/iblock/fa9/fa9d54a863d80ea35af1fe2c1d88d57a.pdf#page=140",
+        "https://www.sweeperland.com/wp-content/uploads/2020/06/PowerBoss-Sweepmaster-B1500-RH-Parts-Manual-6464-40.pdf#page=150"
+      ],
+      "schematic_search_terms": [
+        "Hako Jonas 1450 V exploded spare parts catalogue",
+        "Hako Jonas 1450 electrical wiring diagram",
+        "Hako Jonas 1450 hydraulic drive exploded assembly"
+      ],
+      "parts_search_terms": [
+        "Hako Jonas 1450 V replacement parts catalogue page 140",
+        "Hako Jonas 1450 V filters hydromotor side brush"
+      ],
+      "source_notes": "Nie dodano oficjalnego rysunku rozstrzelonego Hako. Katalog Mixtcar to katalog zamienników dla JONAS 1450 V (str. 140), nie pełny katalog OEM. Dokument Sweepmaster B1500 RH zawiera rysunek Jonas 1450E KUD i nie jest przypisany jako dokument kompatybilny z tym modelem."
     }
   ]
 }
