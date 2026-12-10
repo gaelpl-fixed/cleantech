@@ -8766,47 +8766,6 @@
         "TASKI swingo 3500 brushes pads squeegee blades filters replacement parts",
         "TASKI swingo 3500 parts list exploded view"
       ]
-    },
-    {
-      "brand": "Hako",
-      "model": "Jonas 1450",
-      "type": "Zamiatarka samojezdna",
-      "product_type": "Ride-On Sweeper",
-      "aliases": [
-        "Jonas 1450",
-        "Jonas 1450 V",
-        "Hako Jonas 1450",
-        "JONAS1450"
-      ],
-      "visual_search_terms": [
-        "Hako Jonas 1450 ride-on sweeper",
-        "Hako Jonas 1450 rear view",
-        "Hako Jonas 1450 side view",
-        "Hako Jonas 1450 control panel"
-      ],
-      "reference_image_queries": [
-        {
-          "view": "rear",
-          "query": "Hako Jonas 1450 rear three-quarter view"
-        },
-        {
-          "view": "controls",
-          "query": "Hako Jonas 1450 operator control panel"
-        }
-      ],
-      "technical_document_search": "Hako Jonas 1450 V spare parts catalogue exploded diagrams operator manual",
-      "data_status": "Model zidentyfikowany w źródłach Hako/Commons; dostępna fotografia CC BY-SA 3.0. Części poniżej pochodzą z katalogu zamienników dla wariantu Jonas 1450 V; potwierdź wersję i datę produkcji przed zamówieniem.",
-      "catalog_identity": "hako-jonas-1450",
-      "schematic_search_terms": [
-        "Hako Jonas 1450 V exploded spare parts catalogue",
-        "Hako Jonas 1450 official service manual wiring diagram",
-        "Hako Jonas 1450 sweeper parts breakdown"
-      ],
-      "parts_search_terms": [
-        "Hako Jonas 1450 V air filter primary safety dust filter reference 100SG2045 100SG2044 100SG2016",
-        "Hako Jonas 1450 V brush hydraulic motor reference 100SG2034 100SG2055",
-        "Hako Jonas 1450 V main and side sweeper brushes reference 100SG2137"
-      ]
     }
   ],
   "dataset_version": "2026-12-06-alpha-3.33",
