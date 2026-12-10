@@ -95,6 +95,11 @@ parts_list = [
     ("1073334", "Szczotki węglowe silnika elektrycznego", "VACUUM MOTOR GROUP; 1 opakowanie = 2 szczotki; zakres seryjny 0000000-"),
     ("130487", "Obudowa wentylatora silnika", "VACUUM MOTOR GROUP; zakres seryjny 0000000-"),
     ("100038", "Uszczelka silnika ssącego", "VACUUM MOTOR GROUP; zakres seryjny 0000000-"),
+    ("1011093", "Izolator drgań silnika", "VACUUM MOTOR GROUP; zakres seryjny 0000000-10519188"),
+    ("30406", "Zatrzask zabezpieczający", "VACUUM MOTOR GROUP; zakres seryjny 0000000-"),
+    ("08712", "Nakrętka samohamowna M6", "VACUUM MOTOR GROUP; zakres seryjny 0000000-10358064"),
+    ("9002565", "Zestaw pokrywy silnika ssącego z pianką", "VACUUM MOTOR GROUP; zakres seryjny 0000000-"),
+    ("1024112", "Wkład piankowy izolacji akustycznej", "VACUUM MOTOR GROUP; zakres seryjny 0000000-"),
     ("1220203", "Zespół szczotki tarczowej 12 cali, nylon miękki", "REPLACEMENT BRUSHES AND PAD DRIVERS; zakres seryjny 00000000-"),
     ("1220204", "Zespół szczotki tarczowej 12 cali, polipropylen średni", "REPLACEMENT BRUSHES AND PAD DRIVERS; zakres seryjny 00000000-"),
     ("1220205", "Zespół szczotki tarczowej 12 cali, super abrasive", "REPLACEMENT BRUSHES AND PAD DRIVERS; zakres seryjny 00000000-"),
@@ -182,4 +187,4 @@ build, n_name = re.subn(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.84.0-a
 if n_code != 1 or n_name != 1:
     raise SystemExit("ALFA 3.84: version metadata not found.")
 build_path.write_text(build, encoding="utf-8")
-print("ALFA 3.84 applied: Tennant T5 added as distinct model; 11 official OEM parts and official exploded-parts manual indexed; CC BY-SA 4.0 T5-only crop bundled offline; model/parts/schematic order synchronized; version 115.")
+print("ALFA 3.84 applied: Tennant T5 added as distinct model; 16 official OEM parts and official exploded-parts manual indexed; CC BY-SA 4.0 T5-only crop bundled offline; model/parts/schematic order synchronized; version 115.")
