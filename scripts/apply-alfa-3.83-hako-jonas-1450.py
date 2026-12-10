@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
-import hashlib, json, re, sys, urllib.request
+import hashlib, json, re, sys, time, urllib.error, urllib.request
 
 repo = Path(sys.argv[1])
 app = Path(sys.argv[2])
@@ -70,9 +70,26 @@ for filename, row, key in (
 image_url = "https://upload.wikimedia.org/wikipedia/commons/8/86/Hako_Jonas_1450_h.jpg"
 image_path = assets / "reference-images/hako-jonas-1450-h.jpg"
 image_path.parent.mkdir(parents=True, exist_ok=True)
-request = urllib.request.Request(image_url, headers={"User-Agent": "AML-CleanTech/3.83 (offline repair reference app)"})
-with urllib.request.urlopen(request, timeout=45) as response:
-    data = response.read()
+request = urllib.request.Request(image_url, headers={"User-Agent": "AML-CleanTech/3.83 (offline repair reference app; contact: project-maintainer)"})
+data = None
+last_error = None
+for attempt in range(7):
+    try:
+        with urllib.request.urlopen(request, timeout=45) as response:
+            data = response.read()
+        break
+    except urllib.error.HTTPError as error:
+        last_error = error
+        if error.code not in (429, 500, 502, 503, 504) or attempt == 6:
+            raise
+        time.sleep(min(90, 8 * (2 ** attempt)))
+    except (urllib.error.URLError, TimeoutError) as error:
+        last_error = error
+        if attempt == 6:
+            raise
+        time.sleep(min(90, 8 * (2 ** attempt)))
+if data is None:
+    raise SystemExit(f"ALFA 3.83: image download failed after retries: {last_error}")
 if len(data) != 318566 or hashlib.sha1(data).hexdigest() != "169300738dd8475b0896c81cf0138db0b6d3400a":
     raise SystemExit("ALFA 3.83: Wikimedia image size/SHA-1 mismatch")
 if not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9"):
