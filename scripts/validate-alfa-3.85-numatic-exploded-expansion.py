@@ -14,7 +14,12 @@ schematics = read("machine_schematic_index.json")["models"]
 models = numatic + expanded
 ids = [slug(m["brand"] + "-" + m["model"]) for m in models]
 assert len(ids) == len(set(ids))
-part_ids = [p["machine_id"] for p in parts]\nif part_ids != ids:\n    mismatch = next((i for i,(a,b) in enumerate(zip(part_ids, ids)) if a != b), None)\n    raise SystemExit(f"parts index mismatch at {mismatch}: got={part_ids[mismatch] if mismatch is not None else len(part_ids)} expected={ids[mismatch] if mismatch is not None else len(ids)}; lengths={len(part_ids)}/{len(ids)}")
+part_ids = [p["machine_id"] for p in parts]
+if part_ids != ids:
+    mismatch = next((i for i, (a, b) in enumerate(zip(part_ids, ids)) if a != b), None)
+    got = part_ids[mismatch] if mismatch is not None else len(part_ids)
+    expected = ids[mismatch] if mismatch is not None else len(ids)
+    raise SystemExit(f"parts index mismatch at {mismatch}: got={got} expected={expected}; lengths={len(part_ids)}/{len(ids)}")
 assert [s["catalog_identity"] for s in schematics] == ids
 
 standard = next(m for m in numatic if m["brand"].casefold()=="numatic" and re.sub(r"\s+","",m["model"]).casefold()=="nuc244nx")
