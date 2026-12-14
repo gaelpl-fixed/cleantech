@@ -35,7 +35,7 @@ for entry in images:
     path = assets / "reference-images" / entry["file"]
     data = path.read_bytes()
     assert len(data) == entry["bytes"] and hashlib.sha256(data).hexdigest() == entry["sha256"]
-    assert data.startswith(b"\\xff\\xd8") and data.endswith(b"\\xff\\xd9")
+    assert data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9")
 assert (assets / "reference-images/ATTRIBUTION-Hako-Jonas-1450.txt").is_file()
 build = (app / "app/build.gradle.kts").read_text(encoding="utf-8")
 assert "versionCode = 117" in build and 'versionName = "3.86.0-alpha"' in build
