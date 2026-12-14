@@ -47,7 +47,6 @@ if standard.get("model") != "NUC 244NX" or rc.get("model") != "244NX-RC":
     raise SystemExit("ALFA 3.85: canonical NUC model names changed unexpectedly.")
 
 docs = standard.setdefault("official_documents", [])
-docs[:] = [d for d in docs if d.get("url") != "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Aug-2024.pdf"]
 new_docs = [
     {"title":"Numatic NUC 244NX – EXP-001060 oficjalny katalog rysunków rozstrzelonych (26 stron)",
      "assembly":"Oficjalny plik Numatic CDN; rysunki zespołów i wykazy części NUC 244NX. Dokument dotyczy wersji standardowej, nie 244NX-RC.",
@@ -146,6 +145,9 @@ additions = [
     ("913216","Dystans nylonowy 8,2 × 12 × 15 mm","mechanizm ssawy","DRW-35122","squeegee and lifting mechanism")
 ]
 unique_extend(pstd.setdefault("verified_oem_parts", []), additions)
+for item in pstd["verified_oem_parts"]:
+    if not item.get("fitment_models"):
+        item["fitment_models"] = ["NUC 244NX"]
 pstd["source_status"] = "Manufacturer-listed OEM parts consolidated from Numatic drawings DRW-31385, DRW-35076, DRW-35236, DRW-32517 and DRW-35122. Variant and serial applicability must be checked against the drawing."
 pstd.setdefault("part_families", []).extend([
     {"category":"uchwyt i sterowanie","part_number":"DRW-35076","fitment_status":"manufacturer-listed","verification_note":"Zespół uchwytu; warianty bez telematyki i z telematyką mają różne osłony."},
