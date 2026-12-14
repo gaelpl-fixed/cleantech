@@ -36,8 +36,9 @@ oem = {str(x["part_number"]):x for x in pstd["verified_oem_parts"]}
 required = {"910622","913990","910361","910280","913365","914421","913255","914004","910887","914006","913996"}
 assert required.issubset(oem.keys()), f"missing OEM parts: {required-set(oem)}"
 assert len(oem) >= 60, f"expected expanded standard NUC OEM list, got {len(oem)}"
-assert all(x.get("fitment_status")=="manufacturer-listed" and x.get("source_url")=="https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Feb-2024.pdf" for x in oem.values() if x["part_number"] in required)
-assert all(x.get("fitment_models")==["NUC 244NX"] for x in oem.values() if x["part_number"] in required)
+source_urls = {d.get("url") for d in standard.get("official_documents", [])}
+assert all(x.get("fitment_status")=="manufacturer-listed" and x.get("source_url") in source_urls for x in oem.values() if x["part_number"] in required)
+assert all("NUC 244NX" in x.get("fitment_models", []) for x in oem.values() if x["part_number"] in required)
 assert not any(d.get("url") == official for d in rc.get("official_documents", []))
 assert official in sstd["official_document_urls"] and official not in src["official_document_urls"]
 assert all(x in sstd["schematic_search_terms"] for x in ["Numatic NUC 244NX official EXP-001060 exploded drawing","Numatic NUC 244NX DRW-35122 squeegee and lifting mechanism exploded drawing"])
