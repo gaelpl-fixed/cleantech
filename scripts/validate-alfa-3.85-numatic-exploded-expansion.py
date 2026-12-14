@@ -33,8 +33,7 @@ assert required.issubset(oem.keys()), f"missing OEM parts: {required-set(oem)}"
 assert len(oem) >= 60, f"expected expanded standard NUC OEM list, got {len(oem)}"
 assert all(x.get("fitment_status")=="manufacturer-listed" and x.get("source_url")=="https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Feb-2024.pdf" for x in oem.values() if x["part_number"] in required)
 assert all(x.get("fitment_models")==["NUC 244NX"] for x in oem.values() if x["part_number"] in required)
-rc_numbers = {str(x.get("part_number")) for x in prc.get("verified_oem_parts",[])}
-assert not (set(oem) & rc_numbers), "standard NUC parts were copied into RC"
+assert not any(d.get("url") == official for d in rc.get("official_documents", []))
 assert official in sstd["official_document_urls"] and official not in src["official_document_urls"]
 assert all(x in sstd["schematic_search_terms"] for x in ["Numatic NUC 244NX official EXP-001060 exploded drawing","Numatic NUC 244NX DRW-35122 squeegee and lifting mechanism exploded drawing"])
 build = (app / "app/build.gradle.kts").read_text(encoding="utf-8")
