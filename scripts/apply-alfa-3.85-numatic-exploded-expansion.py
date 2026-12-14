@@ -59,8 +59,12 @@ new_docs = [
      "assembly":"Regionalna kopia katalogu z rysunkami DRW-35252, DRW-31385, DRW-35076, DRW-35236, DRW-35122 i powiązanymi wykazami części.",
      "url":MIRROR_2024,"document_type":"oem_exploded_parts_drawings_mirror","source_status":"Regional distributor-hosted copy of Numatic International spare-parts drawings; use official CDN document as primary source."}
 ]
-known = {d.get("url") for d in docs}
-docs.extend(d for d in new_docs if d["url"] not in known)
+for document in new_docs:
+    existing = next((d for d in docs if d.get("url") == document["url"]), None)
+    if existing is None:
+        docs.append(document)
+    else:
+        existing.update(document)
 standard["data_status"] = "Standardowy NUC 244NX: oficjalny katalog EXP-001060 i rysunki zespołów potwierdzone. Nie łączyć z 244NX-RC. Części zależą od rewizji, wariantu i numeru seryjnego."
 standard["schematic_search_terms"] = list(dict.fromkeys(standard.get("schematic_search_terms", []) + [
     "Numatic NUC 244NX official EXP-001060 exploded drawing",
