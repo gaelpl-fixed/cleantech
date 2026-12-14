@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
-import copy, hashlib, json, re, sys, urllib.request
+import copy, hashlib, json, re, sys, time, urllib.error, urllib.request
 from PIL import Image
 
 repo = Path(sys.argv[1])
@@ -128,9 +128,24 @@ schematics["models"].append(schematic_row)
 
 # Bundle only the Tennant T5 portion of the freely licensed Commons photograph.
 image_url = "https://upload.wikimedia.org/wikipedia/commons/5/55/Floor_scrubbers.jpg"
-request = urllib.request.Request(image_url, headers={"User-Agent": "AML-CleanTech/3.84 (offline repair reference app)"})
-with urllib.request.urlopen(request, timeout=60) as response:
-    original = response.read()
+request = urllib.request.Request(image_url, headers={
+    "User-Agent": "AML-CleanTech/3.84 (offline repair reference app; contact: support@gaelpl.example)",
+    "Accept": "image/jpeg,*/*;q=0.8"
+})
+original = None
+last_error = None
+for attempt in range(1, 6):
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            original = response.read()
+        break
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as error:
+        last_error = error
+        if attempt == 5:
+            raise SystemExit(f"ALFA 3.84: Wikimedia image download failed after 5 attempts: {error}")
+        time.sleep(12 * attempt)
+if original is None:
+    raise SystemExit(f"ALFA 3.84: no image bytes received: {last_error}")
 if hashlib.sha1(original).hexdigest() != "4b48812b06a559d7a69bb3bc7fc4c9d1ba0df65d":
     raise SystemExit("ALFA 3.84: Wikimedia source image SHA-1 mismatch.")
 image_path = assets / "reference-images/tennant-t5-commons-crop.jpg"
