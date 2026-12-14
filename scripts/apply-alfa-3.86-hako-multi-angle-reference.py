@@ -85,7 +85,7 @@ for item in images:
         raise SystemExit(f"ALFA 3.86: image download failed: {last_error}")
     if len(data) != item["bytes"] or hashlib.sha1(data).hexdigest() != item["sha1"]:
         raise SystemExit(f"ALFA 3.86: Commons bytes/SHA-1 mismatch for {item['file']}")
-    if not data.startswith(b"\\xff\\xd8") or not data.endswith(b"\\xff\\xd9"):
+    if not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9"):
         raise SystemExit(f"ALFA 3.86: incomplete JPEG {item['file']}")
     (directory / item["file"]).write_bytes(data)
     manifest.setdefault("images", []).append({
@@ -121,8 +121,8 @@ if "reference_images_manifest.json" not in main or "machine-reference-bundled" n
 
 build_path = app / "app/build.gradle.kts"
 build = build_path.read_text(encoding="utf-8")
-build = re.sub(r"versionCode\\s*=\\s*\\d+", "versionCode = 117", build, count=1)
-build = re.sub(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.86.0-alpha"', build, count=1)
+build = re.sub(r"versionCode\s*=\s*\d+", "versionCode = 117", build, count=1)
+build = re.sub(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.86.0-alpha"', build, count=1)
 if "versionCode = 117" not in build or 'versionName = "3.86.0-alpha"' not in build:
     raise SystemExit("ALFA 3.86: version metadata update failed.")
 build_path.write_text(build, encoding="utf-8")
