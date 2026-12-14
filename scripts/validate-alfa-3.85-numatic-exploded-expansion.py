@@ -17,8 +17,8 @@ assert len(ids) == len(set(ids))
 assert [p["machine_id"] for p in parts] == ids
 assert [s["catalog_identity"] for s in schematics] == ids
 
-standard = next(m for m in numatic if m["brand"].casefold()=="numatic" and re.sub(r"\\s+","",m["model"]).casefold()=="nuc244nx")
-rc = next(m for m in numatic if m["brand"].casefold()=="numatic" and re.sub(r"[\\s-]+","",m["model"]).casefold() in ("244nxrc","nuc244nxrc"))
+standard = next(m for m in numatic if m["brand"].casefold()=="numatic" and re.sub(r"\s+","",m["model"]).casefold()=="nuc244nx")
+rc = next(m for m in numatic if m["brand"].casefold()=="numatic" and re.sub(r"[\s-]+","",m["model"]).casefold() in ("244nxrc","nuc244nxrc"))
 assert standard["model"] == "NUC 244NX" and rc["model"] == "244NX-RC"
 official = "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf"
 assert any(d["url"] == official and d["document_type"] == "official_oem_exploded_parts_drawings" for d in standard["official_documents"])
