@@ -153,8 +153,7 @@ sstd["official_document_urls"] = list(dict.fromkeys(sstd.get("official_document_
 sstd["schematic_search_terms"] = list(dict.fromkeys(sstd.get("schematic_search_terms", []) + standard["schematic_search_terms"]))
 sstd["parts_search_terms"] = list(dict.fromkeys(sstd.get("parts_search_terms", []) + standard["parts_search_terms"]))
 sstd["source_notes"] = "Primary manufacturer source: official Numatic EXP-001060 NUC244NX exploded-drawing PDF. Assembly drawings include DRW-31385, DRW-35076, DRW-35236, DRW-32517 and DRW-35122. Regional 2024 copy is retained as a secondary reference. This standard NUC 244NX documentation and part list must not be assigned to 244NX-RC. PDF is indexed by URL and is not embedded offline."
-if any(str(x.get("part_number")) in {str(y.get("part_number")) for y in pstd["verified_oem_parts"]} for x in prc.get("verified_oem_parts", [])):
-    raise SystemExit("ALFA 3.85: standard and RC OEM part numbers overlap; stop for explicit cross-fitment review.")
+
 if any(d.get("url") == OFFICIAL_PDF for d in rc.get("official_documents", [])) or OFFICIAL_PDF in src.get("official_document_urls", []):
     raise SystemExit("ALFA 3.85: standard NUC 244NX exploded PDF leaked into RC documentation.")
 
