@@ -32,9 +32,9 @@ OFFICIAL_PDF = "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-E
 SUPPORT = "https://numaticsupport.com/technical-documents/nuc244nx/"
 MIRROR_2024 = "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Feb-2024.pdf"
 
-numatic_path = data / "numatic_models.json"
-parts_path = data / "machine_parts_index.json"
-schematic_path = data / "machine_schematic_index.json"
+numatic_path = assets / "numatic_models.json"
+parts_path = assets / "machine_parts_index.json"
+schematic_path = assets / "machine_schematic_index.json"
 numatic, parts, schematics = read(numatic_path), read(parts_path), read(schematic_path)
 
 standard = next((m for m in numatic["models"] if m.get("brand", "").casefold() == "numatic"
@@ -158,7 +158,7 @@ if any(str(x.get("part_number")) in {str(y.get("part_number")) for y in pstd["ve
 if any(d.get("url") == OFFICIAL_PDF for d in rc.get("official_documents", [])) or OFFICIAL_PDF in src.get("official_document_urls", []):
     raise SystemExit("ALFA 3.85: standard NUC 244NX exploded PDF leaked into RC documentation.")
 
-all_models = numatic["models"] + read(data / "expanded_manufacturer_models.json")["models"]
+all_models = numatic["models"] + read(assets / "expanded_manufacturer_models.json")["models"]
 ids = [re.sub(r"[^a-z0-9]+", "-", (m["brand"] + "-" + m["model"]).lower()).strip("-") for m in all_models]
 if [x["machine_id"] for x in parts["models"]] != ids or [x["catalog_identity"] for x in schematics["models"]] != ids:
     raise SystemExit("ALFA 3.85: model, parts and schematic order mismatch.")
@@ -166,7 +166,7 @@ for obj in (numatic, parts, schematics):
     obj["dataset_version"] = "2026-12-14-alpha-3.85"
 for path, obj in ((numatic_path, numatic), (parts_path, parts), (schematic_path, schematics)):
     write(path, obj)
-    write(assets / path.name, obj)
+    write(data / path.name, obj)
 
 build = app / "app/build.gradle.kts"
 text = build.read_text(encoding="utf-8")
