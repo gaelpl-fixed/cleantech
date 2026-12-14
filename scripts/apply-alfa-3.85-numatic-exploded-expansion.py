@@ -171,7 +171,7 @@ for path, obj in ((numatic_path, numatic), (parts_path, parts), (schematic_path,
 build = app / "app/build.gradle.kts"
 text = build.read_text(encoding="utf-8")
 text, n1 = re.subn(r"versionCode\s*=\s*115", "versionCode = 116", text, count=1)
-text, n2 = re.subn(r'versionName\s*=\s*"3\.84\\.0-alpha"', 'versionName = "3.85.0-alpha"', text, count=1)
+text, n2 = re.subn(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.85.0-alpha"', text, count=1)
 if n1 != 1 or n2 != 1:
     raise SystemExit(f"ALFA 3.85: version metadata mismatch ({n1}, {n2})")
 build.write_text(text, encoding="utf-8")
