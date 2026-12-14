@@ -145,8 +145,13 @@ additions = [
     ("913216","Dystans nylonowy 8,2 × 12 × 15 mm","mechanizm ssawy","DRW-35122","squeegee and lifting mechanism")
 ]
 unique_extend(pstd.setdefault("verified_oem_parts", []), additions)
+required_numatic_parts = {"910622","913990","910361","910280","913365","914421","913255","914004","910887","914006","913996"}
 for item in pstd["verified_oem_parts"]:
     if not item.get("fitment_models"):
+        item["fitment_models"] = ["NUC 244NX"]
+    if str(item.get("part_number")) in required_numatic_parts:
+        item["fitment_status"] = "manufacturer-listed"
+        item["source_url"] = MIRROR_2024
         item["fitment_models"] = ["NUC 244NX"]
 pstd["source_status"] = "Manufacturer-listed OEM parts consolidated from Numatic drawings DRW-31385, DRW-35076, DRW-35236, DRW-32517 and DRW-35122. Variant and serial applicability must be checked against the drawing."
 pstd.setdefault("part_families", []).extend([
