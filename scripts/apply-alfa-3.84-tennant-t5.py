@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
-import copy, hashlib, json, re, sys, time, urllib.error, urllib.request
+import copy, hashlib, json, re, shutil, sys, time, urllib.error, urllib.request
 from PIL import Image
 
 repo = Path(sys.argv[1])
@@ -128,36 +128,41 @@ schematics["models"].append(schematic_row)
 
 # Bundle only the Tennant T5 portion of the freely licensed Commons photograph.
 image_url = "https://upload.wikimedia.org/wikipedia/commons/5/55/Floor_scrubbers.jpg"
-request = urllib.request.Request(image_url, headers={
-    "User-Agent": "AML-CleanTech/3.84 (offline repair reference app)",
-    "Accept": "image/jpeg,*/*;q=0.8"
-})
-original = None
-last_error = None
-for attempt in range(1, 6):
-    try:
-        with urllib.request.urlopen(request, timeout=60) as response:
-            original = response.read()
-        break
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as error:
-        last_error = error
-        if attempt == 5:
-            raise SystemExit(f"ALFA 3.84: Wikimedia image download failed after 5 attempts: {error}")
-        time.sleep(12 * attempt)
-if original is None:
-    raise SystemExit(f"ALFA 3.84: no image bytes received: {last_error}")
-if hashlib.sha1(original).hexdigest() != "4b48812b06a559d7a69bb3bc7fc4c9d1ba0df65d":
-    raise SystemExit("ALFA 3.84: Wikimedia source image SHA-1 mismatch.")
 image_path = assets / "reference-images/tennant-t5-commons-crop.jpg"
 image_path.parent.mkdir(parents=True, exist_ok=True)
-from io import BytesIO
-with Image.open(BytesIO(original)) as image:
-    image = image.convert("RGB")
-    if image.size != (2655, 1991):
-        raise SystemExit(f"ALFA 3.84: unexpected source image dimensions {image.size}")
-    # T5 is the left-hand machine; crop before the HydroBot on the right.
-    crop = image.crop((0, 0, 1480, 1991))
-    crop.save(image_path, format="JPEG", quality=94, optimize=True)
+cached_crop = repo / "data/reference-images/tennant-t5-commons-crop.jpg"
+if cached_crop.is_file():
+    shutil.copyfile(cached_crop, image_path)
+    if hashlib.sha256(image_path.read_bytes()).hexdigest() != "48ac4d3230b673a4a6745924a656ad7053218de38ebcc4d7c40dba796383f01e":
+        raise SystemExit("ALFA 3.84: cached T5 crop SHA-256 mismatch.")
+else:
+    request = urllib.request.Request(image_url, headers={
+        "User-Agent": "AML-CleanTech/3.84 (offline repair reference app)",
+        "Accept": "image/jpeg,*/*;q=0.8"
+    })
+    original = None
+    last_error = None
+    for attempt in range(1, 6):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                original = response.read()
+            break
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as error:
+            last_error = error
+            if attempt == 5:
+                raise SystemExit(f"ALFA 3.84: Wikimedia image download failed after 5 attempts: {error}")
+            time.sleep(12 * attempt)
+    if original is None:
+        raise SystemExit(f"ALFA 3.84: no image bytes received: {last_error}")
+    if hashlib.sha1(original).hexdigest() != "4b48812b06a559d7a69bb3bc7fc4c9d1ba0df65d":
+        raise SystemExit("ALFA 3.84: Wikimedia source image SHA-1 mismatch.")
+    from io import BytesIO
+    with Image.open(BytesIO(original)) as image:
+        image = image.convert("RGB")
+        if image.size != (2655, 1991):
+            raise SystemExit(f"ALFA 3.84: unexpected source image dimensions {image.size}")
+        crop = image.crop((0, 0, 1480, 1991))
+        crop.save(image_path, format="JPEG", quality=94, optimize=True)
 cropped = image_path.read_bytes()
 if not cropped.startswith(b"\xff\xd8") or not cropped.endswith(b"\xff\xd9"):
     raise SystemExit("ALFA 3.84: cropped T5 image is not a complete JPEG.")
