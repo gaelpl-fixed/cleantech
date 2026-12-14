@@ -38,9 +38,9 @@ schematic_path = data / "machine_schematic_index.json"
 numatic, parts, schematics = read(numatic_path), read(parts_path), read(schematic_path)
 
 standard = next((m for m in numatic["models"] if m.get("brand", "").casefold() == "numatic"
-                 and re.sub(r"\\s+", "", m.get("model", "")).casefold() == "nuc244nx"), None)
+                 and re.sub(r"\s+", "", m.get("model", "")).casefold() == "nuc244nx"), None)
 rc = next((m for m in numatic["models"] if m.get("brand", "").casefold() == "numatic"
-           and re.sub(r"[\\s-]+", "", m.get("model", "")).casefold() in ("244nxrc", "nuc244nxrc")), None)
+           and re.sub(r"[\s-]+", "", m.get("model", "")).casefold() in ("244nxrc", "nuc244nxrc")), None)
 if standard is None or rc is None:
     raise SystemExit("ALFA 3.85: separate standard NUC 244NX and RC records required.")
 if standard.get("model") != "NUC 244NX" or rc.get("model") != "244NX-RC":
@@ -170,8 +170,8 @@ for path, obj in ((numatic_path, numatic), (parts_path, parts), (schematic_path,
 
 build = app / "app/build.gradle.kts"
 text = build.read_text(encoding="utf-8")
-text, n1 = re.subn(r"versionCode\\s*=\\s*115", "versionCode = 116", text, count=1)
-text, n2 = re.subn(r'versionName\\s*=\\s*"3\\.84\\.0-alpha"', 'versionName = "3.85.0-alpha"', text, count=1)
+text, n1 = re.subn(r"versionCode\s*=\s*115", "versionCode = 116", text, count=1)
+text, n2 = re.subn(r'versionName\s*=\s*"3\.84\\.0-alpha"', 'versionName = "3.85.0-alpha"', text, count=1)
 if n1 != 1 or n2 != 1:
     raise SystemExit(f"ALFA 3.85: version metadata mismatch ({n1}, {n2})")
 build.write_text(text, encoding="utf-8")
