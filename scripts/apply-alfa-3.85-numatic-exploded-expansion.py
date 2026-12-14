@@ -23,7 +23,7 @@ def unique_extend(items, additions):
             "name": name,
             "variant": f"{family}; {drawing}; {note}",
             "fitment_models": ["NUC 244NX"],
-            "source_url": OFFICIAL_PDF,
+            "source_url": MIRROR_2024,
             "fitment_status": "manufacturer-listed"
         })
         seen.add(number)
