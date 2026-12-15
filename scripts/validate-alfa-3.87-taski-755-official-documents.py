@@ -24,17 +24,14 @@ for url, kind in urls.items():
     assert docs[url].get("document_type") == kind, f"wrong document type for {url}"
     assert "taski.com/" in url
     assert url in schematic.get("official_document_urls", [])
-assert "not a catalogue" in " ".join(x.get("notes", "") for x in docs.values()).lower() or any(
+assert "not a parts catalogue" in " ".join(x.get("notes", "") for x in docs.values()).lower() or any(
     "nie jest katalogiem" in x.get("notes", "").lower() for x in docs.values())
 assert len([x for x in model["official_documents"] if x.get("url") in urls]) == 3
-assert [x["machine_id"] for x in parts["models"]] == [
-    re.sub(r"[^a-z0-9]+", "-", x["brand"].lower()+" "+x["model"].lower()).strip("-")
-    for x in read("numatic_models.json")["models"] + expanded["models"]
+expected_ids = [x["machine_id"] for x in read("numatic_models.json")["models"]] + [
+    x["catalog_identity"] for x in expanded["models"]
 ]
-assert [x["catalog_identity"] for x in schematics["models"]] == [
-    re.sub(r"[^a-z0-9]+", "-", x["brand"].lower()+" "+x["model"].lower()).strip("-")
-    for x in read("numatic_models.json")["models"] + expanded["models"]
-]
+assert [x["machine_id"] for x in parts["models"]] == expected_ids
+assert [x["catalog_identity"] for x in schematics["models"]] == expected_ids
 build = (app / "app/build.gradle.kts").read_text(encoding="utf-8")
 assert "versionCode = 118" in build and 'versionName = "3.87.0-alpha"' in build
 ET.parse(app / "app/src/main/AndroidManifest.xml")
