@@ -27,9 +27,8 @@ for url, kind in urls.items():
 assert "not a parts catalogue" in " ".join(x.get("notes", "") for x in docs.values()).lower() or any(
     "nie jest katalogiem" in x.get("notes", "").lower() for x in docs.values())
 assert len([x for x in model["official_documents"] if x.get("url") in urls]) == 3
-expected_ids = [x["machine_id"] for x in read("numatic_models.json")["models"]] + [
-    x["catalog_identity"] for x in expanded["models"]
-]
+slug = lambda v: re.sub(r"[^a-z0-9]+", "-", v.lower()).strip("-")
+expected_ids = [slug(x["brand"] + " " + x["model"]) for x in read("numatic_models.json")["models"] + expanded["models"]]
 assert [x["machine_id"] for x in parts["models"]] == expected_ids
 assert [x["catalog_identity"] for x in schematics["models"]] == expected_ids
 build = (app / "app/build.gradle.kts").read_text(encoding="utf-8")
