@@ -17,8 +17,8 @@ else:
 p.write_text(s,encoding="utf-8")
 g=app/"app/build.gradle.kts"
 t=g.read_text(encoding="utf-8")
-t,n1=re.subn(r"versionCode\\s*=\\s*\\d+","versionCode = 121",t,count=1)
-t,n2=re.subn(r'versionName\\s*=\\s*"[^"]+"','versionName = "3.89.1-alpha"',t,count=1)
+t,n1=re.subn(r"versionCode\s*=\s*\d+","versionCode = 121",t,count=1)
+t,n2=re.subn(r'versionName\s*=\s*"[^"]+"','versionName = "3.89.1-alpha"',t,count=1)
 if n1!=1 or n2!=1: raise SystemExit("ALFA 3.89.1: version metadata not found.")
 g.write_text(t,encoding="utf-8")
 print("ALFA 3.89.1 applied: propagate Room database from MainActivity through AMLCleanTechApp into CatalogDataPage; version 121.")
