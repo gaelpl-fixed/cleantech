@@ -37,7 +37,7 @@ if "kotlinOptions {" not in gradle:
     )
 gradle = re.sub(r"versionCode\s*=\s*\d+", "versionCode = 121", gradle, count=1)
 gradle = re.sub(r'versionName\s*=\s*"[^"]+"', 'versionName = "3.89.1-alpha"', gradle, count=1)
-if "versionCode = 120" not in gradle or 'versionName = "3.89.0-alpha"' not in gradle:
+if "versionCode = 121" not in gradle or 'versionName = "3.89.1-alpha"' not in gradle:
     raise SystemExit("ALFA 3.89: failed to update app version.")
 gradle_path.write_text(gradle, encoding="utf-8")
-print("ALFA 3.89 applied: pass Room database into CatalogDataPage for transactional import; set Java and Kotlin bytecode targets to 17; version 120.")
+print("ALFA 3.89 applied: pass Room database into CatalogDataPage for transactional import; set Java and Kotlin bytecode targets to 17; version 121.")
