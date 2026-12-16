@@ -7,6 +7,7 @@ gradle = (app / "app/build.gradle.kts").read_text(encoding="utf-8")
 assert '"Dane" -> CatalogDataPage(Modifier.padding(padding), dao, database)' in main
 assert "AMLCleanTechApp(machineCatalog, partCatalog, dao, database)" in main
 assert "private fun AMLCleanTechApp(machineCatalog: List<Machine>, partCatalog: List<Part>, dao: CatalogDao, database: CatalogDatabase)" in main
+assert "private fun AMLCleanTechApp(machineCatalog: List<Machine>, partCatalog: List<Part>, dao: CatalogDao, database: CatalogDatabase)" in main
 assert 'private fun CatalogDataPage(modifier: Modifier, dao: CatalogDao, database: CatalogDatabase)' in main
 assert "database.withTransaction {" in main
 assert "sourceCompatibility = JavaVersion.VERSION_17" in gradle
