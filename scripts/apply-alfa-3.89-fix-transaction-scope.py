@@ -31,7 +31,7 @@ if "kotlinOptions {" not in gradle:
         """    kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }"""
     )
-gradle = re.sub(r"versionCode\\s*=\\s*\\d+", "versionCode = 120", gradle, count=1)
+gradle = re.sub(r"versionCode\s*=\s*\d+", "versionCode = 120", gradle, count=1)
 gradle = re.sub(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "3.89.0-alpha"', gradle, count=1)
 if "versionCode = 120" not in gradle or 'versionName = "3.89.0-alpha"' not in gradle:
     raise SystemExit("ALFA 3.89: failed to update app version.")
