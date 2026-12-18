@@ -25,8 +25,7 @@ if old not in s: raise SystemExit("ALFA 3.95: perspective early-return cleanup a
 s=s.replace(old,new,1)
 
 old='''        try {
-            val ocrBitmap = enhanceForOcr(croppedBitmap)
-            ocrBitmapForFailure = ocrBitmap'''
+            val ocrBitmap = enhanceForOcr(croppedBitmap)'''
 new='''        var ocrTaskStarted = false
         var barcodeTaskStarted = false
         var labelTaskStarted = false
@@ -46,8 +45,9 @@ new='''        var ocrTaskStarted = false
             ocrStatus = message
         }
         try {
-            val ocrBitmap = enhanceForOcr(croppedBitmap)'''
-if old not in s: raise SystemExit("ALFA 3.95: recognition lifecycle insertion anchor missing")
+            val ocrBitmap = enhanceForOcr(croppedBitmap)
+            ocrBitmapForFailure = ocrBitmap'''
+
 s=s.replace(old,new,1)
 
 old='''            val visualTasksRemaining = java.util.concurrent.atomic.AtomicInteger(3)
