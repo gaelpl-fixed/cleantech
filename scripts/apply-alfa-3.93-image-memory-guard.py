@@ -29,20 +29,6 @@ old='''.addOnCompleteListener { labeler.close(); labelsDone = true; processing =
 new='''.addOnCompleteListener { labeler.close(); labelsDone = true; processing = ocrDone.not(); if (visualTasksRemaining.decrementAndGet() == 0) { listOf(ocrBitmap, croppedBitmap, sourceBitmap).distinctBy { System.identityHashCode(it) }.forEach { bitmap -> if (!bitmap.isRecycled) bitmap.recycle() } } }'''
 if old not in s: raise SystemExit("ALFA 3.93: label cleanup anchor missing")
 s=s.replace(old,new,1)
-old='''        } catch (error: Exception) {
-            processing = false
-            ocrDone = true
-            labelsDone = true
-            ocrStatus = "Nie można otworzyć zdjęcia: \${error.localizedMessage ?: "nieznany błąd"}"
-        }'''
-new='''        } catch (error: Exception) {
-            processing = false
-            ocrDone = true
-            labelsDone = true
-            ocrStatus = "Nie można bezpiecznie przetworzyć zdjęcia: \${error.localizedMessage ?: "nieznany błąd"}"
-        }'''
-if old not in s: raise SystemExit("ALFA 3.93: exception cleanup anchor missing")
-s=s.replace(old,new,1)
 main.write_text(s,encoding="utf-8")
 build=app/"app/build.gradle.kts"
 b=build.read_text(encoding="utf-8")
