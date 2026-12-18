@@ -25,13 +25,19 @@ if old not in s: raise SystemExit("ALFA 3.95: perspective early-return cleanup a
 s=s.replace(old,new,1)
 
 old='''        try {
-            val ocrBitmap = enhanceForOcr(croppedBitmap)'''
+            val ocrBitmap = enhanceForOcr(croppedBitmap)
+            ocrBitmapForFailure = ocrBitmap'''
 new='''        var ocrTaskStarted = false
         var barcodeTaskStarted = false
         var labelTaskStarted = false
+        var ocrBitmapForFailure: Bitmap? = null
         var cleanupUnstartedRecognitionTasks: (() -> Unit)? = null
         fun handleRecognitionSetupFailure(message: String) {
-            cleanupUnstartedRecognitionTasks?.invoke()
+            val cleanup = cleanupUnstartedRecognitionTasks
+            if (cleanup != null) cleanup()
+            else listOfNotNull(ocrBitmapForFailure, croppedBitmap, sourceBitmap)
+                .distinctBy { System.identityHashCode(it) }
+                .forEach { bitmap -> if (!bitmap.isRecycled) bitmap.recycle() }
             if (!ocrTaskStarted) ocrDone = true
             if (!labelTaskStarted) labelsDone = true
             if (!barcodeTaskStarted) barcodeStatus = "Skanowanie kodu pominięto z powodu błędu uruchomienia analizy."
