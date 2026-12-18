@@ -94,14 +94,14 @@ old='''.addOnCompleteListener { labeler.close(); labelsDone = true; processing =
             processing = false
             ocrDone = true
             labelsDone = true
-            ocrStatus = "Nie można otworzyć zdjęcia: \${error.localizedMessage ?: "nieznany błąd"}"
+            ocrStatus = "Nie można otworzyć zdjęcia: ${error.localizedMessage ?: "nieznany błąd"}"
         }'''
 new='''.addOnCompleteListener { labeler.close(); labelsDone = true; processing = ocrDone.not(); finishRecognitionTask() }
             labelTaskStarted = true
         } catch (error: OutOfMemoryError) {
             handleRecognitionSetupFailure("Zdjęcie wymaga zbyt dużo pamięci. Zmniejsz kadr lub wybierz mniejsze zdjęcie i spróbuj ponownie.")
         } catch (error: Exception) {
-            handleRecognitionSetupFailure("Nie można bezpiecznie uruchomić analizy zdjęcia: \${error.localizedMessage ?: "nieznany błąd"}")
+            handleRecognitionSetupFailure("Nie można bezpiecznie uruchomić analizy zdjęcia: ${error.localizedMessage ?: "nieznany błąd"}")
         }'''
 if old not in s: raise SystemExit("ALFA 3.95: recognition catch and label completion anchor missing")
 s=s.replace(old,new,1)
