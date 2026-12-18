@@ -8,24 +8,8 @@ new='''    // Bound decoded pixel count before OCR/ML Kit to avoid camera-photo 
     while (bounds.outWidth / sample > 960 || bounds.outHeight / sample > 960) sample *= 2'''
 if old not in s: raise SystemExit("ALFA 3.93: preview sampling anchor missing")
 s=s.replace(old,new,1)
-old='''            val ocrImage = InputImage.fromBitmap(ocrBitmap, 0)
-            val fullImage = InputImage.fromFilePath(context, uri)
-            val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)'''
-new='''            val ocrImage = InputImage.fromBitmap(ocrBitmap, 0)
-            // Share the bounded preview bitmap with barcode and image-label tasks.
-            val fullImage = InputImage.fromBitmap(sourceBitmap, 0)
-            val pendingRecognitionTasks = java.util.concurrent.atomic.AtomicInteger(3)
-            fun finishRecognitionTask() {
-                if (pendingRecognitionTasks.decrementAndGet() == 0) {
-                    listOf(ocrBitmap, croppedBitmap, sourceBitmap)
-                        .distinctBy { System.identityHashCode(it) }
-                        .forEach { bitmap -> if (!bitmap.isRecycled) bitmap.recycle() }
-                }
-            }
-            val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)'''
-new='''            val ocrImage = InputImage.fromBitmap(ocrBitmap, 0)
-            // Reuse the already downsampled bitmap for all ML Kit passes. Decoding the
-            // original full-resolution URI a second time caused large transient allocations.
+old='''            val fullImage = InputImage.fromFilePath(context, uri)'''
+new='''            // Reuse the bounded preview bitmap; never decode the full-resolution URI again.
             val fullImage = InputImage.fromBitmap(sourceBitmap, 0)
             val pendingRecognitionTasks = java.util.concurrent.atomic.AtomicInteger(3)
             fun finishRecognitionTask() {
@@ -33,9 +17,11 @@ new='''            val ocrImage = InputImage.fromBitmap(ocrBitmap, 0)
                     val bitmaps = listOf(ocrBitmap, croppedBitmap, sourceBitmap).distinctBy { System.identityHashCode(it) }
                     bitmaps.forEach { bitmap -> if (!bitmap.isRecycled) bitmap.recycle() }
                 }
-            }
-            val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)'''
-if old not in s: raise SystemExit("ALFA 3.93: ML image anchor missing")
+            }'''
+if old not in s: raise SystemExit("ALFA 3.93: full image URI decode anchor missing")
+s=s.replace(old,new,1)
+if "val ocrImage = InputImage.fromBitmap(ocrBitmap, 0)" not in s:
+    raise SystemExit("ALFA 3.93: OCR bitmap anchor missing")
 s=s.replace(old,new,1)
 old='''.addOnCompleteListener { recognizer.close(); if (ocrBitmap !== croppedBitmap) ocrBitmap.recycle(); if (!croppedBitmap.isRecycled) croppedBitmap.recycle(); if (!sourceBitmap.isRecycled) sourceBitmap.recycle(); ocrDone = true; processing = labelsDone.not() }'''
 new='''.addOnCompleteListener { recognizer.close(); finishRecognitionTask(); ocrDone = true; processing = labelsDone.not() }'''
