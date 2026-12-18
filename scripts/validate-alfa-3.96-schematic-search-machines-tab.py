@@ -1,3 +1,4 @@
+# ALFA 3.96 validator: verify searchable schematic selection and machine-detail document visibility.
 #!/usr/bin/env python3
 from pathlib import Path
 import json,re,sys,xml.etree.ElementTree as ET
