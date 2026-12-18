@@ -23,7 +23,8 @@ new='''            val ocrImage = InputImage.fromBitmap(ocrBitmap, 0)
                 }
             }
             val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)'''
-new='''            // Reuse the already downsampled bitmap for all ML Kit passes. Decoding the
+new='''            val ocrImage = InputImage.fromBitmap(ocrBitmap, 0)
+            // Reuse the already downsampled bitmap for all ML Kit passes. Decoding the
             // original full-resolution URI a second time caused large transient allocations.
             val fullImage = InputImage.fromBitmap(sourceBitmap, 0)
             val pendingRecognitionTasks = java.util.concurrent.atomic.AtomicInteger(3)
