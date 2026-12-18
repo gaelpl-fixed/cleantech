@@ -1,4 +1,5 @@
 name: Build AML CleanTech APK
+# ALFA 3.92: catalog fitment validation and corrected version matcher.
 # Build AML CleanTech ALFA 3.78 – OCR visual fallback
 
 on:
