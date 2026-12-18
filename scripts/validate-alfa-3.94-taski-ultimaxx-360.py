@@ -29,5 +29,5 @@ for n in ("expanded_manufacturer_models.json","machine_parts_index.json","machin
  assert read(n)["dataset_version"]=="2026-12-18-alpha-3.94"
 b=(app/"app/build.gradle.kts").read_text(encoding="utf-8")
 assert "versionCode = 126" in b and 'versionName = "3.94.0-alpha"' in b
-ET.parse(app/"src/main/AndroidManifest.xml")
+ET.parse(app/"app/src/main/AndroidManifest.xml")
 print(f"ALFA 3.94 TASKI VALIDATION PASSED: {len(ids)} unique machine identities; ULTIMAXX 360 has {len(p['verified_oem_parts'])} unique OEM part numbers, 11 exploded/wiring diagrams, 39-page V1.05/2026 parts list; all three ordered indices aligned; Android manifest/version valid.")
