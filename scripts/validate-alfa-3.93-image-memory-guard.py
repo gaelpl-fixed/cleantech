@@ -11,7 +11,7 @@ checks={
  "OCR completion defers release":"recognizer.close(); finishRecognitionTask()" in s,
  "barcode completion defers release":"barcodeScanner.close(); finishRecognitionTask()" in s,
  "label completion defers release":"labeler.close(); finishRecognitionTask()" in s,
- "versionCode 125":bool(re.search(r"versionCode\\s*=\\s*125",b)),
+ "versionCode 125":"versionCode = 125" in b,
  "versionName 3.93.0-alpha":'versionName = "3.93.0-alpha"' in b
 }
 for k,v in checks.items(): print(("PASS" if v else "FAIL")+": "+k)
