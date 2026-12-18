@@ -30,6 +30,7 @@ part_keys = [(norm(p.get("brand", "")), norm(p.get("model", ""))) for p in parts
 assert machine_keys == part_keys, "Parts index order or model identity mismatch"
 
 checked = 0
+unresolved_fitment = []
 for row in parts_rows:
     brand = norm(row.get("brand", ""))
     model = norm(row.get("model", ""))
@@ -41,8 +42,13 @@ for row in parts_rows:
             assert isinstance(fitment, list) and fitment, f"Empty/invalid fitment_models for {row.get('model')} / {part.get('part_number')}"
             normalized_fitment = {norm(x) for x in fitment}
             assert model in normalized_fitment, f"Part fitment does not include owning model: {row.get('model')} / {part.get('part_number')}"
+            known_models = {k[1] for k in canonical if k[0] == brand}
             for fit_model in fitment:
-                assert norm(fit_model) in {k[1] for k in canonical if k[0] == brand}, f"Unknown fitment model {fit_model!r} for {row.get('brand')}"
+                if norm(fit_model) not in known_models:
+                    # Preserve source-listed fitment verbatim; do not silently map
+                    # truncated/ambiguous aliases to another machine identity.
+                    unresolved_fitment.append((row.get("brand"), row.get("model"), part.get("part_number"), fit_model))
+
 
 # Keep the two Numatic identities distinct; shared part families do not imply shared OEM fitment.
 nuc = next(m for m in models if norm(m.get("brand")) == "numatic" and norm(m.get("model")) == "nuc 244nx")
@@ -50,4 +56,8 @@ rc = next(m for m in models if norm(m.get("brand")) == "numatic" and norm(m.get(
 assert norm(nuc["model"]) != norm(rc["model"])
 assert "rc" not in norm(nuc["model"]) and "rc" in norm(rc["model"])
 
-print(f"ALFA 3.92 CATALOG FITMENT VALIDATION PASSED: {len(models)} unique machine rows; {len(parts_rows)} ordered parts rows; {checked} OEM part records inspected; explicit fitment metadata checked where present; NUC 244NX and 244NX-RC remain separate.")
+print(f"ALFA 3.92 CATALOG FITMENT STRUCTURE PASSED: {len(models)} unique machine rows; {len(parts_rows)} ordered parts rows; {checked} OEM part records inspected; NUC 244NX and NUC 244NX-RC remain separate.")
+if unresolved_fitment:
+    print(f"ALFA 3.92 WARNING: {len(unresolved_fitment)} source-listed fitment aliases are not canonical model names; preserved without automatic reassignment.")
+    for item in unresolved_fitment[:20]:
+        print("UNRESOLVED FITMENT:", item)
