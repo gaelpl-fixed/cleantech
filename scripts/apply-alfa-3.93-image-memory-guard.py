@@ -42,9 +42,6 @@ old='''        } catch (error: Exception) {
             ocrStatus = "Nie można otworzyć zdjęcia: ${error.localizedMessage ?: "nieznany błąd"}"
         }'''
 new='''        } catch (error: Exception) {
-            listOf(croppedBitmap, sourceBitmap).distinctBy { System.identityHashCode(it) }.forEach { bitmap ->
-                if (!bitmap.isRecycled) bitmap.recycle()
-            }
             processing = false
             ocrDone = true
             labelsDone = true
@@ -55,8 +52,8 @@ s=s.replace(old,new,1)
 main.write_text(s,encoding="utf-8")
 build=app/"app/build.gradle.kts"
 b=build.read_text(encoding="utf-8")
-b,n1=re.subn(r"versionCode\\s*=\\s*124","versionCode = 125",b,count=1)
-b,n2=re.subn(r'versionName\\s*=\\s*"3.92.0-alpha"','versionName = "3.93.0-alpha"',b,count=1)
-if n1!=1 or n2!=1: raise SystemExit(f"ALFA 3.93: version anchors mismatch {n1}/{n2}")
+b=b.replace("versionCode = 124","versionCode = 125",1)
+b=b.replace('versionName = "3.92.0-alpha"','versionName = "3.93.0-alpha"',1)
+if "versionCode = 125" not in b or 'versionName = "3.93.0-alpha"' not in b: raise SystemExit("ALFA 3.93: version anchors mismatch")
 build.write_text(b,encoding="utf-8")
 print("ALFA 3.93 applied: decode cap 960px; OCR/barcode/label use one bounded bitmap; shared atomic lifetime releases image buffers only after all three ML Kit tasks complete; safe exception cleanup; version 125.")
