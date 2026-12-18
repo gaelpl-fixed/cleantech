@@ -5,37 +5,16 @@ app=Path(sys.argv[1])
 main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 s=main.read_text(encoding="utf-8")
 
-# Shared lookup: exact canonical catalogue identity, only HTTPS documents from schematic index.
-helper=r"""
-private data class MachineSchematicDocument(val title: String, val url: String)
-private fun schematicDocumentsForMachine(context: android.content.Context, machine: Machine): List<MachineSchematicDocument> {
-    val identity=(machine.brand+"-"+machine.model).lowercase().replace(Regex("[^a-z0-9]+"),"-").trim('-')
-    return runCatching {
-        val root=org.json.JSONObject(context.assets.open("machine_schematic_index.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
-        val rows=root.optJSONArray("models") ?: return@runCatching emptyList()
-        val out=mutableListOf<MachineSchematicDocument>()
-        for(i in 0 until rows.length()) {
-            val row=rows.optJSONObject(i) ?: continue
-            if(!row.optString("catalog_identity").equals(identity,true)) continue
-            val urls=row.optJSONArray("official_document_urls") ?: continue
-            for(j in 0 until urls.length()) {
-                val url=urls.optString(j).trim()
-                if(!url.startsWith("https://",true) || android.net.Uri.parse(url).host.isNullOrBlank()) continue
-                val label=url.substringAfterLast('/').substringBefore('?').replace(Regex("[-_]+")," ").take(80).ifBlank { "Dokument OEM "+(j+1) }
-                out+=MachineSchematicDocument(label,url)
-            }
-        }
-        out.distinctBy { it.url }
-    }.getOrDefault(emptyList())
-}
-"""
-if "private data class MachineSchematicDocument" not in s:
-    anchor="private fun sameDiagramMachineId(left: String, right: String): Boolean ="
-    if anchor not in s: raise SystemExit("schematic identity helper anchor missing")
-    s=s.replace(anchor,helper+"\n"+anchor,1)
+# Reuse indexedDocumentsForMachine from the existing shared schematic index loader.
 
 # Search by partial or full manufacturer/model name in Schematics.
 old='''    var selectedMachineId by remember { mutableStateOf(machineCatalog.firstOrNull()?.let { "${it.brand.lowercase()}|${it.model.lowercase()}" }.orEmpty()) }
+    var machineSearch by remember { mutableStateOf("") }
+    val matchingMachines = remember(machineSearch, machineCatalog) {
+        if (machineSearch.isBlank()) emptyList() else canonicalMachineCatalog(machineCatalog).filter {
+            "${it.brand} ${it.model}".contains(machineSearch.trim(), ignoreCase = true)
+        }.take(30)
+    }
     var title by remember { mutableStateOf("") }'''
 new='''    var selectedMachineId by remember { mutableStateOf(machineCatalog.firstOrNull()?.let { "${it.brand.lowercase()}|${it.model.lowercase()}" }.orEmpty()) }
     var machineSearch by remember { mutableStateOf("") }
@@ -49,11 +28,26 @@ if old not in s: raise SystemExit("schematics selected machine state anchor miss
 s=s.replace(old,new,1)
 
 old='''        item {
+            OutlinedTextField(value = machineSearch, onValueChange = { machineSearch = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Wyszukaj model – pełna lub częściowa nazwa") }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true)
+        }
+        if (machineSearch.isNotBlank()) {
+            if (matchingMachines.isEmpty()) item { Text("Nie znaleziono modelu zawierającego: $machineSearch", style = MaterialTheme.typography.bodySmall) }
+            items(matchingMachines, key = { "schematic-search-${it.brand}-${it.model}" }) { match ->
+                Card(Modifier.fillMaxWidth().clickable {
+                    selectedMachineId = "${match.brand.lowercase()}|${match.model.lowercase()}"
+                    selectedDiagramId = ""
+                    machineSearch = "${match.brand} ${match.model}"
+                }) {
+                    ListItem(headlineContent = { Text("${match.brand} ${match.model}") }, supportingContent = { Text("Wybierz, aby wyświetlić schematy") }, trailingContent = { Icon(Icons.Default.ChevronRight, null) })
+                }
+            }
+        }
+        item {
             var expanded by remember { mutableStateOf(false) }
             ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-                OutlinedTextField(value = machine?.let { "${it.brand} ${it.model}" }.orEmpty(), onValueChange = {}, readOnly = true, label = { Text("Maszyna") }, trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) }, modifier = Modifier.fillMaxWidth().menuAnchor())
+                OutlinedTextField(value = machine?.let { "${it.brand} ${it.model}" }.orEmpty(), onValueChange = {}, readOnly = true, label = { Text("Wybrany model") }, trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) }, modifier = Modifier.fillMaxWidth().menuAnchor())
                 ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                    machineCatalog.forEach { item -> DropdownMenuItem(text = { Text("${item.brand} ${item.model}") }, onClick = { selectedMachineId = "${item.brand.lowercase()}|${item.model.lowercase()}"; selectedDiagramId = ""; expanded = false }) }
+                    canonicalMachineCatalog(machineCatalog).forEach { item -> DropdownMenuItem(text = { Text("${item.brand} ${item.model}") }, onClick = { selectedMachineId = "${item.brand.lowercase()}|${item.model.lowercase()}"; selectedDiagramId = ""; machineSearch = "${item.brand} ${item.model}"; expanded = false }) }
                 }
             }
         }'''
@@ -142,7 +136,7 @@ old='''"Maszyny" -> {
                     if (selected == null) {
                         MachinesPage(Modifier.padding(padding), machineCatalog, search, { search = it }, type, { type = it }, brand, { brand = it }, productGroup, { productGroup = it }, { selectedMachine = it })
                     } else {
-                        MachineDetailPage(Modifier.padding(padding), selected, partCatalog, compatibilityRows, onBack = { selectedMachine = null }, onSelectPart = { selectedPart = it; page = "Części" })
+                        MachineDetailPage(Modifier.padding(padding), selected, partCatalog, compatibilityRows, dao, onBack = { selectedMachine = null }, onSelectPart = { selectedPart = it; page = "Części" })
                     }
                 }'''
 new='''"Maszyny" -> {
@@ -159,8 +153,12 @@ if "MachineDetailPage(Modifier.padding(padding), selected, partCatalog, compatib
     raise SystemExit("MachineDetailPage caller anchor missing")
 s=s.replace("MachineDetailPage(Modifier.padding(padding), selected, partCatalog, compatibilityRows, onBack", "MachineDetailPage(Modifier.padding(padding), selected, partCatalog, compatibilityRows, dao, onBack",1)
 
-old='''private fun MachineDetailPage(modifier: Modifier, machine: Machine, partCatalog: List<Part>, compatibilityRows: List<CompatibilityEntity>, onBack: () -> Unit, onSelectPart: (Part) -> Unit) {
-    val machineId = "${machine.brand.lowercase()}|${machine.model.lowercase()}"'''
+old='''private fun MachineDetailPage(modifier: Modifier, machine: Machine, partCatalog: List<Part>, compatibilityRows: List<CompatibilityEntity>, dao: CatalogDao, onBack: () -> Unit, onSelectPart: (Part) -> Unit) {
+    val context = LocalContext.current
+    val machineId = "${machine.brand.lowercase()}|${machine.model.lowercase()}"
+    val indexedSchematicDocuments = remember(machineId) { indexedDocumentsForMachine(context, machine) }
+    val savedMachineDiagrams by dao.observeTechnicalDiagrams().collectAsState(initial = emptyList())
+    val machineDiagrams = savedMachineDiagrams.filter { sameDiagramMachineId(it.machineId, machineId) }'''
 new='''private fun MachineDetailPage(modifier: Modifier, machine: Machine, partCatalog: List<Part>, compatibilityRows: List<CompatibilityEntity>, dao: CatalogDao, onBack: () -> Unit, onSelectPart: (Part) -> Unit) {
     val context = LocalContext.current
     val machineId = "${machine.brand.lowercase()}|${machine.model.lowercase()}"
@@ -170,7 +168,29 @@ new='''private fun MachineDetailPage(modifier: Modifier, machine: Machine, partC
 if old not in s: raise SystemExit("MachineDetailPage signature anchor missing")
 s=s.replace(old,new,1)
 
-old='''        item { Text("Katalog zespołów i powiązanych części", style = MaterialTheme.typography.titleLarge) }'''
+old='''        item {
+            Text("Schematy i dokumentacja techniczna", style = MaterialTheme.typography.titleLarge)
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (indexedSchematicDocuments.isEmpty() && machineDiagrams.isEmpty()) Text("Brak przypisanych dokumentów OEM i zapisanych schematów dla tego modelu.", style = MaterialTheme.typography.bodySmall)
+                    if (indexedSchematicDocuments.isNotEmpty()) {
+                        Text("Dokumenty z indeksu OEM: ${indexedSchematicDocuments.size}", style = MaterialTheme.typography.labelLarge)
+                        indexedSchematicDocuments.forEach { document ->
+                            TextButton(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(document.url))) } }, modifier = Modifier.fillMaxWidth()) { Text(document.title, maxLines = 2) }
+                        }
+                        Text("Dokumenty z indeksu otwierają źródło online; nie wszystkie są zapisane offline.", style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (machineDiagrams.isNotEmpty()) {
+                        Divider()
+                        Text("Schematy zapisane w urządzeniu: ${machineDiagrams.size}", style = MaterialTheme.typography.labelLarge)
+                        machineDiagrams.forEach { diagram ->
+                            ListItem(headlineContent = { Text(diagram.title) }, supportingContent = { Text("${diagram.assembly} • ${if (File(diagram.filePath).exists()) "plik lokalny" else "brak pliku lokalnego"}") }, leadingContent = { Icon(Icons.Default.AccountTree, null) })
+                        }
+                    }
+                }
+            }
+        }
+        item { Text("Katalog zespołów i powiązanych części", style = MaterialTheme.typography.titleLarge) }'''
 new='''        item {
             Text("Schematy i dokumentacja techniczna", style = MaterialTheme.typography.titleLarge)
             Card(Modifier.fillMaxWidth()) {
