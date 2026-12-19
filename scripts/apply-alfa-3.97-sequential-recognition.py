@@ -7,7 +7,7 @@ s=main.read_text(encoding="utf-8")
 start='''            val visualTasksRemaining = java.util.concurrent.atomic.AtomicInteger(3)
             fun finishRecognitionTask() {'''
 end='''        } catch (error: Exception) {
-            handleRecognitionSetupFailure("Nie można bezpiecznie uruchomić analizy zdjęcia: \${error.localizedMessage ?: "nieznany błąd"}")
+            handleRecognitionSetupFailure("Nie można bezpiecznie uruchomić analizy zdjęcia: ${error.localizedMessage ?: "nieznany błąd"}")
         }'''
 i=s.find(start); j=s.find(end,i)
 if i<0 or j<0: raise SystemExit("ALFA 3.97: recognition pipeline anchors missing")
