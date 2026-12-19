@@ -135,6 +135,7 @@ replacement=r'''            fun releaseBitmaps(vararg bitmaps: Bitmap?) {
         } catch (error: Exception) {
             handleRecognitionSetupFailure("Nie można bezpiecznie uruchomić analizy zdjęcia: \${error.localizedMessage ?: "nieznany błąd"}")
         }'''
+replacement=replacement.replace(r"\${", "${")
 s=s[:i]+replacement+s[j:]
 old='''        var ocrTaskStarted = false
         var barcodeTaskStarted = false
