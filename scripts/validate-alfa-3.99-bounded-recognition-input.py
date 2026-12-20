@@ -9,7 +9,7 @@ checks={
  "shared ML input uses the downscaled preview":"val fullImage = InputImage.fromBitmap(sourceBitmap, 0)" in s,
  "OCR crop cleanup preserves shared source bitmap":"if (croppedBitmap !== sourceBitmap) releaseBitmaps(ocrBitmap, croppedBitmap) else releaseBitmaps(ocrBitmap)" in s,
  "source bitmap is released after final ML stage":"releaseBitmaps(sourceBitmap)" in s,
- "recognition stages remain sequential":"recognizer.close()\\n                    if (croppedBitmap !== sourceBitmap)" in s and "barcodeScanner.close()\\n                            startImageLabeling()" in s,
+ "recognition stages remain sequential":"recognizer.close()\n                    if (croppedBitmap !== sourceBitmap)" in s and "barcodeScanner.close()\n                            startImageLabeling()" in s,
  "versionCode 131":"versionCode = 131" in b,
  "versionName 3.99.0-alpha":'versionName = "3.99.0-alpha"' in b
 }
