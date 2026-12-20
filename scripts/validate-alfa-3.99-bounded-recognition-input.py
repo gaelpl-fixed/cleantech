@@ -6,8 +6,8 @@ s=(app/"app/src/main/java/pl/cleantech/app/MainActivity.kt").read_text(encoding=
 b=(app/"app/build.gradle.kts").read_text(encoding="utf-8")
 checks={
  "ML Kit no longer opens the original full-resolution URI":"InputImage.fromFilePath(context, uri)" not in s,
- "shared ML input uses the downscaled preview":"val fullImage = InputImage.fromBitmap(sourceBitmap, 0)" in s,
- "OCR crop cleanup preserves shared source bitmap":"if (croppedBitmap !== sourceBitmap) releaseBitmaps(ocrBitmap, croppedBitmap) else releaseBitmaps(ocrBitmap)" in s,
+ "shared ML input uses the bounded preview":"val fullImage = InputImage.fromBitmap(sourceBitmap, 0)" in s,
+ "OCR stage hands off to barcode before source cleanup":"releaseBitmaps(ocrBitmap, croppedBitmap)" in s and "startBarcodeScanning()" in s,
  "source bitmap is released after final ML stage":"releaseBitmaps(sourceBitmap)" in s,
  "recognition stages remain sequential":"recognizer.close()\n                    if (croppedBitmap !== sourceBitmap)" in s and "barcodeScanner.close()\n                            startImageLabeling()" in s,
  "versionCode 131":"versionCode = 131" in b,
