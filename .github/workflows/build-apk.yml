@@ -422,6 +422,28 @@ jobs:
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Configure persistent APK signing key
+        env:
+          AML_KEYSTORE_BASE64: ${{ secrets.AML_KEYSTORE_BASE64 }}
+          AML_KEYSTORE_PASSWORD: ${{ secrets.AML_KEYSTORE_PASSWORD }}
+          AML_KEY_ALIAS: ${{ secrets.AML_KEY_ALIAS }}
+          AML_KEY_PASSWORD: ${{ secrets.AML_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in AML_KEYSTORE_BASE64 AML_KEYSTORE_PASSWORD AML_KEY_ALIAS AML_KEY_PASSWORD; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing required GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
+          KEYSTORE_PATH="$RUNNER_TEMP/aml-cleantech-release.keystore"
+          printf '%s' "$AML_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          keytool -list -keystore "$KEYSTORE_PATH" -storetype PKCS12 -storepass "$AML_KEYSTORE_PASSWORD" -alias "$AML_KEY_ALIAS" >/dev/null
+          echo "AML_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "AML_KEYSTORE_PASSWORD=$AML_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "AML_KEY_ALIAS=$AML_KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "AML_KEY_PASSWORD=$AML_KEY_PASSWORD" >> "$GITHUB_ENV"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -453,6 +475,8 @@ jobs:
           BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk)
           echo "$BADGING" | grep -F "versionCode='130' versionName='3.98.0-alpha'"
           echo "$BADGING" | grep -F "package: name='pl.cleantech.app'"
+          CERTS=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk)
+          echo "$CERTS" | grep -iF "b728c7bdac61662a732edd2fed92979dd86f91cf01dabf1039bd4038d3566b3"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
