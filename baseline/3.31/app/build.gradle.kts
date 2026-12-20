@@ -5,7 +5,29 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val stableStorePath = System.getenv("AML_KEYSTORE_PATH")
+val stableStorePassword = System.getenv("AML_KEYSTORE_PASSWORD")
+val stableKeyAlias = System.getenv("AML_KEY_ALIAS")
+val stableKeyPassword = System.getenv("AML_KEY_PASSWORD")
+val hasStableSigning = listOf(stableStorePath, stableStorePassword, stableKeyAlias, stableKeyPassword).all { !it.isNullOrBlank() }
+
 android {
+    signingConfigs {
+        if (hasStableSigning) {
+            create("stable") {
+                storeFile = file(stableStorePath!!)
+                storePassword = stableStorePassword
+                keyAlias = stableKeyAlias
+                keyPassword = stableKeyPassword
+                storeType = "PKCS12"
+            }
+        }
+    }
+    buildTypes {
+        getByName("debug") {
+            if (hasStableSigning) signingConfig = signingConfigs.getByName("stable")
+        }
+    }
     namespace = "pl.cleantech.app"
     compileSdk = 35
     defaultConfig {
