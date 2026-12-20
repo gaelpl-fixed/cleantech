@@ -6,8 +6,12 @@ main=app/"app/src/main/java/pl/cleantech/app/MainActivity.kt"
 s=main.read_text(encoding="utf-8")
 old="val fullImage = InputImage.fromFilePath(context, uri)"
 new="val fullImage = InputImage.fromBitmap(sourceBitmap, 0)"
-if s.count(old)!=1: raise SystemExit(f"ALFA 3.99: expected one original-size ML Kit input, found {s.count(old)}")
-s=s.replace(old,new,1)
+if s.count(old)==1:
+    s=s.replace(old,new,1)
+elif s.count(new)==1:
+    print("ALFA 3.99: bounded sourceBitmap ML input already present from ALFA 3.93; retained.")
+else:
+    raise SystemExit(f"ALFA 3.99: expected exactly one bounded or original ML input, found original={s.count(old)}, bounded={s.count(new)}")
 old_cleanup="releaseBitmaps(ocrBitmap, croppedBitmap)\n                    ocrDone = true"
 new_cleanup="if (croppedBitmap !== sourceBitmap) releaseBitmaps(ocrBitmap, croppedBitmap) else releaseBitmaps(ocrBitmap)\n                    ocrDone = true"
 if s.count(old_cleanup)!=1: raise SystemExit("ALFA 3.99: OCR bitmap cleanup anchor missing")
