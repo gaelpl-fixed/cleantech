@@ -41,6 +41,9 @@ assert all(x.get("fitment_status")=="manufacturer-listed" and x.get("source_url"
 assert all("NUC 244NX" in x.get("fitment_models", []) for x in oem.values() if x["part_number"] in required)
 assert not any(d.get("url") == official for d in rc.get("official_documents", []))
 assert official in sstd["official_document_urls"] and official not in src["official_document_urls"]
+assert "variant-specific rows for 244NX, 244NX-R and 244NX-RC" in sstd["source_notes"]
+assert "never transfer RC-specific part numbers" in sstd["source_notes"]
+assert "downloaded on demand into app-private offline cache" in sstd["source_notes"]
 assert all(x in sstd["schematic_search_terms"] for x in ["Numatic NUC 244NX official EXP-001060 exploded drawing","Numatic NUC 244NX DRW-35122 squeegee and lifting mechanism exploded drawing"])
 build = (app / "app/build.gradle.kts").read_text(encoding="utf-8")
 assert "versionCode = 116" in build and 'versionName = "3.85.0-alpha"' in build
