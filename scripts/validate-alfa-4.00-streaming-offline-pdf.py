@@ -17,8 +17,8 @@ assert len(ids) == len(set(ids)), "duplicate machine identity"
 assert [p["machine_id"] for p in parts] == ids, "parts index order mismatch"
 assert [s["catalog_identity"] for s in schematics] == ids, "schematic index order mismatch"
 
-standard = next(m for m in num if m["brand"].casefold() == "numatic" and re.sub(r"\\s+", "", m["model"]).casefold() == "nuc244nx")
-rc = next(m for m in num if m["brand"].casefold() == "numatic" and re.sub(r"[\\s-]+", "", m["model"]).casefold() in ("244nxrc", "nuc244nxrc"))
+standard = next(m for m in num if m["brand"].casefold() == "numatic" and re.sub(r"\s+", "", m["model"]).casefold() == "nuc244nx")
+rc = next(m for m in num if m["brand"].casefold() == "numatic" and re.sub(r"[\s-]+", "", m["model"]).casefold() in ("244nxrc", "nuc244nxrc"))
 assert standard["model"] == "NUC 244NX" and rc["model"] == "244NX-RC"
 std_id, rc_id = "numatic-nuc-244nx", "numatic-244nx-rc"
 std_parts = next(p for p in parts if p["machine_id"] == std_id)
