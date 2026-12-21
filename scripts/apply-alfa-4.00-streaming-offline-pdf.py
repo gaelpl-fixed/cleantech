@@ -74,8 +74,8 @@ if "ByteArrayOutputStream()" in source[start:start + len(new_function) + 100]:
     raise SystemExit("ALFA 4.00: in-memory PDF buffering remains.")
 build = app / "app/build.gradle.kts"
 b = build.read_text(encoding="utf-8")
-b, n1 = re.subn(r"versionCode\\s*=\\s*131", "versionCode = 132", b, count=1)
-b, n2 = re.subn(r'versionName\\s*=\\s*"3.99.0-alpha"', 'versionName = "4.00.0-alpha"', b, count=1)
+b, n1 = re.subn(r"versionCode\s*=\s*131", "versionCode = 132", b, count=1)
+b, n2 = re.subn(r'versionName\s*=\s*"3.99.0-alpha"', 'versionName = "4.00.0-alpha"', b, count=1)
 if n1 != 1 or n2 != 1:
     raise SystemExit(f"ALFA 4.00: version anchors mismatch {n1}/{n2}.")
 main.write_text(source, encoding="utf-8")
