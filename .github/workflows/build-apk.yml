@@ -428,11 +428,10 @@ jobs:
         env:
           AML_KEYSTORE_BASE64: ${{ secrets.AML_KEYSTORE_BASE64 }}
           AML_KEYSTORE_PASSWORD: ${{ secrets.AML_KEYSTORE_PASSWORD }}
-          AML_KEY_ALIAS: ${{ secrets.AML_KEY_ALIAS }}
           AML_KEY_PASSWORD: ${{ secrets.AML_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          for name in AML_KEYSTORE_BASE64 AML_KEYSTORE_PASSWORD AML_KEY_ALIAS; do
+          for name in AML_KEYSTORE_BASE64 AML_KEYSTORE_PASSWORD; do
             if [[ -z "${!name:-}" ]]; then
               echo "::error::Missing required GitHub Actions secret: $name"
               exit 1
@@ -449,16 +448,18 @@ jobs:
             echo "::error::Decoded keystore is empty."
             exit 1
           fi
-          if ! keytool -list -v -keystore "$KEYSTORE_PATH" -storetype PKCS12 -storepass "$AML_KEYSTORE_PASSWORD" -alias "$AML_KEY_ALIAS" > "$RUNNER_TEMP/keytool-check.log" 2>&1; then
-            echo "::error::Cannot open PKCS12 keystore with supplied secret values. Safe keytool diagnostic follows (no secret values):"
+          if ! keytool -list -v -keystore "$KEYSTORE_PATH" -storetype PKCS12 -storepass "$AML_KEYSTORE_PASSWORD" > "$RUNNER_TEMP/keytool-check.log" 2>&1; then
+            echo "::error::Cannot open PKCS12 keystore. Check AML_KEYSTORE_BASE64 and AML_KEYSTORE_PASSWORD."
             cat "$RUNNER_TEMP/keytool-check.log"
             exit 1
           fi
-          if ! grep -q 'PrivateKeyEntry' "$RUNNER_TEMP/keytool-check.log"; then
-            echo "::error::The configured alias does not contain a PrivateKeyEntry; check AML_KEY_ALIAS."
+          mapfile -t PRIVATE_KEY_ALIASES < <(awk '/Alias name: / { alias=$3 } /Entry type: PrivateKeyEntry/ { print alias }' "$RUNNER_TEMP/keytool-check.log")
+          if [[ "${#PRIVATE_KEY_ALIASES[@]}" -ne 1 || -z "${PRIVATE_KEY_ALIASES[0]}" ]]; then
+            echo "::error::Expected exactly one private-key entry in the PKCS12 keystore; found ${#PRIVATE_KEY_ALIASES[@]}."
             exit 1
           fi
-          echo "Persistent PKCS12 signing key and private-key alias verified."
+          AML_KEY_ALIAS="${PRIVATE_KEY_ALIASES[0]}"
+          echo "Persistent PKCS12 signing key verified; alias discovered from keystore."
           echo "AML_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
           echo "AML_KEYSTORE_PASSWORD=$AML_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
           echo "AML_KEY_ALIAS=$AML_KEY_ALIAS" >> "$GITHUB_ENV"
