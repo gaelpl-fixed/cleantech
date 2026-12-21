@@ -432,7 +432,7 @@ jobs:
           AML_KEY_PASSWORD: ${{ secrets.AML_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          for name in AML_KEYSTORE_BASE64 AML_KEYSTORE_PASSWORD AML_KEY_ALIAS AML_KEY_PASSWORD; do
+          for name in AML_KEYSTORE_BASE64 AML_KEYSTORE_PASSWORD AML_KEY_ALIAS; do
             if [[ -z "${!name:-}" ]]; then
               echo "::error::Missing required GitHub Actions secret: $name"
               exit 1
