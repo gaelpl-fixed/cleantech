@@ -497,7 +497,11 @@ jobs:
           echo "$BADGING" | grep -F "versionCode='131' versionName='3.99.0-alpha'"
           echo "$BADGING" | grep -F "package: name='pl.cleantech.app'"
           CERTS=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk)
-          echo "$CERTS" | grep -iF "b728c7bdac61662a732edd2fed92979dd86f91cf01dabf1039bd4038d3566b3"
+          echo "$CERTS"
+          ACTUAL_FINGERPRINT=$(printf '%s' "$CERTS" | awk -F": " '/certificate SHA-256 digest:/ {gsub(/:/, "", $2); print tolower($2)}')
+          EXPECTED_FINGERPRINT="b728c7bdac61662a732edd2fed92979dd86f91cf01dabf1039bd4038d3566b3"
+          if [[ "$ACTUAL_FINGERPRINT" != "$EXPECTED_FINGERPRINT" ]]; then echo "::error::APK signing certificate fingerprint mismatch: $ACTUAL_FINGERPRINT"; exit 1; fi
+          echo "APK signature fingerprint verified: $ACTUAL_FINGERPRINT"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
