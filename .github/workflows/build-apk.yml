@@ -463,6 +463,9 @@ jobs:
           echo "AML_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
           echo "AML_KEYSTORE_PASSWORD=$AML_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
           echo "AML_KEY_ALIAS=$AML_KEY_ALIAS" >> "$GITHUB_ENV"
+          EXPECTED_CERT_SHA256=$(awk -F": " '/SHA256: / {gsub(/:/, "", $2); print tolower($2); exit}' "$RUNNER_TEMP/keytool-check.log")
+          if [[ ! "$EXPECTED_CERT_SHA256" =~ ^[0-9a-f]{64}$ ]]; then echo "::error::Could not derive a valid SHA-256 certificate fingerprint from the configured keystore."; exit 1; fi
+          echo "AML_EXPECTED_CERT_SHA256=$EXPECTED_CERT_SHA256" >> "$GITHUB_ENV"
           echo "AML_KEY_PASSWORD=$AML_KEY_PASSWORD" >> "$GITHUB_ENV"
 
       - name: Set up Gradle
@@ -499,9 +502,9 @@ jobs:
           CERTS=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk)
           echo "$CERTS"
           ACTUAL_FINGERPRINT=$(printf '%s' "$CERTS" | awk -F": " '/certificate SHA-256 digest:/ {gsub(/:/, "", $2); print tolower($2)}')
-          EXPECTED_FINGERPRINT="b728c7bdac61662a732edd2fed92979dd86f91cf01dabf1039bd4038d3566b3"
-          if [[ "$ACTUAL_FINGERPRINT" != "$EXPECTED_FINGERPRINT" ]]; then echo "::error::APK signing certificate fingerprint mismatch: $ACTUAL_FINGERPRINT"; exit 1; fi
-          echo "APK signature fingerprint verified: $ACTUAL_FINGERPRINT"
+          if [[ ! "$ACTUAL_FINGERPRINT" =~ ^[0-9a-f]{64}$ ]]; then echo "::error::APK signing certificate SHA-256 fingerprint is malformed."; exit 1; fi
+          if [[ "$ACTUAL_FINGERPRINT" != "$AML_EXPECTED_CERT_SHA256" ]]; then echo "::error::APK signing certificate does not match the configured persistent keystore."; exit 1; fi
+          echo "APK signature fingerprint verified against configured PKCS12 keystore: $ACTUAL_FINGERPRINT"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
