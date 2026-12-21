@@ -50,7 +50,7 @@ docs = standard.setdefault("official_documents", [])
 new_docs = [
     {"title":"Numatic NUC 244NX – EXP-001060 oficjalny katalog rysunków rozstrzelonych (26 stron)",
      "assembly":"Oficjalny plik Numatic CDN; rysunki zespołów i wykazy części NUC 244NX. Dokument dotyczy wersji standardowej, nie 244NX-RC.",
-     "url":OFFICIAL_PDF,"document_type":"official_oem_exploded_parts_drawings","source_status":"Direct manufacturer-hosted PDF; indexed for online access, not bundled offline."},
+     "url":OFFICIAL_PDF,"document_type":"official_oem_exploded_parts_drawings","source_status":"Manufacturer-issued A15 PDF covers 244NX / 244NX-R / 244NX-RC with variant-specific part rows; indexed online and downloaded on demand into app-private offline cache, not bundled in APK."},
     {"title":"Numatic NUC 244NX – oficjalny pakiet wsparcia technicznego i CAS exploded drawings",
      "assembly":"Portal producenta z pakietem dokumentów, rysunkami CAS i materiałami serwisowymi.",
      "url":SUPPORT,"document_type":"manufacturer_technical_support"},
@@ -163,7 +163,7 @@ pstd.setdefault("part_families", []).extend([
 sstd["official_document_urls"] = list(dict.fromkeys(sstd.get("official_document_urls", []) + [OFFICIAL_PDF, SUPPORT, MIRROR_2024]))
 sstd["schematic_search_terms"] = list(dict.fromkeys(sstd.get("schematic_search_terms", []) + standard["schematic_search_terms"]))
 sstd["parts_search_terms"] = list(dict.fromkeys(sstd.get("parts_search_terms", []) + standard["parts_search_terms"]))
-sstd["source_notes"] = "Primary manufacturer source: official Numatic EXP-001060 NUC244NX exploded-drawing PDF. Assembly drawings include DRW-31385, DRW-35076, DRW-35236, DRW-32517 and DRW-35122. Regional 2024 copy is retained as a secondary reference. This standard NUC 244NX documentation and part list must not be assigned to 244NX-RC. PDF is indexed by URL and is not embedded offline."
+sstd["source_notes"] = "Primary manufacturer source: official Numatic EXP-001060 NUC244NX exploded-drawing PDF, revision A15. The single manufacturer-issued document contains variant-specific rows for 244NX, 244NX-R and 244NX-RC; use only rows explicitly marked for the selected machine variant and never transfer RC-specific part numbers to standard NUC 244NX. Assembly drawings include DRW-31385, DRW-35076, DRW-35236, DRW-32517 and DRW-35122. Regional 2024 copy is retained as a secondary reference. PDF is indexed online and downloaded on demand into the app-private offline cache; it is not embedded in the APK."
 
 if any(d.get("url") == OFFICIAL_PDF for d in rc.get("official_documents", [])) or OFFICIAL_PDF in src.get("official_document_urls", []):
     raise SystemExit("ALFA 3.85: standard NUC 244NX exploded PDF leaked into RC documentation.")
