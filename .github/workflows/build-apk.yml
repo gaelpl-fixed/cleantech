@@ -387,12 +387,12 @@ jobs:
       - name: Package ALFA 3.98.0 source ZIP
         run: |
           cd "$RUNNER_TEMP"
-          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.98.0-source.zip" aml33
+          zip -qr "$GITHUB_WORKSPACE/AML-CleanTech-by-GAEL-ALFA-3.99.0-source.zip" aml33
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.98.0-source
-          path: AML-CleanTech-by-GAEL-ALFA-3.98.0-source.zip
+          name: AML-CleanTech-by-GAEL-ALFA-3.99.0-source
+          path: AML-CleanTech-by-GAEL-ALFA-3.99.0-source.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -439,8 +439,28 @@ jobs:
             fi
           done
           KEYSTORE_PATH="$RUNNER_TEMP/aml-cleantech-release.keystore"
-          printf '%s' "$AML_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
-          keytool -list -keystore "$KEYSTORE_PATH" -storetype PKCS12 -storepass "$AML_KEYSTORE_PASSWORD" -alias "$AML_KEY_ALIAS" >/dev/null
+          if [[ "$AML_KEYSTORE_PASSWORD" != "$AML_KEY_PASSWORD" ]]; then
+            echo "::error::PKCS12 requires AML_KEYSTORE_PASSWORD and AML_KEY_PASSWORD to be identical. Recheck both GitHub secrets against credentials.txt."
+            exit 1
+          fi
+          if ! printf '%s' "$AML_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"; then
+            echo "::error::AML_KEYSTORE_BASE64 is not valid Base64. Copy the complete keystore.base64 file contents into the secret."
+            exit 1
+          fi
+          if [[ ! -s "$KEYSTORE_PATH" ]]; then
+            echo "::error::Decoded keystore is empty."
+            exit 1
+          fi
+          if ! keytool -list -v -keystore "$KEYSTORE_PATH" -storetype PKCS12 -storepass "$AML_KEYSTORE_PASSWORD" -alias "$AML_KEY_ALIAS" > "$RUNNER_TEMP/keytool-check.log" 2>&1; then
+            echo "::error::Cannot open PKCS12 keystore with supplied secret values. Safe keytool diagnostic follows (no secret values):"
+            cat "$RUNNER_TEMP/keytool-check.log"
+            exit 1
+          fi
+          if ! grep -q 'PrivateKeyEntry' "$RUNNER_TEMP/keytool-check.log"; then
+            echo "::error::The configured alias does not contain a PrivateKeyEntry; check AML_KEY_ALIAS."
+            exit 1
+          fi
+          echo "Persistent PKCS12 signing key and private-key alias verified."
           echo "AML_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
           echo "AML_KEYSTORE_PASSWORD=$AML_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
           echo "AML_KEY_ALIAS=$AML_KEY_ALIAS" >> "$GITHUB_ENV"
@@ -475,7 +495,7 @@ jobs:
           cd "$RUNNER_TEMP/aml33"
           gradle --init-script "$RUNNER_TEMP/aml-jvm-target.init.gradle" -Pkotlin.jvm.target.validation.mode=warning --no-daemon clean testDebugUnitTest assembleDebug
           BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk)
-          echo "$BADGING" | grep -F "versionCode='130' versionName='3.98.0-alpha'"
+          echo "$BADGING" | grep -F "versionCode='131' versionName='3.99.0-alpha'"
           echo "$BADGING" | grep -F "package: name='pl.cleantech.app'"
           CERTS=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk)
           echo "$CERTS" | grep -iF "b728c7bdac61662a732edd2fed92979dd86f91cf01dabf1039bd4038d3566b3"
@@ -483,7 +503,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.98.0-debug
+          name: AML-CleanTech-by-GAEL-ALFA-3.99.0-debug
           path: ${{ runner.temp }}/aml33/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
