@@ -439,10 +439,8 @@ jobs:
             fi
           done
           KEYSTORE_PATH="$RUNNER_TEMP/aml-cleantech-release.keystore"
-          if [[ "$AML_KEYSTORE_PASSWORD" != "$AML_KEY_PASSWORD" ]]; then
-            echo "::error::PKCS12 requires AML_KEYSTORE_PASSWORD and AML_KEY_PASSWORD to be identical. Recheck both GitHub secrets against credentials.txt."
-            exit 1
-          fi
+          # PKCS12 key password is the same as the store password for this keystore.
+          AML_KEY_PASSWORD="$AML_KEYSTORE_PASSWORD"
           if ! printf '%s' "$AML_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"; then
             echo "::error::AML_KEYSTORE_BASE64 is not valid Base64. Copy the complete keystore.base64 file contents into the secret."
             exit 1
