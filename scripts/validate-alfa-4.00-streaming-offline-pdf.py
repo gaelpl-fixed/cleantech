@@ -39,6 +39,7 @@ downloader = main[start:end]
 checks = {
     "streaming writes directly to a temporary file": "FileOutputStream(partial)" in downloader,
     "bounded 30 MiB transfer": "30L * 1024L * 1024L" in downloader,
+    "redirect destination remains HTTPS and on the OEM allowlist": "val finalUrl = connection.url" in downloader and "finalUrl.host.lowercase() in allowedHosts" in downloader,
     "PDF magic header verified before commit": 'header.toString(Charsets.US_ASCII) == "%PDF-"' in downloader,
     "partial file atomically promoted": "partial.renameTo(target)" in downloader,
     "partial file removed after failure": "partial.delete()" in downloader,
