@@ -31,6 +31,11 @@ new_function = r'''private suspend fun downloadOfficialMachineDocument(url: Stri
     val partial = File(target.parentFile, target.name + ".part")
     try {
         if (connection.responseCode !in 200..299) error("Serwer OEM zwrócił HTTP " + connection.responseCode + ".")
+        // Redirects are followed by HttpURLConnection; validate the final destination too.
+        val finalUrl = connection.url
+        require(finalUrl.protocol.equals("https", true) && finalUrl.host.lowercase() in allowedHosts) {
+            "Serwer OEM przekierował pobieranie poza dozwoloną listę producentów."
+        }
         target.parentFile?.mkdirs()
         var total = 0L
         connection.inputStream.use { input ->
