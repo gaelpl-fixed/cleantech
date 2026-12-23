@@ -11,7 +11,7 @@ checks={
  "gallery analysis runs in lifecycle-bound Compose coroutine":"scope.launch {" in f,
  "gallery bitmap decoding leaves UI thread":"withContext(Dispatchers.IO) { loadIdentificationPreview(context, uri) }" in f,
  "crop, perspective, quality and feature extraction run on Default":"withContext(Dispatchers.Default)" in f and "assessPhotoQuality(sourceBitmap)" in f and "computeVisualFeatureTokens(croppedBitmap)" in f,
- "OCR enhancement runs off UI thread":"val ocrBitmap = enhanceForOcr(croppedBitmap)" in f and f.index("enhanceForOcr(croppedBitmap)") < f.index("val prepared = try"),
+ "OCR enhancement runs off UI thread":"val ocrBitmap = enhanceForOcr(croppedBitmap)" in f and f.index("val prepared = try") < f.index("enhanceForOcr(croppedBitmap)"),
  "bounded bitmap remains shared by ML Kit":"InputImage.fromBitmap(sourceBitmap, 0)" in f and "InputImage.fromFilePath(context, uri)" not in f,
  "ML Kit tasks remain sequential":"recognizer.close()" in f and "startBarcodeScanning()" in f and "barcodeScanner.close()" in f and "startImageLabeling()" in f,
  "OOM during preparation resets processing and reports actionable error":"catch (error: OutOfMemoryError)" in f and "processing = false" in f and "Wybierz mniejszy plik" in f,
