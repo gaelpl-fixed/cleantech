@@ -18,33 +18,29 @@ new_related = '''    // Shared OEM numbers are shown for another machine only wh
         part.brand.equals(machine.brand, true) && (
             part.model.equals(machine.model, true) ||
             part.model.split(Regex("[/,]")).any { it.trim().equals(machine.model, true) } ||
-            explicitRelations.any { relation -> relation.partId == "\${part.brand.lowercase()}|\${part.number}" }
+            explicitRelations.any { relation -> relation.partId == "${part.brand.lowercase()}|${part.number}" }
         )
     }'''
-if main.count(old_related) != 1:
-    raise SystemExit(f"expected exactly one MachineDetailPage relatedParts block, found {main.count(old_related)}")
+if main.count(old_related) != 1: raise SystemExit(f"relatedParts block count {main.count(old_related)}")
 main = main.replace(old_related, new_related)
-old_relation = '''                        val relation = compatibilityRows.firstOrNull { it.partId == "\${p.brand.lowercase()}|\${p.number}" }
+old_relation = '''                        val relation = compatibilityRows.firstOrNull { it.partId == "${p.brand.lowercase()}|${p.number}" }
                         Text(buildString {
-                            append("\${p.brand} • \${p.model}\\nNr: \${p.number} • \${p.category}")'''
+                            append("${p.brand} • ${p.model}\\nNr: ${p.number} • ${p.category}")'''
 new_relation = '''                        val relation = compatibilityRows.firstOrNull {
-                            it.partId == "\${p.brand.lowercase()}|\${p.number}" &&
+                            it.partId == "${p.brand.lowercase()}|${p.number}" &&
                                 (selectedMachineId.isBlank() || it.machineId == selectedMachineId)
                         }
                         val displayedMachine = if (selectedMachine != null && relation?.machineId == selectedMachineId) {
-                            "\${selectedMachine.brand} \${selectedMachine.model}"
+                            "${selectedMachine.brand} ${selectedMachine.model}"
                         } else {
-                            "\${p.brand} \${p.model}"
+                            "${p.brand} ${p.model}"
                         }
                         Text(buildString {
-                            append("$displayedMachine\\nNr: \${p.number} • \${p.category}")'''
-if main.count(old_relation) != 1:
-    raise SystemExit(f"expected exactly one PartsPage relation display block, found {main.count(old_relation)}")
+                            append("$displayedMachine\\nNr: ${p.number} • ${p.category}")'''
+if main.count(old_relation) != 1: raise SystemExit(f"parts relation block count {main.count(old_relation)}")
 main = main.replace(old_relation, new_relation)
-if "versionCode = 132" not in gradle or 'versionName = "4.00.0-alpha"' not in gradle:
-    raise SystemExit("unexpected base version; refusing to overwrite")
-gradle = gradle.replace("versionCode = 132", "versionCode = 133", 1)
-gradle = gradle.replace('versionName = "4.00.0-alpha"', 'versionName = "4.01.0-alpha"', 1)
+if "versionCode = 132" not in gradle or 'versionName = "4.00.0-alpha"' not in gradle: raise SystemExit("unexpected base version")
+gradle = gradle.replace("versionCode = 132", "versionCode = 133", 1).replace('versionName = "4.00.0-alpha"', 'versionName = "4.01.0-alpha"', 1)
 main_path.write_text(main, encoding="utf-8")
 gradle_path.write_text(gradle, encoding="utf-8")
-print("ALFA 4.01 applied: relation-aware shared OEM parts, selected-machine-scoped relation status/display, version 133.")
+print("ALFA 4.01 patch applied.")
