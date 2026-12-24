@@ -35,7 +35,7 @@ jobs:
       - name: Prepare offline T5 image seed
         run: |
           set -euo pipefail
-          unzip -q "$RUNNER_TEMP/alfa384-artifact/AML-CleanTech-by-GAEL-ALFA-3.84-source.zip" -d "$RUNNER_TEMP/alfa384-source"
+          unzip -q "$RUNNER_TEMP/alfa384-artifact/AML-CleanTech-by-GAEL-ALFA-4.02.0-source.zip" -d "$RUNNER_TEMP/alfa384-source"
           mkdir -p "$GITHUB_WORKSPACE/data/reference-images"
           cp "$RUNNER_TEMP/alfa384-source/aml33/app/src/main/assets/reference-images/tennant-t5-commons-crop.jpg" "$GITHUB_WORKSPACE/data/reference-images/tennant-t5-commons-crop.jpg"
           echo "48ac4d3230b673a4a6745924a656ad7053218de38ebcc4d7c40dba796383f01e  $GITHUB_WORKSPACE/data/reference-images/tennant-t5-commons-crop.jpg" | sha256sum --check
