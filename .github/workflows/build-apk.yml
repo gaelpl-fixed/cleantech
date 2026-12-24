@@ -27,8 +27,8 @@ jobs:
       - name: Restore verified Tennant T5 reference crop
         uses: actions/download-artifact@v4
         with:
-          name: AML-CleanTech-by-GAEL-ALFA-3.84-source
-          run-id: 48474896788
+          name: AML-CleanTech-by-GAEL-ALFA-4.02.0-source
+          run-id: 51306226115
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/alfa384-artifact
 
