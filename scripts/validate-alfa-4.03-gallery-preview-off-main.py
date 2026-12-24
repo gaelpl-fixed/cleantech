@@ -12,6 +12,9 @@ checks={
  'crop refresh responds to crop controls':'LaunchedEffect(preview, cropLeft, cropTop, cropWidth, cropHeight, perspectiveEnabled, plateCorners)' in s,
  'analysis decoder remains on IO':'withContext(Dispatchers.IO) { loadIdentificationPreview(context, uri) }' in s,
  'analysis preprocessing remains on Default':'withContext(Dispatchers.Default)' in s and 'computeVisualFeatureTokens(croppedBitmap)' in s,
+ 'gallery preview uses stable local bitmap snapshot':'val previewCardBitmap = preview' in s and 'Image(bitmap=previewCardBitmap.asImageBitmap()' in s,
+ 'crop editor uses stable local bitmap snapshot':'val cropSourceBitmap = preview' in s and 'cropSourceBitmap.width.toFloat() / cropSourceBitmap.height.toFloat()' in s and 'bitmap = cropSourceBitmap.asImageBitmap()' in s,
+ 'crop result uses stable local bitmap snapshot':'val cropResultBitmap = cropPreview' in s and 'cropResultBitmap.asImageBitmap()' in s,
  'versionCode 135':'versionCode = 135' in b,
  'versionName 4.03.0-alpha':'versionName = "4.03.0-alpha"' in b,
 }
