@@ -6,7 +6,7 @@ main_path = app / "app/src/main/java/pl/cleantech/app/MainActivity.kt"
 gradle_path = app / "app/build.gradle.kts"
 source = main_path.read_text(encoding="utf-8")
 start_marker = "private fun loadIdentificationPreview("
-end_marker = "\\nprivate data class PhotoQuality"
+end_marker = "\nprivate data class PhotoQuality"
 start = source.find(start_marker)
 if start < 0:
     raise SystemExit("ALFA 4.04: decoder function start missing")
