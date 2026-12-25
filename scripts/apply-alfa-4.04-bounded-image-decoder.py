@@ -8,10 +8,22 @@ source = main_path.read_text(encoding="utf-8")
 old = """private fun loadIdentificationPreview(context: Context, uri: Uri): Bitmap? = try {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+    val longestSide = maxOf(bounds.outWidth, bounds.outHeight)
     var sample = 1
-    while (bounds.outWidth / sample > 960 || bounds.outHeight / sample > 960) sample *= 2
-    val options = BitmapFactory.Options().apply { inSampleSize = sample.coerceAtLeast(1) }
-    context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+    while (longestSide / sample > 960) {
+        if (sample >= (1 shl 29)) return null
+        sample *= 2
+    }
+    val options = BitmapFactory.Options().apply {
+        inJustDecodeBounds = false
+        inSampleSize = sample
+        inScaled = false
+        inPreferredConfig = Bitmap.Config.ARGB_8888
+    }
+    val imageStream = context.contentResolver.openInputStream(uri) ?: return null
+    imageStream.use { BitmapFactory.decodeStream(it, null, options) }
+} catch (_: OutOfMemoryError) {
+    null
 } catch (_: Exception) { null }"""
 new = """private fun loadIdentificationPreview(context: Context, uri: Uri): Bitmap? {
     return try {
