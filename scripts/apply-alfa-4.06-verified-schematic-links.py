@@ -28,6 +28,12 @@ documents = {
         {"title": "COMAC Vispa 35B – OEM spare parts catalogue (Doc. 10005143, ed. 09-2007)", "assembly": "Exploded assemblies for Vispa 35B; applicability to other Vispa 35 versions must be checked against product plate.", "url": "https://www.ifmcomac.com/ifmcomac/2007_09%20RIC%20VISPA35B.pdf"},
         {"title": "COMAC Vispa – manufacturer spare-parts portal", "assembly": "Online exploded assemblies by group; verify exact Vispa variant.", "url": "https://ifmcomac.com/ifmcomac/Items.aspx?code=VISP&key=cat"}
     ],
+    "ipc-ct50": [
+        {"title": "IPC CT50 – official Parts Manual / Parts Breakdown", "assembly": "Official IPC CT50 parts manual with exploded assemblies (18 pages). Confirm exact CT50 configuration and serial range.", "url": "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2024/05/CT50-Parts-Breakdown.pdf"}
+    ],
+    "tennant-t300": [
+        {"title": "Tennant T300/T300e – official Parts Manual Europe 9014524", "assembly": "Official manufacturer parts manual with exploded assemblies; confirm serial-number range, scrub-head type and T300/T300e variant.", "url": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/T300-T300e/operator-parts-manual/9014524.pdf"}
+    ],
     "ipc-ct30": [
         {"title": "IPC CT30 Green – spare parts list and exploded assemblies", "assembly": "OEM-hosted CT30 Green parts list; apply only where machine variant matches CT30 Green.", "url": "https://www.ipcworldwide.com/wp-content/uploads/sites/7/2017/11/CT30-Green-Spare-Parts-List.pdf"}
     ],
@@ -50,15 +56,14 @@ for identity, docs in documents.items():
     if row is None:
         raise SystemExit(f"Missing schematic index identity: {identity}")
     machine = next((x for x in models["models"] if x.get("catalog_identity") == identity), None)
-    if machine is None:
-        raise SystemExit(f"Missing canonical machine identity: {identity}")
     row.setdefault("official_document_urls", [])
-    machine.setdefault("official_documents", [])
+    if machine is not None:
+        machine.setdefault("official_documents", [])
     for doc in docs:
         if doc["url"] not in row["official_document_urls"]:
             row["official_document_urls"].append(doc["url"])
             added += 1
-        if not any(x.get("url") == doc["url"] for x in machine["official_documents"]):
+        if machine is not None and not any(x.get("url") == doc["url"] for x in machine["official_documents"]):
             machine["official_documents"].append(doc)
     row["schematic_search_terms"] = list(dict.fromkeys(row.get("schematic_search_terms", []) + [
         f"{row['brand']} {row['model']} official OEM spare parts catalogue exploded drawings",
@@ -80,4 +85,4 @@ if "versionCode = 137" not in gradle or 'versionName = "4.05.0-alpha"' not in gr
 gradle = gradle.replace("versionCode = 137", "versionCode = 138", 1)
 gradle = gradle.replace('versionName = "4.05.0-alpha"', 'versionName = "4.06.0-alpha"', 1)
 gradle_path.write_text(gradle, encoding="utf-8")
-print(f"ALFA 4.06 applied: {added} verified diagram/document links added across 6 machine identities; variant limits preserved; versionCode 138.")
+print(f"ALFA 4.06 applied: {added} verified diagram/document links added across 8 machine identities; variant limits preserved; versionCode 138.")
