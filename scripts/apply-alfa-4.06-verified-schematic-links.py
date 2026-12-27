@@ -44,6 +44,30 @@ documents = {
     "tennant-t500": [
         {"title": "Tennant T500 – official Parts Manual Europe 9015530", "assembly": "Official manufacturer parts manual with exploded assemblies and electrical diagrams; select the correct serial-number range and scrub-head configuration.", "url": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20walk-behinds/T500-T500e/operator-parts-manual/9015530.pdf"}
     ],
+    "numatic-hfm1515-r": [
+        {"title": "Numatic HFM1515-R – official technical documents and exploded drawings", "assembly": "Manufacturer technical-document page for HFM1515G/HFM1515R; confirm R version and serial range.", "url": "https://numaticsupport.com/technical-documents/hfm1515g/"}
+    ],
+    "numatic-hfm1523-r": [
+        {"title": "Numatic HFM1523-R – official technical documents and exploded drawings", "assembly": "Manufacturer technical-document page for HFM1523G/HFM1523R; confirm R version and serial range.", "url": "https://numaticsupport.com/technical-documents/hurricane-hfm1523g/"}
+    ],
+    "numatic-hfm1530-r": [
+        {"title": "Numatic HFM1530-R – official technical documents and exploded drawings", "assembly": "Manufacturer technical-document page for HFM1530G/HFM1530R; confirm R version and serial range.", "url": "https://numaticsupport.com/technical-documents/hfm1530g/"}
+    ],
+    "numatic-tt4045g": [
+        {"title": "Numatic TT4045G – official technical documents and exploded drawings", "assembly": "Manufacturer support page for TT4045G; check the machine plate and document revision.", "url": "https://numaticsupport.com/technical-documents/tt4045g/"}
+    ],
+    "numatic-tt4055g": [
+        {"title": "Numatic TT4055G – official technical documents and exploded drawings", "assembly": "Manufacturer support page for TT4055G; check the machine plate and document revision.", "url": "https://numaticsupport.com/technical-documents/tt4055g/"}
+    ],
+    "numatic-244nx-rc": [
+        {"title": "Numatic NUC244NX-RC – official technical documents and interactive spares model", "assembly": "Dedicated manufacturer page for NUC244NX-RC. Do not mix with standard NUC 244NX; use only the RC-specific spare model.", "url": "https://numaticsupport.com/technical-documents/nuc244nx-rc/"}
+    ],
+    "numatic-ncc220nx": [
+        {"title": "Numatic NCC220NX – official technical documents and CAS exploded drawings", "assembly": "Manufacturer page for NuClean NCC220 NX with CAS exploded drawings and fitting instructions.", "url": "https://numaticsupport.com/technical-documents/nu-clean-ncc220-nx/"}
+    ],
+    "numatic-ncc440nx": [
+        {"title": "Numatic NCC440NX – official technical documents and exploded drawings", "assembly": "Manufacturer page for NCC440NX with exploded drawings and CAS fitting instructions. Confirm revision/variant.", "url": "https://numaticsupport.com/technical-documents/ncc-440nx/"}
+    ],
     "numatic-tt1840g": [
         {"title": "Numatic TT1840G – official technical documents and exploded drawing", "assembly": "Manufacturer support page; open the TT1840G Exploded Drawing document. Confirm TT1840G/HT1840 variant before applying parts.", "url": "https://numaticsupport.com/technical-documents/tt1840g/"},
         {"title": "Numatic TT1840G – official product page and downloads", "assembly": "Manufacturer product page listing TT1840G Exploded Drawing and related manuals.", "url": "https://numatic.com/products/tt1840g/"}
@@ -85,4 +109,4 @@ if "versionCode = 137" not in gradle or 'versionName = "4.05.0-alpha"' not in gr
 gradle = gradle.replace("versionCode = 137", "versionCode = 138", 1)
 gradle = gradle.replace('versionName = "4.05.0-alpha"', 'versionName = "4.06.0-alpha"', 1)
 gradle_path.write_text(gradle, encoding="utf-8")
-print(f"ALFA 4.06 applied: {added} verified diagram/document links added across 8 machine identities; variant limits preserved; versionCode 138.")
+print(f"ALFA 4.06 applied: {added} verified diagram/document links added across 16 machine identities; variant limits preserved; versionCode 138.")
