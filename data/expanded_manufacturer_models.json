@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Rozszerzony katalog rozpoznawania AML CleanTech. Lista modeli Nilfisk oparta na oficjalnych katalogach producenta; modele IPC oparte na katalogu IPC. Aliasy i zapytania zdjęć/dokumentów są wskazówkami wyszukiwania, nie potwierdzonymi zdjęciami ani dokumentami pobranymi do aplikacji.",
+  "description": "Rozszerzony katalog rozpoznawania AML CleanTech. Lista modeli Nilfisk oparta na oficjalnych katalogach producenta; modele IPC oparte na katalogu IPC. Aliasy i zapytania zdjęć/dokumentów są wskazówkami wyszukiwania, nie potwierdzonymi zdjęciami ani dokumentami pobranymi do aplikacji. Uzupełniono katalog wizualnego rozpoznawania o modele Numatic z osobnego indeksu producenta; wpisy NUC 244NX oraz 244NX-RC pozostawiono bez zmian poza zakresem tej aktualizacji.",
   "models": [
     {
       "brand": "Comac",
@@ -8766,12 +8766,4448 @@
         "TASKI swingo 3500 brushes pads squeegee blades filters replacement parts",
         "TASKI swingo 3500 parts list exploded view"
       ]
+    },
+    {
+      "brand": "Numatic",
+      "model": "HFM1515-R",
+      "range": "FloorCare",
+      "type": "Maszyna jednotarczowa / szorująca",
+      "aliases": [
+        "HFM1515",
+        "HFM 1515",
+        "HFM1515R",
+        "Hurricane",
+        "Nu-Shine"
+      ],
+      "visual_search_terms": [
+        "Numatic HFM1515-R",
+        "Numatic HFM1515-R cleaning machine",
+        "Numatic HFM1515-R floor cleaning machine",
+        "Numatic HFM1515-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HFM1515-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HFM1515-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic HFM1515-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic HFM1515-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic HFM1515-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic HFM1515-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic HFM1515-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic HFM1515-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HFM1515-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HFM1515-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HFM1515-R rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HFM1515-R floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HFM1515-R floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HFM1515-R floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HFM1515-R floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-hfm1515-r",
+      "schematic_search_terms": [
+        "Numatic HFM1515-R official exploded parts diagram",
+        "Numatic HFM1515-R official wiring electrical schematic",
+        "Numatic HFM1515-R manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HFM1515-R official OEM spare parts catalog",
+        "Numatic HFM1515-R brushes pads squeegee blades filters replacement parts",
+        "Numatic HFM1515-R parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HFM1523-R",
+      "range": "FloorCare",
+      "type": "Maszyna jednotarczowa / uniwersalna",
+      "aliases": [
+        "HFM1523",
+        "HFM 1523",
+        "HFM1523R"
+      ],
+      "visual_search_terms": [
+        "Numatic HFM1523-R",
+        "Numatic HFM1523-R cleaning machine",
+        "Numatic HFM1523-R floor cleaning machine",
+        "Numatic HFM1523-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HFM1523-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HFM1523-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic HFM1523-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic HFM1523-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic HFM1523-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic HFM1523-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic HFM1523-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic HFM1523-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HFM1523-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HFM1523-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HFM1523-R rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HFM1523-R floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HFM1523-R floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HFM1523-R floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HFM1523-R floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-hfm1523-r",
+      "schematic_search_terms": [
+        "Numatic HFM1523-R official exploded parts diagram",
+        "Numatic HFM1523-R official wiring electrical schematic",
+        "Numatic HFM1523-R manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HFM1523-R official OEM spare parts catalog",
+        "Numatic HFM1523-R brushes pads squeegee blades filters replacement parts",
+        "Numatic HFM1523-R parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HFM1530-R",
+      "range": "FloorCare",
+      "type": "Maszyna jednotarczowa / polerująca",
+      "aliases": [
+        "HFM1530",
+        "HFM 1530",
+        "HFM1530R"
+      ],
+      "visual_search_terms": [
+        "Numatic HFM1530-R",
+        "Numatic HFM1530-R cleaning machine",
+        "Numatic HFM1530-R floor cleaning machine",
+        "Numatic HFM1530-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HFM1530-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HFM1530-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic HFM1530-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic HFM1530-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic HFM1530-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic HFM1530-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic HFM1530-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic HFM1530-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HFM1530-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HFM1530-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HFM1530-R rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HFM1530-R floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HFM1530-R floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HFM1530-R floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HFM1530-R floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-hfm1530-r",
+      "schematic_search_terms": [
+        "Numatic HFM1530-R official exploded parts diagram",
+        "Numatic HFM1530-R official wiring electrical schematic",
+        "Numatic HFM1530-R manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HFM1530-R official OEM spare parts catalog",
+        "Numatic HFM1530-R brushes pads squeegee blades filters replacement parts",
+        "Numatic HFM1530-R parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HNS1550-R",
+      "range": "FloorCare",
+      "type": "Polerka wysokoobrotowa",
+      "aliases": [
+        "HNS1550",
+        "HNS 1550",
+        "HNS1550R",
+        "burnisher"
+      ],
+      "visual_search_terms": [
+        "Numatic HNS1550-R",
+        "Numatic HNS1550-R cleaning machine",
+        "Numatic HNS1550-R floor cleaning machine",
+        "Numatic HNS1550-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HNS1550-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HNS1550-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic HNS1550-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic HNS1550-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic HNS1550-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic HNS1550-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic HNS1550-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic HNS1550-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HNS1550-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HNS1550-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HNS1550-R rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HNS1550-R floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HNS1550-R floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HNS1550-R floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HNS1550-R floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-hns1550-r",
+      "schematic_search_terms": [
+        "Numatic HNS1550-R official exploded parts diagram",
+        "Numatic HNS1550-R official wiring electrical schematic",
+        "Numatic HNS1550-R manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HNS1550-R official OEM spare parts catalog",
+        "Numatic HNS1550-R brushes pads squeegee blades filters replacement parts",
+        "Numatic HNS1550-R parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NLL332-R",
+      "range": "FloorCare",
+      "type": "Maszyna jednotarczowa Lo-Line",
+      "aliases": [
+        "NLL332",
+        "NLL 332",
+        "NLL332R",
+        "Lo-Line"
+      ],
+      "visual_search_terms": [
+        "Numatic NLL332-R",
+        "Numatic NLL332-R cleaning machine",
+        "Numatic NLL332-R floor cleaning machine",
+        "Numatic NLL332-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NLL332-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NLL332-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic NLL332-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic NLL332-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic NLL332-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic NLL332-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic NLL332-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic NLL332-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NLL332-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NLL332-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NLL332-R rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic NLL332-R floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic NLL332-R floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic NLL332-R floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic NLL332-R floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-nll332-r",
+      "schematic_search_terms": [
+        "Numatic NLL332-R official exploded parts diagram",
+        "Numatic NLL332-R official wiring electrical schematic",
+        "Numatic NLL332-R manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic NLL332-R official OEM spare parts catalog",
+        "Numatic NLL332-R brushes pads squeegee blades filters replacement parts",
+        "Numatic NLL332-R parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT1840G",
+      "range": "FloorCare",
+      "type": "Szorowarka kablowa TwinTec",
+      "aliases": [
+        "TT1840",
+        "TT 1840",
+        "TT1840G"
+      ],
+      "visual_search_terms": [
+        "Numatic TT1840G",
+        "Numatic TT1840G cleaning machine",
+        "Numatic TT1840G floor cleaning machine",
+        "Numatic TT1840G scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TT1840G front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TT1840G rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TT1840G left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TT1840G right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TT1840G operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TT1840G operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TT1840G recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TT1840G clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TT1840G brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TT1840G squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TT1840G rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TT1840G floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TT1840G floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TT1840G floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TT1840G floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-tt1840g",
+      "schematic_search_terms": [
+        "Numatic TT1840G official exploded parts diagram",
+        "Numatic TT1840G official wiring electrical schematic",
+        "Numatic TT1840G manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TT1840G official OEM spare parts catalog",
+        "Numatic TT1840G brushes pads squeegee blades filters replacement parts",
+        "Numatic TT1840G parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT4045G",
+      "range": "FloorCare",
+      "type": "Szorowarka kablowa TwinTec",
+      "aliases": [
+        "TT4045",
+        "TT 4045",
+        "TT4045G"
+      ],
+      "visual_search_terms": [
+        "Numatic TT4045G",
+        "Numatic TT4045G cleaning machine",
+        "Numatic TT4045G floor cleaning machine",
+        "Numatic TT4045G scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TT4045G front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TT4045G rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TT4045G left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TT4045G right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TT4045G operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TT4045G operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TT4045G recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TT4045G clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TT4045G brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TT4045G squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TT4045G rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TT4045G floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TT4045G floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TT4045G floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TT4045G floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-tt4045g",
+      "schematic_search_terms": [
+        "Numatic TT4045G official exploded parts diagram",
+        "Numatic TT4045G official wiring electrical schematic",
+        "Numatic TT4045G manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TT4045G official OEM spare parts catalog",
+        "Numatic TT4045G brushes pads squeegee blades filters replacement parts",
+        "Numatic TT4045G parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT4055G",
+      "range": "FloorCare",
+      "type": "Szorowarka kablowa TwinTec",
+      "aliases": [
+        "TT4055",
+        "TT 4055",
+        "TT4055G"
+      ],
+      "visual_search_terms": [
+        "Numatic TT4055G",
+        "Numatic TT4055G cleaning machine",
+        "Numatic TT4055G floor cleaning machine",
+        "Numatic TT4055G scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TT4055G front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TT4055G rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TT4055G left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TT4055G right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TT4055G operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TT4055G operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TT4055G recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TT4055G clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TT4055G brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TT4055G squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TT4055G rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TT4055G floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TT4055G floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TT4055G floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TT4055G floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-tt4055g",
+      "schematic_search_terms": [
+        "Numatic TT4055G official exploded parts diagram",
+        "Numatic TT4055G official wiring electrical schematic",
+        "Numatic TT4055G manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TT4055G official OEM spare parts catalog",
+        "Numatic TT4055G brushes pads squeegee blades filters replacement parts",
+        "Numatic TT4055G parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TT6650G",
+      "range": "FloorCare",
+      "type": "Szorowarka kablowa TwinTec",
+      "aliases": [
+        "TT6650",
+        "TT 6650",
+        "TT6650G"
+      ],
+      "visual_search_terms": [
+        "Numatic TT6650G",
+        "Numatic TT6650G cleaning machine",
+        "Numatic TT6650G floor cleaning machine",
+        "Numatic TT6650G scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TT6650G front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TT6650G rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TT6650G left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TT6650G right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TT6650G operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TT6650G operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TT6650G recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TT6650G clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TT6650G brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TT6650G squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TT6650G rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TT6650G floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TT6650G floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TT6650G floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TT6650G floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-tt6650g",
+      "schematic_search_terms": [
+        "Numatic TT6650G official exploded parts diagram",
+        "Numatic TT6650G official wiring electrical schematic",
+        "Numatic TT6650G manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TT6650G official OEM spare parts catalog",
+        "Numatic TT6650G brushes pads squeegee blades filters replacement parts",
+        "Numatic TT6650G parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "220NX",
+      "range": "FloorCare",
+      "type": "Kompaktowa szorowarka bezprzewodowa",
+      "aliases": [
+        "220 NX",
+        "NuClean Compact 220",
+        "NX300"
+      ],
+      "visual_search_terms": [
+        "Numatic 220NX",
+        "Numatic 220NX cleaning machine",
+        "Numatic 220NX floor cleaning machine",
+        "Numatic 220NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic 220NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic 220NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic 220NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic 220NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic 220NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic 220NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic 220NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic 220NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic 220NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic 220NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic 220NX rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic 220NX floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic 220NX floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic 220NX floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic 220NX floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-220nx",
+      "schematic_search_terms": [
+        "Numatic 220NX official exploded parts diagram",
+        "Numatic 220NX official wiring electrical schematic",
+        "Numatic 220NX manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic 220NX official OEM spare parts catalog",
+        "Numatic 220NX brushes pads squeegee blades filters replacement parts",
+        "Numatic 220NX parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "440NX",
+      "range": "FloorCare",
+      "type": "Kompaktowa szorowarka bezprzewodowa",
+      "aliases": [
+        "440 NX",
+        "NuClean Compact 440",
+        "NX300"
+      ],
+      "visual_search_terms": [
+        "Numatic 440NX",
+        "Numatic 440NX cleaning machine",
+        "Numatic 440NX floor cleaning machine",
+        "Numatic 440NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic 440NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic 440NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic 440NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic 440NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic 440NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic 440NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic 440NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic 440NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic 440NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic 440NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic 440NX rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic 440NX floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic 440NX floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic 440NX floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic 440NX floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-440nx",
+      "schematic_search_terms": [
+        "Numatic 440NX official exploded parts diagram",
+        "Numatic 440NX official wiring electrical schematic",
+        "Numatic 440NX manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic 440NX official OEM spare parts catalog",
+        "Numatic 440NX brushes pads squeegee blades filters replacement parts",
+        "Numatic 440NX parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "440NX FLEX",
+      "range": "FloorCare",
+      "type": "Szorowarka kompaktowa FlexCore",
+      "aliases": [
+        "440NX Flex",
+        "440 NX FLEX",
+        "440NXFLEX"
+      ],
+      "visual_search_terms": [
+        "Numatic 440NX FLEX",
+        "Numatic 440NX FLEX cleaning machine",
+        "Numatic 440NX FLEX floor cleaning machine",
+        "Numatic 440NX FLEX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic 440NX FLEX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic 440NX FLEX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic 440NX FLEX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic 440NX FLEX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic 440NX FLEX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic 440NX FLEX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic 440NX FLEX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic 440NX FLEX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic 440NX FLEX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic 440NX FLEX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic 440NX FLEX rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic 440NX FLEX floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic 440NX FLEX floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic 440NX FLEX floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic 440NX FLEX floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-440nx-flex",
+      "schematic_search_terms": [
+        "Numatic 440NX FLEX official exploded parts diagram",
+        "Numatic 440NX FLEX official wiring electrical schematic",
+        "Numatic 440NX FLEX manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic 440NX FLEX official OEM spare parts catalog",
+        "Numatic 440NX FLEX brushes pads squeegee blades filters replacement parts",
+        "Numatic 440NX FLEX parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "440NX DRIVE",
+      "range": "FloorCare",
+      "type": "Szorowarka kompaktowa z napędem",
+      "aliases": [
+        "440NX Drive",
+        "440 NX DRIVE",
+        "440NXDRIVE"
+      ],
+      "visual_search_terms": [
+        "Numatic 440NX DRIVE",
+        "Numatic 440NX DRIVE cleaning machine",
+        "Numatic 440NX DRIVE floor cleaning machine",
+        "Numatic 440NX DRIVE scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic 440NX DRIVE front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic 440NX DRIVE rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic 440NX DRIVE left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic 440NX DRIVE right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic 440NX DRIVE operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic 440NX DRIVE operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic 440NX DRIVE recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic 440NX DRIVE clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic 440NX DRIVE brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic 440NX DRIVE squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic 440NX DRIVE rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic 440NX DRIVE floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic 440NX DRIVE floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic 440NX DRIVE floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic 440NX DRIVE floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-440nx-drive",
+      "schematic_search_terms": [
+        "Numatic 440NX DRIVE official exploded parts diagram",
+        "Numatic 440NX DRIVE official wiring electrical schematic",
+        "Numatic 440NX DRIVE manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic 440NX DRIVE official OEM spare parts catalog",
+        "Numatic 440NX DRIVE brushes pads squeegee blades filters replacement parts",
+        "Numatic 440NX DRIVE parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TTB1840NX-R",
+      "range": "FloorCare",
+      "type": "Szorowarka bateryjna NX300",
+      "aliases": [
+        "TTB1840NXR",
+        "TTB1840NX",
+        "TTB 1840 NX R",
+        "NX300"
+      ],
+      "visual_search_terms": [
+        "Numatic TTB1840NX-R",
+        "Numatic TTB1840NX-R cleaning machine",
+        "Numatic TTB1840NX-R floor cleaning machine",
+        "Numatic TTB1840NX-R scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TTB1840NX-R front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TTB1840NX-R rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TTB1840NX-R left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TTB1840NX-R right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TTB1840NX-R operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TTB1840NX-R operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TTB1840NX-R recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TTB1840NX-R clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TTB1840NX-R brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TTB1840NX-R squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TTB1840NX-R rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TTB1840NX-R floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TTB1840NX-R floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TTB1840NX-R floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TTB1840NX-R floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-ttb1840nx-r",
+      "schematic_search_terms": [
+        "Numatic TTB1840NX-R official exploded parts diagram",
+        "Numatic TTB1840NX-R official wiring electrical schematic",
+        "Numatic TTB1840NX-R manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TTB1840NX-R official OEM spare parts catalog",
+        "Numatic TTB1840NX-R brushes pads squeegee blades filters replacement parts",
+        "Numatic TTB1840NX-R parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TTB1840G",
+      "range": "FloorCare",
+      "type": "Szorowarka bateryjna TwinTec",
+      "aliases": [
+        "TTB1840",
+        "TTB 1840",
+        "TTB1840G"
+      ],
+      "visual_search_terms": [
+        "Numatic TTB1840G",
+        "Numatic TTB1840G cleaning machine",
+        "Numatic TTB1840G floor cleaning machine",
+        "Numatic TTB1840G scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TTB1840G front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TTB1840G rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TTB1840G left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TTB1840G right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TTB1840G operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TTB1840G operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TTB1840G recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TTB1840G clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TTB1840G brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TTB1840G squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TTB1840G rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TTB1840G floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TTB1840G floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TTB1840G floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TTB1840G floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-ttb1840g",
+      "schematic_search_terms": [
+        "Numatic TTB1840G official exploded parts diagram",
+        "Numatic TTB1840G official wiring electrical schematic",
+        "Numatic TTB1840G manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TTB1840G official OEM spare parts catalog",
+        "Numatic TTB1840G brushes pads squeegee blades filters replacement parts",
+        "Numatic TTB1840G parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TTB516NX",
+      "range": "FloorCare",
+      "type": "Szorowarka bateryjna NX300",
+      "aliases": [
+        "TTB 516 NX",
+        "TTB516",
+        "NX300"
+      ],
+      "visual_search_terms": [
+        "Numatic TTB516NX",
+        "Numatic TTB516NX cleaning machine",
+        "Numatic TTB516NX floor cleaning machine",
+        "Numatic TTB516NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TTB516NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TTB516NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TTB516NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TTB516NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TTB516NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TTB516NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TTB516NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TTB516NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TTB516NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TTB516NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TTB516NX rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TTB516NX floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TTB516NX floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TTB516NX floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TTB516NX floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-ttb516nx",
+      "schematic_search_terms": [
+        "Numatic TTB516NX official exploded parts diagram",
+        "Numatic TTB516NX official wiring electrical schematic",
+        "Numatic TTB516NX manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TTB516NX official OEM spare parts catalog",
+        "Numatic TTB516NX brushes pads squeegee blades filters replacement parts",
+        "Numatic TTB516NX parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL3045",
+      "range": "FloorCare",
+      "type": "Szorowarka prowadzona NX1K",
+      "aliases": [
+        "TBL 3045",
+        "NX1K"
+      ],
+      "visual_search_terms": [
+        "Numatic TBL3045",
+        "Numatic TBL3045 cleaning machine",
+        "Numatic TBL3045 floor cleaning machine",
+        "Numatic TBL3045 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TBL3045 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TBL3045 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TBL3045 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TBL3045 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TBL3045 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TBL3045 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TBL3045 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TBL3045 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TBL3045 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TBL3045 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TBL3045 rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TBL3045 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TBL3045 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TBL3045 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TBL3045 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-tbl3045",
+      "schematic_search_terms": [
+        "Numatic TBL3045 official exploded parts diagram",
+        "Numatic TBL3045 official wiring electrical schematic",
+        "Numatic TBL3045 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TBL3045 official OEM spare parts catalog",
+        "Numatic TBL3045 brushes pads squeegee blades filters replacement parts",
+        "Numatic TBL3045 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL4045",
+      "range": "FloorCare",
+      "type": "Szorowarka prowadzona NX1K",
+      "aliases": [
+        "TBL 4045",
+        "NX1K"
+      ],
+      "visual_search_terms": [
+        "Numatic TBL4045",
+        "Numatic TBL4045 cleaning machine",
+        "Numatic TBL4045 floor cleaning machine",
+        "Numatic TBL4045 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TBL4045 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TBL4045 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TBL4045 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TBL4045 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TBL4045 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TBL4045 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TBL4045 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TBL4045 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TBL4045 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TBL4045 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TBL4045 rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TBL4045 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TBL4045 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TBL4045 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TBL4045 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-tbl4045",
+      "schematic_search_terms": [
+        "Numatic TBL4045 official exploded parts diagram",
+        "Numatic TBL4045 official wiring electrical schematic",
+        "Numatic TBL4045 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TBL4045 official OEM spare parts catalog",
+        "Numatic TBL4045 brushes pads squeegee blades filters replacement parts",
+        "Numatic TBL4045 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL4055",
+      "range": "FloorCare",
+      "type": "Szorowarka prowadzona NX1K",
+      "aliases": [
+        "TBL 4055",
+        "NX1K"
+      ],
+      "visual_search_terms": [
+        "Numatic TBL4055",
+        "Numatic TBL4055 cleaning machine",
+        "Numatic TBL4055 floor cleaning machine",
+        "Numatic TBL4055 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TBL4055 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TBL4055 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TBL4055 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TBL4055 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TBL4055 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TBL4055 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TBL4055 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TBL4055 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TBL4055 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TBL4055 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TBL4055 rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TBL4055 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TBL4055 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TBL4055 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TBL4055 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-tbl4055",
+      "schematic_search_terms": [
+        "Numatic TBL4055 official exploded parts diagram",
+        "Numatic TBL4055 official wiring electrical schematic",
+        "Numatic TBL4055 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TBL4055 official OEM spare parts catalog",
+        "Numatic TBL4055 brushes pads squeegee blades filters replacement parts",
+        "Numatic TBL4055 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL6055",
+      "range": "FloorCare",
+      "type": "Szorowarka prowadzona NX1K",
+      "aliases": [
+        "TBL 6055",
+        "NX1K"
+      ],
+      "visual_search_terms": [
+        "Numatic TBL6055",
+        "Numatic TBL6055 cleaning machine",
+        "Numatic TBL6055 floor cleaning machine",
+        "Numatic TBL6055 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TBL6055 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TBL6055 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TBL6055 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TBL6055 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TBL6055 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TBL6055 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TBL6055 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TBL6055 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TBL6055 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TBL6055 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TBL6055 rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TBL6055 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TBL6055 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TBL6055 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TBL6055 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-tbl6055",
+      "schematic_search_terms": [
+        "Numatic TBL6055 official exploded parts diagram",
+        "Numatic TBL6055 official wiring electrical schematic",
+        "Numatic TBL6055 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TBL6055 official OEM spare parts catalog",
+        "Numatic TBL6055 brushes pads squeegee blades filters replacement parts",
+        "Numatic TBL6055 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TBL8572",
+      "range": "FloorCare",
+      "type": "Szorowarka prowadzona, podwójna szczotka",
+      "aliases": [
+        "TBL 8572",
+        "NX1K"
+      ],
+      "visual_search_terms": [
+        "Numatic TBL8572",
+        "Numatic TBL8572 cleaning machine",
+        "Numatic TBL8572 floor cleaning machine",
+        "Numatic TBL8572 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TBL8572 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TBL8572 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TBL8572 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TBL8572 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TBL8572 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TBL8572 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TBL8572 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TBL8572 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TBL8572 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TBL8572 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TBL8572 rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TBL8572 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TBL8572 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TBL8572 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TBL8572 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-tbl8572",
+      "schematic_search_terms": [
+        "Numatic TBL8572 official exploded parts diagram",
+        "Numatic TBL8572 official wiring electrical schematic",
+        "Numatic TBL8572 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TBL8572 official OEM spare parts catalog",
+        "Numatic TBL8572 brushes pads squeegee blades filters replacement parts",
+        "Numatic TBL8572 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "CRL8055",
+      "range": "FloorCare",
+      "type": "Szorowarka samojezdna NX1K",
+      "aliases": [
+        "CRL 8055",
+        "NX1K",
+        "ride on"
+      ],
+      "visual_search_terms": [
+        "Numatic CRL8055",
+        "Numatic CRL8055 cleaning machine",
+        "Numatic CRL8055 floor cleaning machine",
+        "Numatic CRL8055 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic CRL8055 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic CRL8055 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic CRL8055 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic CRL8055 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic CRL8055 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic CRL8055 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic CRL8055 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic CRL8055 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic CRL8055 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic CRL8055 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic CRL8055 rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic CRL8055 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic CRL8055 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic CRL8055 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic CRL8055 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-crl8055",
+      "schematic_search_terms": [
+        "Numatic CRL8055 official exploded parts diagram",
+        "Numatic CRL8055 official wiring electrical schematic",
+        "Numatic CRL8055 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic CRL8055 official OEM spare parts catalog",
+        "Numatic CRL8055 brushes pads squeegee blades filters replacement parts",
+        "Numatic CRL8055 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "CRL8072",
+      "range": "FloorCare",
+      "type": "Szorowarka samojezdna NX1K",
+      "aliases": [
+        "CRL 8072",
+        "NX1K",
+        "ride on"
+      ],
+      "visual_search_terms": [
+        "Numatic CRL8072",
+        "Numatic CRL8072 cleaning machine",
+        "Numatic CRL8072 floor cleaning machine",
+        "Numatic CRL8072 scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic CRL8072 front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic CRL8072 rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic CRL8072 left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic CRL8072 right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic CRL8072 operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic CRL8072 operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic CRL8072 recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic CRL8072 clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic CRL8072 brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic CRL8072 squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic CRL8072 rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic CRL8072 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic CRL8072 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic CRL8072 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic CRL8072 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-crl8072",
+      "schematic_search_terms": [
+        "Numatic CRL8072 official exploded parts diagram",
+        "Numatic CRL8072 official wiring electrical schematic",
+        "Numatic CRL8072 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic CRL8072 official OEM spare parts catalog",
+        "Numatic CRL8072 brushes pads squeegee blades filters replacement parts",
+        "Numatic CRL8072 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "TVL850NX",
+      "range": "FloorCare",
+      "type": "Szorowarka samojezdna",
+      "aliases": [
+        "TVL 850 NX",
+        "TVL850",
+        "NX"
+      ],
+      "visual_search_terms": [
+        "Numatic TVL850NX",
+        "Numatic TVL850NX cleaning machine",
+        "Numatic TVL850NX floor cleaning machine",
+        "Numatic TVL850NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic TVL850NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic TVL850NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic TVL850NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic TVL850NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic TVL850NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic TVL850NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic TVL850NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic TVL850NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic TVL850NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic TVL850NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic TVL850NX rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic TVL850NX floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic TVL850NX floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic TVL850NX floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic TVL850NX floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-tvl850nx",
+      "schematic_search_terms": [
+        "Numatic TVL850NX official exploded parts diagram",
+        "Numatic TVL850NX official wiring electrical schematic",
+        "Numatic TVL850NX manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic TVL850NX official OEM spare parts catalog",
+        "Numatic TVL850NX brushes pads squeegee blades filters replacement parts",
+        "Numatic TVL850NX parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NCC220NX",
+      "range": "FloorCare",
+      "type": "NuClean Compact scrubber",
+      "aliases": [
+        "NCC220-NX100",
+        "NCC220 NX",
+        "220NX"
+      ],
+      "visual_search_terms": [
+        "Numatic NCC220NX",
+        "Numatic NCC220NX cleaning machine",
+        "Numatic NCC220NX floor cleaning machine",
+        "Numatic NCC220NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NCC220NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NCC220NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic NCC220NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic NCC220NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic NCC220NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic NCC220NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic NCC220NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic NCC220NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NCC220NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NCC220NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NCC220NX rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic NCC220NX floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic NCC220NX floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic NCC220NX floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic NCC220NX floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-ncc220nx",
+      "schematic_search_terms": [
+        "Numatic NCC220NX official exploded parts diagram",
+        "Numatic NCC220NX official wiring electrical schematic",
+        "Numatic NCC220NX manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic NCC220NX official OEM spare parts catalog",
+        "Numatic NCC220NX brushes pads squeegee blades filters replacement parts",
+        "Numatic NCC220NX parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NCC440NX",
+      "range": "FloorCare",
+      "type": "NuClean Compact scrubber",
+      "aliases": [
+        "NCC440 NX",
+        "440NX"
+      ],
+      "visual_search_terms": [
+        "Numatic NCC440NX",
+        "Numatic NCC440NX cleaning machine",
+        "Numatic NCC440NX floor cleaning machine",
+        "Numatic NCC440NX scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NCC440NX front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NCC440NX rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic NCC440NX left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic NCC440NX right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic NCC440NX operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic NCC440NX operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic NCC440NX recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic NCC440NX clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NCC440NX brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NCC440NX squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NCC440NX rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic NCC440NX floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic NCC440NX floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic NCC440NX floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic NCC440NX floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-ncc440nx",
+      "schematic_search_terms": [
+        "Numatic NCC440NX official exploded parts diagram",
+        "Numatic NCC440NX official wiring electrical schematic",
+        "Numatic NCC440NX manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic NCC440NX official OEM spare parts catalog",
+        "Numatic NCC440NX brushes pads squeegee blades filters replacement parts",
+        "Numatic NCC440NX parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NCC440NXD",
+      "range": "FloorCare",
+      "type": "NuClean Compact scrubber",
+      "aliases": [
+        "NCC440 NX D",
+        "NCC440NX D"
+      ],
+      "visual_search_terms": [
+        "Numatic NCC440NXD",
+        "Numatic NCC440NXD cleaning machine",
+        "Numatic NCC440NXD floor cleaning machine",
+        "Numatic NCC440NXD scrubber dryer"
+      ],
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NCC440NXD front full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NCC440NXD rear full machine view"
+        },
+        {
+          "view": "left",
+          "query": "Numatic NCC440NXD left side profile"
+        },
+        {
+          "view": "right",
+          "query": "Numatic NCC440NXD right side profile"
+        },
+        {
+          "view": "handle",
+          "query": "Numatic NCC440NXD operator handle close up"
+        },
+        {
+          "view": "control-panel",
+          "query": "Numatic NCC440NXD operator control panel close up"
+        },
+        {
+          "view": "recovery-tank",
+          "query": "Numatic NCC440NXD recovery waste water tank detail"
+        },
+        {
+          "view": "clean-water-tank",
+          "query": "Numatic NCC440NXD clean water tank detail"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NCC440NXD brush deck underside detail"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NCC440NXD squeegee assembly detail"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NCC440NXD rating plate serial number close up"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic NCC440NXD floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic NCC440NXD floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic NCC440NXD floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic NCC440NXD floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "catalog_identity": "numatic-ncc440nxd",
+      "schematic_search_terms": [
+        "Numatic NCC440NXD official exploded parts diagram",
+        "Numatic NCC440NXD official wiring electrical schematic",
+        "Numatic NCC440NXD manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic NCC440NXD official OEM spare parts catalog",
+        "Numatic NCC440NXD brushes pads squeegee blades filters replacement parts",
+        "Numatic NCC440NXD parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR160",
+      "range": "HomeCare",
+      "type": "Odkurzacz suchy Henry",
+      "aliases": [
+        "HVR 160",
+        "Henry 160"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR160",
+        "Numatic HVR160 cleaning machine"
+      ],
+      "catalog_identity": "numatic-hvr160",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HVR160 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HVR160 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HVR160 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HVR160 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HVR160 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HVR160 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HVR160 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HVR160 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HVR160 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HVR160 official exploded parts diagram",
+        "Numatic HVR160 official wiring electrical schematic",
+        "Numatic HVR160 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HVR160 official OEM spare parts catalog",
+        "Numatic HVR160 brushes pads squeegee blades filters replacement parts",
+        "Numatic HVR160 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HET160",
+      "range": "HomeCare",
+      "type": "Odkurzacz suchy Hetty",
+      "aliases": [
+        "HET 160",
+        "Hetty 160"
+      ],
+      "visual_search_terms": [
+        "Numatic HET160",
+        "Numatic HET160 cleaning machine"
+      ],
+      "catalog_identity": "numatic-het160",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HET160 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HET160 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HET160 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HET160 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HET160 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HET160 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HET160 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HET160 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HET160 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HET160 official exploded parts diagram",
+        "Numatic HET160 official wiring electrical schematic",
+        "Numatic HET160 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HET160 official OEM spare parts catalog",
+        "Numatic HET160 brushes pads squeegee blades filters replacement parts",
+        "Numatic HET160 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVX160",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry Xtra",
+      "aliases": [
+        "HVX 160",
+        "Henry Xtra 160"
+      ],
+      "visual_search_terms": [
+        "Numatic HVX160",
+        "Numatic HVX160 cleaning machine"
+      ],
+      "catalog_identity": "numatic-hvx160",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HVX160 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HVX160 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HVX160 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HVX160 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HVX160 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HVX160 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HVX160 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HVX160 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HVX160 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HVX160 official exploded parts diagram",
+        "Numatic HVX160 official wiring electrical schematic",
+        "Numatic HVX160 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HVX160 official OEM spare parts catalog",
+        "Numatic HVX160 brushes pads squeegee blades filters replacement parts",
+        "Numatic HVX160 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVA160",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry Allergy HEPA",
+      "aliases": [
+        "HVA 160",
+        "Henry Allergy"
+      ],
+      "visual_search_terms": [
+        "Numatic HVA160",
+        "Numatic HVA160 cleaning machine"
+      ],
+      "catalog_identity": "numatic-hva160",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HVA160 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HVA160 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HVA160 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HVA160 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HVA160 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HVA160 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HVA160 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HVA160 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HVA160 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HVA160 official exploded parts diagram",
+        "Numatic HVA160 official wiring electrical schematic",
+        "Numatic HVA160 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HVA160 official OEM spare parts catalog",
+        "Numatic HVA160 brushes pads squeegee blades filters replacement parts",
+        "Numatic HVA160 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR160 ECO",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry Eco",
+      "aliases": [
+        "HVR160 ECO",
+        "HVR 160 ECO",
+        "Henry Eco"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR160 ECO",
+        "Numatic HVR160 ECO cleaning machine"
+      ],
+      "catalog_identity": "numatic-hvr160-eco",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HVR160 ECO floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HVR160 ECO floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HVR160 ECO floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HVR160 ECO floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HVR160 ECO floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HVR160 ECO floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HVR160 ECO floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HVR160 ECO floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HVR160 ECO floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HVR160 ECO official exploded parts diagram",
+        "Numatic HVR160 ECO official wiring electrical schematic",
+        "Numatic HVR160 ECO manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HVR160 ECO official OEM spare parts catalog",
+        "Numatic HVR160 ECO brushes pads squeegee blades filters replacement parts",
+        "Numatic HVR160 ECO parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HET160 ECO",
+      "range": "HomeCare",
+      "type": "Odkurzacz Hetty Eco",
+      "aliases": [
+        "HET160 ECO",
+        "HET 160 ECO",
+        "Hetty Eco"
+      ],
+      "visual_search_terms": [
+        "Numatic HET160 ECO",
+        "Numatic HET160 ECO cleaning machine"
+      ],
+      "catalog_identity": "numatic-het160-eco",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HET160 ECO floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HET160 ECO floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HET160 ECO floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HET160 ECO floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HET160 ECO floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HET160 ECO floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HET160 ECO floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HET160 ECO floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HET160 ECO floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HET160 ECO official exploded parts diagram",
+        "Numatic HET160 ECO official wiring electrical schematic",
+        "Numatic HET160 ECO manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HET160 ECO official OEM spare parts catalog",
+        "Numatic HET160 ECO brushes pads squeegee blades filters replacement parts",
+        "Numatic HET160 ECO parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "GVE370",
+      "range": "HomeCare",
+      "type": "Odkurzacz piorący / mokro-sucho George",
+      "aliases": [
+        "GVE 370",
+        "George"
+      ],
+      "visual_search_terms": [
+        "Numatic GVE370",
+        "Numatic GVE370 cleaning machine"
+      ],
+      "catalog_identity": "numatic-gve370",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic GVE370 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic GVE370 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic GVE370 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic GVE370 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic GVE370 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic GVE370 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic GVE370 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic GVE370 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic GVE370 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic GVE370 official exploded parts diagram",
+        "Numatic GVE370 official wiring electrical schematic",
+        "Numatic GVE370 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic GVE370 official OEM spare parts catalog",
+        "Numatic GVE370 brushes pads squeegee blades filters replacement parts",
+        "Numatic GVE370 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HWV370",
+      "range": "HomeCare",
+      "type": "Odkurzacz piorący Henry Wash",
+      "aliases": [
+        "HWV 370",
+        "Henry Wash"
+      ],
+      "visual_search_terms": [
+        "Numatic HWV370",
+        "Numatic HWV370 cleaning machine"
+      ],
+      "catalog_identity": "numatic-hwv370",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HWV370 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HWV370 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HWV370 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HWV370 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HWV370 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HWV370 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HWV370 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HWV370 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HWV370 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HWV370 official exploded parts diagram",
+        "Numatic HWV370 official wiring electrical schematic",
+        "Numatic HWV370 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HWV370 official OEM spare parts catalog",
+        "Numatic HWV370 brushes pads squeegee blades filters replacement parts",
+        "Numatic HWV370 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "CVC370",
+      "range": "HomeCare",
+      "type": "Odkurzacz mokro-sucho Charles",
+      "aliases": [
+        "CVC 370",
+        "Charles"
+      ],
+      "visual_search_terms": [
+        "Numatic CVC370",
+        "Numatic CVC370 cleaning machine"
+      ],
+      "catalog_identity": "numatic-cvc370",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic CVC370 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic CVC370 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic CVC370 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic CVC370 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic CVC370 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic CVC370 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic CVC370 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic CVC370 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic CVC370 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic CVC370 official exploded parts diagram",
+        "Numatic CVC370 official wiring electrical schematic",
+        "Numatic CVC370 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic CVC370 official OEM spare parts catalog",
+        "Numatic CVC370 brushes pads squeegee blades filters replacement parts",
+        "Numatic CVC370 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR200",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry",
+      "aliases": [
+        "HVR 200",
+        "Henry 200"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR200",
+        "Numatic HVR200 cleaning machine"
+      ],
+      "catalog_identity": "numatic-hvr200",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HVR200 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HVR200 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HVR200 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HVR200 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HVR200 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HVR200 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HVR200 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HVR200 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HVR200 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HVR200 official exploded parts diagram",
+        "Numatic HVR200 official wiring electrical schematic",
+        "Numatic HVR200 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HVR200 official OEM spare parts catalog",
+        "Numatic HVR200 brushes pads squeegee blades filters replacement parts",
+        "Numatic HVR200 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HET200",
+      "range": "HomeCare",
+      "type": "Odkurzacz Hetty",
+      "aliases": [
+        "HET 200",
+        "Hetty 200"
+      ],
+      "visual_search_terms": [
+        "Numatic HET200",
+        "Numatic HET200 cleaning machine"
+      ],
+      "catalog_identity": "numatic-het200",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HET200 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HET200 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HET200 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HET200 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HET200 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HET200 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HET200 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HET200 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HET200 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HET200 official exploded parts diagram",
+        "Numatic HET200 official wiring electrical schematic",
+        "Numatic HET200 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HET200 official OEM spare parts catalog",
+        "Numatic HET200 brushes pads squeegee blades filters replacement parts",
+        "Numatic HET200 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR170",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry 170",
+      "aliases": [
+        "HVR 170",
+        "Henry 170"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR170",
+        "Numatic HVR170 cleaning machine"
+      ],
+      "catalog_identity": "numatic-hvr170",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HVR170 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HVR170 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HVR170 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HVR170 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HVR170 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HVR170 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HVR170 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HVR170 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HVR170 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HVR170 official exploded parts diagram",
+        "Numatic HVR170 official wiring electrical schematic",
+        "Numatic HVR170 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HVR170 official OEM spare parts catalog",
+        "Numatic HVR170 brushes pads squeegee blades filters replacement parts",
+        "Numatic HVR170 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR170 HEPA",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry 170 HEPA",
+      "aliases": [
+        "HVR170HEPA",
+        "HVR 170 HEPA"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR170 HEPA",
+        "Numatic HVR170 HEPA cleaning machine"
+      ],
+      "catalog_identity": "numatic-hvr170-hepa",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HVR170 HEPA floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HVR170 HEPA floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HVR170 HEPA floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HVR170 HEPA floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HVR170 HEPA floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HVR170 HEPA floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HVR170 HEPA floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HVR170 HEPA floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HVR170 HEPA floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HVR170 HEPA official exploded parts diagram",
+        "Numatic HVR170 HEPA official wiring electrical schematic",
+        "Numatic HVR170 HEPA manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HVR170 HEPA official OEM spare parts catalog",
+        "Numatic HVR170 HEPA brushes pads squeegee blades filters replacement parts",
+        "Numatic HVR170 HEPA parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HVR240",
+      "range": "HomeCare",
+      "type": "Odkurzacz Henry 240",
+      "aliases": [
+        "HVR 240",
+        "Henry 240"
+      ],
+      "visual_search_terms": [
+        "Numatic HVR240",
+        "Numatic HVR240 cleaning machine"
+      ],
+      "catalog_identity": "numatic-hvr240",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HVR240 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HVR240 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HVR240 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HVR240 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HVR240 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HVR240 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HVR240 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HVR240 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HVR240 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HVR240 official exploded parts diagram",
+        "Numatic HVR240 official wiring electrical schematic",
+        "Numatic HVR240 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HVR240 official OEM spare parts catalog",
+        "Numatic HVR240 brushes pads squeegee blades filters replacement parts",
+        "Numatic HVR240 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HEN100",
+      "range": "HomeCare",
+      "type": "Odkurzacz bezprzewodowy Henry Quick",
+      "aliases": [
+        "Henry Quick",
+        "HEN 100"
+      ],
+      "visual_search_terms": [
+        "Numatic HEN100",
+        "Numatic HEN100 cleaning machine"
+      ],
+      "catalog_identity": "numatic-hen100",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HEN100 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HEN100 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HEN100 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HEN100 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HEN100 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HEN100 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HEN100 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HEN100 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HEN100 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HEN100 official exploded parts diagram",
+        "Numatic HEN100 official wiring electrical schematic",
+        "Numatic HEN100 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HEN100 official OEM spare parts catalog",
+        "Numatic HEN100 brushes pads squeegee blades filters replacement parts",
+        "Numatic HEN100 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "HTY100",
+      "range": "HomeCare",
+      "type": "Odkurzacz bezprzewodowy Hetty Quick",
+      "aliases": [
+        "Hetty Quick",
+        "HTY 100"
+      ],
+      "visual_search_terms": [
+        "Numatic HTY100",
+        "Numatic HTY100 cleaning machine"
+      ],
+      "catalog_identity": "numatic-hty100",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic HTY100 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic HTY100 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic HTY100 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic HTY100 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic HTY100 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic HTY100 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic HTY100 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic HTY100 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic HTY100 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic HTY100 official exploded parts diagram",
+        "Numatic HTY100 official wiring electrical schematic",
+        "Numatic HTY100 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic HTY100 official OEM spare parts catalog",
+        "Numatic HTY100 brushes pads squeegee blades filters replacement parts",
+        "Numatic HTY100 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "RSV150",
+      "range": "CleanCare",
+      "type": "Odkurzacz plecakowy przewodowy",
+      "aliases": [
+        "RSV 150",
+        "RSV150 HEPA"
+      ],
+      "visual_search_terms": [
+        "Numatic RSV150",
+        "Numatic RSV150 cleaning machine"
+      ],
+      "catalog_identity": "numatic-rsv150",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic RSV150 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic RSV150 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic RSV150 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic RSV150 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic RSV150 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic RSV150 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic RSV150 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic RSV150 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic RSV150 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic RSV150 official exploded parts diagram",
+        "Numatic RSV150 official wiring electrical schematic",
+        "Numatic RSV150 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic RSV150 official OEM spare parts catalog",
+        "Numatic RSV150 brushes pads squeegee blades filters replacement parts",
+        "Numatic RSV150 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "RSB150NX",
+      "range": "CleanCare",
+      "type": "Odkurzacz plecakowy bateryjny NX300",
+      "aliases": [
+        "RSB 150 NX",
+        "RSB150NX HEPA",
+        "NX300"
+      ],
+      "visual_search_terms": [
+        "Numatic RSB150NX",
+        "Numatic RSB150NX cleaning machine"
+      ],
+      "catalog_identity": "numatic-rsb150nx",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic RSB150NX floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic RSB150NX floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic RSB150NX floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic RSB150NX floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic RSB150NX floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic RSB150NX floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic RSB150NX floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic RSB150NX floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic RSB150NX floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic RSB150NX official exploded parts diagram",
+        "Numatic RSB150NX official wiring electrical schematic",
+        "Numatic RSB150NX manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic RSB150NX official OEM spare parts catalog",
+        "Numatic RSB150NX brushes pads squeegee blades filters replacement parts",
+        "Numatic RSB150NX parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NQS250",
+      "range": "CleanCare",
+      "type": "Odkurzacz komercyjny stalowy",
+      "aliases": [
+        "NQS 250"
+      ],
+      "visual_search_terms": [
+        "Numatic NQS250",
+        "Numatic NQS250 cleaning machine"
+      ],
+      "catalog_identity": "numatic-nqs250",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NQS250 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic NQS250 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic NQS250 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NQS250 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic NQS250 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NQS250 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NQS250 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NQS250 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic NQS250 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic NQS250 official exploded parts diagram",
+        "Numatic NQS250 official wiring electrical schematic",
+        "Numatic NQS250 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic NQS250 official OEM spare parts catalog",
+        "Numatic NQS250 brushes pads squeegee blades filters replacement parts",
+        "Numatic NQS250 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NQS250B",
+      "range": "CleanCare",
+      "type": "Odkurzacz komercyjny stalowy z dmuchawą",
+      "aliases": [
+        "NQS 250 B"
+      ],
+      "visual_search_terms": [
+        "Numatic NQS250B",
+        "Numatic NQS250B cleaning machine"
+      ],
+      "catalog_identity": "numatic-nqs250b",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NQS250B floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic NQS250B floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic NQS250B floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NQS250B floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic NQS250B floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NQS250B floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NQS250B floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NQS250B floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic NQS250B floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic NQS250B official exploded parts diagram",
+        "Numatic NQS250B official wiring electrical schematic",
+        "Numatic NQS250B manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic NQS250B official OEM spare parts catalog",
+        "Numatic NQS250B brushes pads squeegee blades filters replacement parts",
+        "Numatic NQS250B parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NVQ240",
+      "range": "CleanCare",
+      "type": "Odkurzacz komercyjny",
+      "aliases": [
+        "NVQ 240"
+      ],
+      "visual_search_terms": [
+        "Numatic NVQ240",
+        "Numatic NVQ240 cleaning machine"
+      ],
+      "catalog_identity": "numatic-nvq240",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NVQ240 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic NVQ240 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic NVQ240 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NVQ240 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic NVQ240 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NVQ240 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NVQ240 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NVQ240 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic NVQ240 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic NVQ240 official exploded parts diagram",
+        "Numatic NVQ240 official wiring electrical schematic",
+        "Numatic NVQ240 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic NVQ240 official OEM spare parts catalog",
+        "Numatic NVQ240 brushes pads squeegee blades filters replacement parts",
+        "Numatic NVQ240 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NVQ370",
+      "range": "CleanCare",
+      "type": "Odkurzacz komercyjny",
+      "aliases": [
+        "NVQ 370"
+      ],
+      "visual_search_terms": [
+        "Numatic NVQ370",
+        "Numatic NVQ370 cleaning machine"
+      ],
+      "catalog_identity": "numatic-nvq370",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NVQ370 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic NVQ370 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic NVQ370 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NVQ370 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic NVQ370 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NVQ370 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NVQ370 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NVQ370 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic NVQ370 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic NVQ370 official exploded parts diagram",
+        "Numatic NVQ370 official wiring electrical schematic",
+        "Numatic NVQ370 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic NVQ370 official OEM spare parts catalog",
+        "Numatic NVQ370 brushes pads squeegee blades filters replacement parts",
+        "Numatic NVQ370 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "NVQ380",
+      "range": "CleanCare",
+      "type": "Odkurzacz komercyjny Structofoam",
+      "aliases": [
+        "NVQ 380"
+      ],
+      "visual_search_terms": [
+        "Numatic NVQ380",
+        "Numatic NVQ380 cleaning machine"
+      ],
+      "catalog_identity": "numatic-nvq380",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic NVQ380 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic NVQ380 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic NVQ380 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic NVQ380 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic NVQ380 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic NVQ380 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic NVQ380 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic NVQ380 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic NVQ380 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic NVQ380 official exploded parts diagram",
+        "Numatic NVQ380 official wiring electrical schematic",
+        "Numatic NVQ380 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic NVQ380 official OEM spare parts catalog",
+        "Numatic NVQ380 brushes pads squeegee blades filters replacement parts",
+        "Numatic NVQ380 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "WV1800DH",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy mokry",
+      "aliases": [
+        "WV 1800 DH"
+      ],
+      "visual_search_terms": [
+        "Numatic WV1800DH",
+        "Numatic WV1800DH cleaning machine"
+      ],
+      "catalog_identity": "numatic-wv1800dh",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic WV1800DH floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic WV1800DH floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic WV1800DH floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic WV1800DH floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic WV1800DH floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic WV1800DH floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic WV1800DH floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic WV1800DH floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic WV1800DH floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic WV1800DH official exploded parts diagram",
+        "Numatic WV1800DH official wiring electrical schematic",
+        "Numatic WV1800DH manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic WV1800DH official OEM spare parts catalog",
+        "Numatic WV1800DH brushes pads squeegee blades filters replacement parts",
+        "Numatic WV1800DH parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD1800DH",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy mokro-sucho",
+      "aliases": [
+        "WVD 1800 DH"
+      ],
+      "visual_search_terms": [
+        "Numatic WVD1800DH",
+        "Numatic WVD1800DH cleaning machine"
+      ],
+      "catalog_identity": "numatic-wvd1800dh",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic WVD1800DH floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic WVD1800DH floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic WVD1800DH floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic WVD1800DH floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic WVD1800DH floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic WVD1800DH floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic WVD1800DH floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic WVD1800DH floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic WVD1800DH floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic WVD1800DH official exploded parts diagram",
+        "Numatic WVD1800DH official wiring electrical schematic",
+        "Numatic WVD1800DH manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic WVD1800DH official OEM spare parts catalog",
+        "Numatic WVD1800DH brushes pads squeegee blades filters replacement parts",
+        "Numatic WVD1800DH parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "WV1800AP",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy z pompą",
+      "aliases": [
+        "WV 1800 AP"
+      ],
+      "visual_search_terms": [
+        "Numatic WV1800AP",
+        "Numatic WV1800AP cleaning machine"
+      ],
+      "catalog_identity": "numatic-wv1800ap",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic WV1800AP floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic WV1800AP floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic WV1800AP floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic WV1800AP floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic WV1800AP floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic WV1800AP floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic WV1800AP floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic WV1800AP floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic WV1800AP floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic WV1800AP official exploded parts diagram",
+        "Numatic WV1800AP official wiring electrical schematic",
+        "Numatic WV1800AP manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic WV1800AP official OEM spare parts catalog",
+        "Numatic WV1800AP brushes pads squeegee blades filters replacement parts",
+        "Numatic WV1800AP parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD1800AP",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy mokro-sucho z pompą",
+      "aliases": [
+        "WVD 1800 AP"
+      ],
+      "visual_search_terms": [
+        "Numatic WVD1800AP",
+        "Numatic WVD1800AP cleaning machine"
+      ],
+      "catalog_identity": "numatic-wvd1800ap",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic WVD1800AP floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic WVD1800AP floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic WVD1800AP floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic WVD1800AP floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic WVD1800AP floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic WVD1800AP floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic WVD1800AP floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic WVD1800AP floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic WVD1800AP floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic WVD1800AP official exploded parts diagram",
+        "Numatic WVD1800AP official wiring electrical schematic",
+        "Numatic WVD1800AP manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic WVD1800AP official OEM spare parts catalog",
+        "Numatic WVD1800AP brushes pads squeegee blades filters replacement parts",
+        "Numatic WVD1800AP parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD2000DH",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy mokro-sucho",
+      "aliases": [
+        "WVD 2000 DH"
+      ],
+      "visual_search_terms": [
+        "Numatic WVD2000DH",
+        "Numatic WVD2000DH cleaning machine"
+      ],
+      "catalog_identity": "numatic-wvd2000dh",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic WVD2000DH floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic WVD2000DH floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic WVD2000DH floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic WVD2000DH floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic WVD2000DH floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic WVD2000DH floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic WVD2000DH floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic WVD2000DH floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic WVD2000DH floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic WVD2000DH official exploded parts diagram",
+        "Numatic WVD2000DH official wiring electrical schematic",
+        "Numatic WVD2000DH manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic WVD2000DH official OEM spare parts catalog",
+        "Numatic WVD2000DH brushes pads squeegee blades filters replacement parts",
+        "Numatic WVD2000DH parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "WVD2000AP",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy mokro-sucho z pompą",
+      "aliases": [
+        "WVD 2000 AP"
+      ],
+      "visual_search_terms": [
+        "Numatic WVD2000AP",
+        "Numatic WVD2000AP cleaning machine"
+      ],
+      "catalog_identity": "numatic-wvd2000ap",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic WVD2000AP floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic WVD2000AP floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic WVD2000AP floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic WVD2000AP floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic WVD2000AP floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic WVD2000AP floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic WVD2000AP floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic WVD2000AP floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic WVD2000AP floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic WVD2000AP official exploded parts diagram",
+        "Numatic WVD2000AP official wiring electrical schematic",
+        "Numatic WVD2000AP manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic WVD2000AP official OEM spare parts catalog",
+        "Numatic WVD2000AP brushes pads squeegee blades filters replacement parts",
+        "Numatic WVD2000AP parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "CV900",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy",
+      "aliases": [
+        "CV 900"
+      ],
+      "visual_search_terms": [
+        "Numatic CV900",
+        "Numatic CV900 cleaning machine"
+      ],
+      "catalog_identity": "numatic-cv900",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic CV900 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic CV900 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic CV900 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic CV900 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic CV900 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic CV900 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic CV900 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic CV900 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic CV900 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic CV900 official exploded parts diagram",
+        "Numatic CV900 official wiring electrical schematic",
+        "Numatic CV900 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic CV900 official OEM spare parts catalog",
+        "Numatic CV900 brushes pads squeegee blades filters replacement parts",
+        "Numatic CV900 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
+    },
+    {
+      "brand": "Numatic",
+      "model": "CVD900",
+      "range": "CleanCare",
+      "type": "Odkurzacz przemysłowy dwusilnikowy",
+      "aliases": [
+        "CVD 900"
+      ],
+      "visual_search_terms": [
+        "Numatic CVD900",
+        "Numatic CVD900 cleaning machine"
+      ],
+      "catalog_identity": "numatic-cvd900",
+      "reference_image_queries": [
+        {
+          "view": "front",
+          "query": "Numatic CVD900 floor cleaning machine front full machine view"
+        },
+        {
+          "view": "left-side",
+          "query": "Numatic CVD900 floor cleaning machine left side full machine view"
+        },
+        {
+          "view": "right-side",
+          "query": "Numatic CVD900 floor cleaning machine right side full machine view"
+        },
+        {
+          "view": "rear",
+          "query": "Numatic CVD900 floor cleaning machine rear full machine view"
+        },
+        {
+          "view": "controls",
+          "query": "Numatic CVD900 floor cleaning machine operator controls and handle close up"
+        },
+        {
+          "view": "nameplate",
+          "query": "Numatic CVD900 floor cleaning machine rating plate model serial number close up"
+        },
+        {
+          "view": "brush-deck",
+          "query": "Numatic CVD900 floor cleaning machine brush deck underside close up"
+        },
+        {
+          "view": "squeegee",
+          "query": "Numatic CVD900 floor cleaning machine squeegee assembly close up"
+        },
+        {
+          "view": "tank",
+          "query": "Numatic CVD900 floor cleaning machine clean and recovery tank detail"
+        }
+      ],
+      "schematic_search_terms": [
+        "Numatic CVD900 official exploded parts diagram",
+        "Numatic CVD900 official wiring electrical schematic",
+        "Numatic CVD900 manufacturer service manual technical drawing"
+      ],
+      "parts_search_terms": [
+        "Numatic CVD900 official OEM spare parts catalog",
+        "Numatic CVD900 brushes pads squeegee blades filters replacement parts",
+        "Numatic CVD900 parts list exploded view"
+      ],
+      "data_status": "Indeks modelu i zapytań wyszukiwawczych; dokumenty i kompatybilność części wymagają potwierdzenia w dokumentacji OEM dla wariantu i numeru seryjnego."
     }
   ],
-  "dataset_version": "2026-12-06-alpha-3.33",
+  "dataset_version": "2026-12-30-alpha-4.11",
   "source_urls": [
     "https://www.nilfisk.com/media/dyvb4ws1/range-poster-50x70-floorcare-jnhuolj.pdf",
     "https://www.nilfisk.com/media/vbgkdzn4/nilfisk_online_catalog_2023.pdf",
-    "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2024/05/IPC-Full-Line-Catalog.pdf"
+    "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2024/05/IPC-Full-Line-Catalog.pdf",
+    "https://numatic.com/our-products/",
+    "https://numatic.com/our-products/floorcare/",
+    "https://numaticsupport.com/nu-assist/",
+    "https://cdn.numatic.com/wp-content/uploads/Full-Range-Global-Catalogue-1.pdf",
+    "https://numaticsupport.com/technical-documents/nuc244nx/",
+    "https://cdn.numatic.com/wp-content/uploads/EXP-001060-NUC244NX-Exploded-Drawing.pdf",
+    "https://numatic.net.au/wp-content/uploads/2021/10/Detailed-exploded-diagram-NUC244NX-Jul-2024.pdf"
   ]
 }
